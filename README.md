@@ -1,16 +1,65 @@
-# Opiskelijan polku · Järjestelmäasiantuntijan simulaattori
+# Opiskelijan polku
 
-”Sain hyväksymisviestin. Muut kurssini näkyvät, mutta tämän päivän tehtävää en löydä mistään.”
+**Järjestelmäasiantuntijan simulaattori · 12 tukitapausta koulutushausta valmistumiseen**
 
-Ratkaise opiskelijan ongelma. Kysy, mitä hän yritti tehdä, vertaa opiskelijan ja opettajan näkymiä ja testaa ehdottamasi muutos. Pystyykö opiskelija nyt aloittamaan tehtävän? Entä näkyykö jollekulle jotain, minkä piti pysyä piilossa?
+Miksi hyväksytty opiskelija ei pääse kurssille? Voiko 24 opiskelijan hyppytuntia lyhentää kahdella tunnilla viemättä toiselta ryhmältä luokkaa?
 
-Kartalla on 12 tukitapausta koulutuksen etsimisestä opinnäytteen julkaisuun. Voit aloittaa mistä tahansa. Yhden tapauksen voi esitellä 2–3 minuutissa.
+Tässä työnäytteessä järjestelmäasiantuntija kysyy käyttäjältä lisätietoja, selvittää ongelman syyn ja testaa korjauksen. Lopuksi käyttäjä vahvistaa, että korjaus auttoi. Kaikki tilanteet ja vastaukset ovat kuvitteellisia.
+
+![Kartan 12 pysäkkiä Opintopolusta Theseukseen. Ensimmäisessä tukipyynnössä hakija etsii verkossa suoritettavaa koulutusta.](./kuvat/opiskelijan-polku.png)
+
+## Moodle · Opettaja näkee tehtävän, opiskelija ei
+
+> ”Sain hyväksymisviestin. Muut kurssini näkyvät, mutta tämän päivän tehtävää en löydä mistään.”
+
+**Tarkennus.** Mitä ryhmää hyväksymisviesti koskee ja mitä linkistä tapahtuu? Opiskelija kertoo kuuluvansa ryhmään I2. Linkki vie kurssille, mutta ruudulla lukee, ettei kurssi ole opiskelijoiden käytettävissä.
+
+**Syy ja korjaus.** Opiskelija löytyy osallistujaluettelosta. Opettaja näkee tehtävän, mutta kurssi on jäänyt opiskelijoilta piiloon. Opettajan viestistä varmistuu, että tänään saa avata vain I2:n. Simulaattorissa asiantuntija vaihtaa juuri sen kurssin näkyvyyttä.
+
+![Moodle-harjoituksen vasemmalla puolella näkyvät tukipyyntö, opiskelijan vastaus ja opettajan lupa. Oikealla testi osoittaa, että I2:n tehtävä avautuu ja I3 pysyy piilossa.](./kuvat/moodle-kurssin-avaus.png)
+
+**Hyväksymistesti.** Alkuperäisen linkin pitää avata tehtävä 1 opiskelijan roolissa. Ensi kuun keskeneräisen I3-kurssin pitää samalla pysyä piilossa. Molemmat ehdot täyttyvät, ja opiskelija vahvistaa tuloksen.
+
+> ”Avasin saman linkin uudestaan. Nyt näen oman kurssini ja pääsen aloittamaan tehtävän 1.”
+
+Saman ongelman voi ehkäistä testaamalla linkin opiskelijan roolissa jo ennen aloitusviestin lähettämistä.
+
+## Lukujärjestys · Kaksi tuntia lyhyempi tauko 24 opiskelijalle
+
+Kello 9 suunnittelija etsii harjoitukselle aikaisempaa aikaa. Kello 10 toinen ryhmä varaa luokan A24. Kello 11 laskenta ehdottaa juuri sitä luokkaa. **Simulaattori pysäyttää vanhentuneen ehdotuksen** ja näyttää, mikä ehti muuttua.
+
+| Ennen · tauko 150 min | Julkaisun jälkeen · tauko 30 min |
+| --- | --- |
+| ![Vanha ehdotus pysähtyy. Luokka A24 on varattu klo 12, joten opiskelijalla näkyy edelleen klo 14 alkava harjoitus.](./kuvat/lukujarjestys-ristiriita.png) | ![Uusi aika on julkaistu. Edellinen tunti päättyy klo 11.30 ja harjoitus alkaa luokassa B28 klo 12.](./kuvat/lukujarjestys-julkaistu.png) |
+| Harjoitus klo 14.00–15.30 luokassa A24 | Harjoitus klo 12.00–13.30 luokassa B28 |
+
+**Miksi B28?** Kaikille riittää konepaikka. Opettaja ehtii vaihtaa luokkaa ja valmistautua vielä 20 minuuttia. Toisen ryhmän varaus säilyy. Kun suunnittelija julkaisee muutoksen, opiskelija ja opettaja näkevät kumpikin yhden harjoituksen samaan aikaan samassa luokassa.
+
+<details>
+<summary><strong>Katso vaihtoehtojen vertailu ja pisteytys</strong></summary>
+
+![Suunnittelija vertailee kahta mahdollista aikaa. B28 klo 12 saa kolme pistettä ja nykyinen aika viisi pistettä.](./kuvat/lukujarjestys-vertailu.png)
+
+Simulaattori tarkistaa kuusi luokan ja ajan yhdistelmää. Varattu tai liian pieni luokka ei käy. Jokainen puolituntinen ryhmän taukoa maksaa yhden pisteen. Opettajan luokanvaihto lisää valitun painon. Pienin pistemäärä voittaa.
+
+| Luokka | Klo 12 | Klo 14 |
+| --- | --- | --- |
+| A24 | Varattu | 5 pistettä, nykyinen aika |
+| B28 | 1 + 2 = **3 pistettä** | 5 + 2 = 7 pistettä |
+| C18 | 6 konepaikkaa puuttuu | 6 konepaikkaa puuttuu |
+
+Luokanvaihdon painolla 4 syntyy tasapeli, jolloin nykyinen aika säilyy. Painolla 5 saman luokan säilyttäminen voittaa. Jos opettaja ei voi vaihtaa tilaa, estä vaihto kokonaan. B28:n valinnassa opettajalle jää puolen tunnin välistä kymmenen minuutin siirtymän jälkeen 20 minuuttia valmistautumiseen.
+
+</details>
+
+## Kokeile itse
 
 **Avaa GitHubissa [Oikeaan_luokkaan.html](./Oikeaan_luokkaan.html) ja valitse Download raw file.** Avaa ladattu tiedosto Chromessa tai Edgessä. Voit myös [ladata koko lähdekoodipaketin](https://github.com/Twinning614/oikeaan-luokkaan/archive/refs/heads/main.zip), purkaa sen ja avata saman tiedoston. Käyttöön riittää yksi HTML-tiedosto. Asennusta, käyttäjätunnusta tai verkkoyhteyttä ei tarvita. Julkisten lähteiden avaamiseen tarvitaan verkkoyhteys.
 
-Tilanteet, henkilöt, havainnot ja järjestelmien vastaukset ovat kuvitteellisia. Julkiset ohjeet kertovat palvelujen käyttötarkoituksista. Kartan reitti kuvaa opiskelun vaiheita. Harjoitusten painikkeet, oikeudet ja prosessit ovat esimerkkejä. Ohjelma toimii paikallisesti, erillään oppilaitosten järjestelmistä.
+<details>
+<summary><strong>Ratkaise ensimmäinen tapaus kartalla</strong></summary>
 
-## Kokeile ensin pysäkkiä 6 · Moodle
+Valitse kartalta **6 · Moodle**. Yhden tukitapauksen voi esitellä 2–3 minuutissa.
 
 1. **Kuuntele opiskelijaa.** Valitse **Kysy käyttäjältä**. Selvitä, mitä ryhmää ilmoitus koskee ja mitä opiskelija näkee käyttäessään omaa linkkiään.
 2. **Tutki havaintoja.** Avaa Moodlessa kaikki kolme lähdettä, myös opettajan viesti avaamisajasta. Muilla pysäkeillä vertaa vähintään kahta lähdettä. Kerro, mikä havainto rajaa yhden mahdollisen syyn pois.
@@ -22,7 +71,24 @@ Jos kaipaat apua, avaa **Esitysvihje**. Valinnalla **Aloita tapaus alusta** voit
 
 Kokeile seuraavaksi Teamsia ja vertaa ryhmäläisen sekä ulkopuolisen oikeuksia. Jos haluat vertailla useita tila- ja aikavaihtoehtoja, avaa kartalta pitkä lukujärjestysdemo.
 
+</details>
+
+<details>
+<summary><strong>Kokeile laajaa lukujärjestysdemoa</strong></summary>
+
+Valitse **Lukujärjestys**. Suunnittelijan työpäivä ja opiskelijan lukujärjestyksessä näkyvä opetuspäivä ovat eri päiviä.
+
+- **Klo 9** suunnittelija aloittaa laskennan.
+- **Klo 10** luokka A24 varataan muuhun opetukseen maanantaiksi klo 12–13.30.
+- **Klo 11** vanhaan tietoon perustuva ehdotus pysähtyy. Vertaa ratkaisuja uusilla tiedoilla.
+- **Hyväksy ja tarkista.** Valitse B28 klo 12. Ennen julkaisua opiskelijan kalenterissa pitää yhä näkyä klo 14.
+- **Julkaise demossa.** Molemmilla tulee nyt olla yksi harjoitus B28:ssa klo 12–13.30. Tarkista erikseen opettajan kirjoittama kurssiohje.
+
+</details>
+
 ## Pysäkit ja lähteet
+
+Harjoitukset perustuvat palvelujen julkisiin käyttötarkoituksiin. Esimerkkien tiedot, käyttöliittymät ja toimintatavat on luotu tätä simulaattoria varten. Sovellus toimii paikallisesti, erillään oppilaitosten järjestelmistä.
 
 | Nro | Palvelu | Tukitapaus | Mitä tutkit | Julkinen tausta |
 | ---: | --- | --- | --- | --- |
@@ -39,29 +105,7 @@ Kokeile seuraavaksi Teamsia ja vertaa ryhmäläisen sekä ulkopuolisen oikeuksia
 | 11 | **Wihi** | Palaute koskee vanhaa versiota | Dokumentin versio ja palautepyyntö | [Wihi-ohje (EN)](https://opiskelijanopas.tuni.fi/en/tamk/studying-0/thesis/wihi-student-guide) · [Opinnäytetyöohje](https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opinnaytetyot/opinnaytetyoohje) |
 | 12 | **Theseus** | Julkaisulinkki vie väärään työhön | Julkaisun tunnistaminen ja pysyvä osoite | [Opinnäytetyöohje](https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opinnaytetyot/opinnaytetyoohje) |
 
-## Oikeaan luokkaan
-
-Laajempi harjoitus näyttää, miten suunnittelija voi lyhentää ryhmän 150 minuutin tauon 30 minuuttiin ja samalla estää toisen varauksen ylikirjoittamisen. Opiskelijan päivän ja suunnittelijan työpäivän kellot kuvaavat eri päiviä.
-
-- **Klo 9** suunnittelija aloittaa laskennan.
-- **Klo 10** luokka A24 varataan muuhun opetukseen maanantaiksi klo 12–13.30.
-- **Klo 11** vanhaan tietoon perustuva ehdotus pysähtyy. Vertaa ratkaisuja uusilla tiedoilla.
-- **Hyväksy ja tarkista.** Valitse B28 klo 12. Ennen julkaisua opiskelijan kalenterissa pitää yhä näkyä klo 14.
-- **Julkaise demossa.** Molemmilla tulee nyt olla yksi harjoitus B28:ssa klo 12–13.30. Tarkista erikseen opettajan kirjoittama kurssiohje.
-
-### Miten valinta perustellaan?
-
-Kokeessa tarkistetaan kuusi luokan ja ajan yhdistelmää. Varattu tai liian pieni luokka ei käy. Jokainen puolituntinen ryhmän taukoa maksaa yhden pisteen. Opettajan luokanvaihto lisää valitun painon. Pienin pistemäärä voittaa.
-
-| Luokka | Klo 12 | Klo 14 |
-| --- | --- | --- |
-| A24 | Varattu | 5 pistettä, nykyinen aika |
-| B28 | 1 + 2 = **3 pistettä** | 5 + 2 = 7 pistettä |
-| C18 | 6 konepaikkaa puuttuu | 6 konepaikkaa puuttuu |
-
-Luokanvaihdon painolla 4 syntyy tasapeli, jolloin nykyinen aika säilyy. Painolla 5 saman luokan säilyttäminen voittaa. Jos opettaja ei voi vaihtaa tilaa, estä vaihto kokonaan. B28:n valinnassa opettajalle jää puolen tunnin välistä kymmenen minuutin siirtymän jälkeen 20 minuuttia valmistautumiseen.
-
-Esimerkin aiheena on [julkisessa hankintailmoituksessa](https://www.tarjouspalvelu.fi/UX/TP/SiirryTarjouspyyntoon?p=2198&tpId=635138) kuvattu lukujärjestysten suunnittelu ja optimointi. [Ilmoituksen rinnakkaisjulkaisu](https://tenders.tendium.com/fi/hankinta/lukujarjestysten-suunnittelu-ja-optimointipalvelu-71836801-0bb4-522c-8441-5c06b84f672a/) kuvaa tavoitetta. Aikataulu, huoneet, sääntöpainot ja virhetilanteet ovat tämän sovelluksen omia esimerkkejä.
+Laajan lukujärjestysdemon taustalla on [julkisessa hankintailmoituksessa](https://www.tarjouspalvelu.fi/UX/TP/SiirryTarjouspyyntoon?p=2198&tpId=635138) kuvattu lukujärjestysten suunnittelu ja optimointi. [Ilmoituksen rinnakkaisjulkaisu](https://tenders.tendium.com/fi/hankinta/lukujarjestysten-suunnittelu-ja-optimointipalvelu-71836801-0bb4-522c-8441-5c06b84f672a/) kuvaa tavoitetta. Aikataulu, huoneet, sääntöpainot ja virhetilanteet ovat tämän sovelluksen omia esimerkkejä.
 
 ## Kehittäjälle
 

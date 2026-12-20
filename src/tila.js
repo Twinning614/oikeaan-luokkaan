@@ -5,7 +5,7 @@ const systems = new Map(catalogue.items.map(item=>[item.id,item]));
 function freshState() {
   return {
     log:[],
-    activities:{}
+    cases:{}
   };
 }
 
@@ -21,7 +21,7 @@ const demoStorage = {
   async open() {
     try {
       this.db = await new Promise((resolve,reject)=>{
-        const request = indexedDB.open("oikeaan-luokkaan-v2",1);
+        const request = indexedDB.open("oikeaan-luokkaan-v3",1);
         request.onupgradeneeded = ()=>request.result.createObjectStore("istunto");
         request.onsuccess = ()=>resolve(request.result);
         request.onerror = ()=>reject(request.error);
@@ -49,7 +49,7 @@ const demoStorage = {
           transaction.oncomplete = ()=>resolve({result,next});
           transaction.onabort = ()=>reject(transaction.error || new Error("Tallennus keskeytyi"));
           current.onsuccess = ()=>{
-            next = current.result || freshState();
+            next = {...freshState(),...current.result};
             result = change(next);
             table.put(next,"opiskelupolku");
           };

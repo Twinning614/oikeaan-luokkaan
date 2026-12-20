@@ -52,7 +52,7 @@
 </header>
 <main id="map-page">
   <section class="intro" aria-labelledby="heading">
-    <div><h1 id="heading" tabindex="-1">Opiskelijan polku</h1><p>12 pysäkkiä hakemisesta valmistumiseen</p></div>
+    <div><h1 id="heading" tabindex="-1">Opiskelijan polku</h1><p>Järjestelmäasiantuntijan simulaattori · 12 tapausta</p></div>
     <search class="search">
       <label for="system-search" class="sr-only">Hae palvelua tai tekemistä</label>
       <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
@@ -62,11 +62,11 @@
   </section>
   <section class="guide panel" id="guide" aria-labelledby="guide-title" hidden>
     <div class="section-head"><h2 id="guide-title">Esitysvihjeet</h2><button class="quiet" id="close-guide" type="button">Sulje</button></div>
-    <p>Valitse kuulijalle tuttu tilanne. Pyydä häntä arvioimaan, mitä kokeessa pitäisi tapahtua, ja näyttäkää tulos yhdessä.</p>
+    <p>Avaa yksi tapaus. Kysy, mitä käyttäjä yritti tehdä, ja näytä, mihin havaintoihin korjaus perustuu.</p>
     <div class="guide-actions">
-      <button class="quiet" data-stop="2" type="button">0.00 · Kokeile tilan riittävyyttä</button>
-      <a class="quiet" href="#lukkari">0.40 · Näytä lukujärjestysmuutos</a>
-      <button class="quiet" data-stop="5" type="button">2.10 · Tarkista mobiilinäkymä</button>
+      <button class="quiet" data-stop="2" type="button">Selvitä tilaongelma</button>
+      <button class="quiet" data-stop="4" type="button">Selvitä varausristiriita</button>
+      <button class="quiet" data-stop="5" type="button">Selvitä vanhentunut mobiilinäkymä</button>
     </div>
   </section>
   <div class="workspace">
@@ -88,13 +88,17 @@
   <section class="panel tour" aria-labelledby="tour-title">
     <h2 id="tour-title">Esittelykierros</h2>
     <button class="tour-step" data-stop="2" type="button"><svg class="icon" aria-hidden="true"><use href="#i-teacher"/></svg><span><strong>Vertaa tiloja</strong><small>Montako osallistujaa mahtuu?</small></span></button>
-    <a class="tour-step" href="#lukkari"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span><strong>Siirrä harjoitus</strong><small>Ehdotuksesta julkaisuun</small></span></a>
+    <button class="tour-step" data-stop="4" type="button"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span><strong>Selvitä varausristiriita</strong><small>Ehdotuksesta julkaisuun</small></span></button>
     <button class="tour-step" data-stop="5" type="button"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><strong>Tarkista opiskelijan näkymä</strong><small>Löytyykö uusi aika puhelimesta?</small></span></button>
   </section>
   <footer><span>Kuvitteellinen työnäyte · esimerkit toimivat tässä selaimessa</span><button id="open-log" type="button" aria-controls="log" aria-expanded="false">Kokeiluloki</button></footer>
   <section class="panel" id="log" aria-labelledby="log-title" hidden tabindex="-1"></section>
-  <p class="sr-only" id="announcement" role="status"></p>
 </main>
+<main id="case-page" hidden>
+  <div id="case-workspace"></div>
+  <footer><span>Kuvitteellinen tapaus · muutokset ja viestit jäävät harjoitukseen</span></footer>
+</main>
+<p class="sr-only" id="announcement" role="status"></p>
 <div id="timetable-page" hidden><iframe title="Oikeaan luokkaan – lukujärjestysdemo" id="timetable-frame"></iframe></div>
 <noscript><p>Ota JavaScript käyttöön avataksesi opiskelijan polun.</p></noscript>
 <script>/* SOVELLUS */</script>

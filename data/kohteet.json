@@ -3,8 +3,6 @@
     {
       "id": 1,
       "title": "Haku",
-      "question": "Löytyykö koulutus, johon voi osallistua kotoa?",
-      "intro": "Etsi työn ohessa sopiva koulutus. Tässä esimerkissä pääset mukaan vain verkossa.",
       "steps": [
         1
       ]
@@ -12,8 +10,6 @@
     {
       "id": 2,
       "title": "Opetus",
-      "question": "Mistä opettaja tietää, että tila riittää?",
-      "intro": "Kirjaamisen harjoitukseen tulee 24 opiskelijaa. Jokainen tarvitsee oman koneen.",
       "steps": [
         2
       ]
@@ -21,8 +17,6 @@
     {
       "id": 3,
       "title": "Ilmoittautuminen",
-      "question": "Olenko jo mukana opintojaksolla?",
-      "intro": "Opintojakso näkyy suunnitelmassasi. Haluat ilmoittautua kevään ryhmään.",
       "steps": [
         3
       ]
@@ -30,8 +24,6 @@
     {
       "id": 4,
       "title": "Lukujärjestys",
-      "question": "Voisiko opiskelupäivä päättyä aiemmin?",
-      "intro": "Klo 12 harjoitukseen tarvitaan 24 konetta. A24 on jo varattu. B28:ssa on 28 paikkaa ja C18:ssa 18.",
       "steps": [
         4
       ]
@@ -39,17 +31,13 @@
     {
       "id": 5,
       "title": "Muutos",
-      "question": "Mihin luokkaan lähden?",
-      "intro": "Opettaja vahvisti ajan klo 12 tilassa B28. Puhelimen vanhassa näkymässä lukee yhä klo 14 ja A24.",
       "steps": [
         5
       ]
     },
     {
       "id": 6,
-      "title": "Tehtävä",
-      "question": "Lähtikö palautukseen oikea versio?",
-      "intro": "Työstä on kaksi versiota. Vain viimeistellyssä työssä on lähdeluettelo.",
+      "title": "Kurssi",
       "steps": [
         6
       ]
@@ -57,8 +45,6 @@
     {
       "id": 7,
       "title": "Ryhmätyö",
-      "question": "Pääsevätkö muut kirjoittamaan samaan tiedostoon?",
-      "intro": "Pienryhmän pitää täydentää yhteistä raporttia. Pelkkä lukeminen ei riitä.",
       "steps": [
         7
       ]
@@ -66,8 +52,6 @@
     {
       "id": 8,
       "title": "Etätunti",
-      "question": "Miksi muut eivät kuule vastaustani?",
-      "intro": "On sinun puheenvuorosi. Olet jo mukana etätunnilla, mutta oma ääni on mykistetty.",
       "steps": [
         8
       ]
@@ -75,8 +59,6 @@
     {
       "id": 9,
       "title": "Tallenne",
-      "question": "Miten löydän esimerkin katsomatta koko luentoa?",
-      "intro": "Tallenteessa on kolme lukua. Etsit opettajan näyttämää käytännön esimerkkiä.",
       "steps": [
         9
       ]
@@ -84,8 +66,6 @@
     {
       "id": 10,
       "title": "Tentti",
-      "question": "Mikä tenttiaika sopii päivääni?",
-      "intro": "Klo 9 tilassa ei ole vapaita paikkoja. Klo 14 sinulla on pakollinen harjoitus.",
       "steps": [
         10
       ]
@@ -93,8 +73,6 @@
     {
       "id": 11,
       "title": "Ohjaus",
-      "question": "Löytääkö ohjaaja korjatun suunnitelman?",
-      "intro": "Ohjaaja pyytää rajaamaan opinnäytteen yhteen ryhmään. Ensimmäinen luonnos koskee koko koulua.",
       "steps": [
         11
       ]
@@ -102,8 +80,6 @@
     {
       "id": 12,
       "title": "Valmistuminen",
-      "question": "Löydänkö valmistuneen opiskelijan työn?",
-      "intro": "Muistat julkaistun työn otsikon ”Sujuva opiskelupäivä”, mutta et tekijän nimeä.",
       "steps": [
         12
       ]
@@ -115,473 +91,115 @@
       "route": 1,
       "name": "Opintopolku",
       "purpose": "Koulutusten haku ja vertailu.",
-      "kind": "Käyttö",
-      "tech": "Hakusuodatin rajaa näkyvät tulokset valitun opiskelutavan mukaan. Koulutuksen tarkempi kuvaus kertoo, edellyttääkö se läsnäoloa.",
-      "tags": [
-        "hakusuodatin",
-        "koulutushaku",
-        "verkko-opinnot"
-      ],
       "sources": [
         "https://opintopolku.fi/konfo/fi/sivu/vinkkeja-opintopolun-hakutoiminnon-kayttoon",
         "https://www.tuni.fi/fi/tamk/hae/haku-amk-tutkintoihin/yhteishaku-suomenkielisiin-amk-tutkintoihin"
-      ],
-      "task": "Minkä toteutustavan valitset?",
-      "field": "tapa",
-      "label": "Opiskelutapa",
-      "options": [
-        {
-          "label": "Päivä kampuksella",
-          "value": "paiva",
-          "ok": false,
-          "result": "Päiväryhmä kokoontuu kampuksella. Rajaa hakua uudelleen."
-        },
-        {
-          "label": "Verkossa",
-          "value": "verkko",
-          "ok": true,
-          "result": "Löysit verkossa toteutettavan koulutuksen. Seuraavaksi voit tarkistaa hakuajan."
-        },
-        {
-          "label": "Ilta kampuksella",
-          "value": "ilta",
-          "ok": false,
-          "result": "Iltaryhmäänkin kuuluu lähiopetusta. Kotoa osallistuminen ei onnistu."
-        }
-      ],
-      "to": "Hakutulokset",
-      "proof": "Tuloksissa näkyy vain verkossa järjestettävä vaihtoehto.",
-      "format": "JSON"
+      ]
     },
     {
       "id": 2,
       "route": 2,
       "name": "Peppi",
       "purpose": "Opettaja tarkastelee opetusaikoja ja tiloja.",
-      "kind": "Käyttö",
-      "tech": "Kokeessa opiskelijamäärää verrataan konepaikkojen määrään. Vapaakin luokka voi olla liian pieni.",
-      "tags": [
-        "tilavaraus",
-        "kapasiteetti",
-        "opettaja"
-      ],
       "sources": [
         "https://www.peppi-konsortio.fi/opettajalle/",
         "https://www.peppi-konsortio.fi/suunnittelijalle/"
-      ],
-      "task": "Valitse riittävän suuri luokka.",
-      "field": "paikat",
-      "label": "Konepaikkoja",
-      "options": [
-        {
-          "label": "18 paikkaa",
-          "value": "18",
-          "ok": false,
-          "result": "Kuusi opiskelijaa jäisi ilman konetta. Valitse suurempi tila."
-        },
-        {
-          "label": "24 paikkaa",
-          "value": "24",
-          "ok": true,
-          "result": "Kaikille riittää oma kone. Yhtään varapaikkaa ei jää."
-        },
-        {
-          "label": "28 paikkaa",
-          "value": "28",
-          "ok": true,
-          "result": "Kaikki mahtuvat ja neljä paikkaa jää vapaaksi."
-        }
-      ],
-      "to": "Opettajan tilavertailu",
-      "proof": "Sopivassa tilassa paikkoja on vähintään 24.",
-      "format": "JSON"
+      ]
     },
     {
       "id": 3,
       "route": 3,
       "name": "Pakki",
       "purpose": "Opintojen suunnittelu ja ilmoittautumisen seuranta.",
-      "kind": "Käyttö",
-      "tech": "Suunnitelma kertoo aikomuksesta. Ilmoittautumisen tila kertoo erikseen, onko pyyntö jätetty tai paikka vahvistettu.",
-      "tags": [
-        "opintosuunnitelma",
-        "HOPS",
-        "ilmoittautumisen tila"
-      ],
       "sources": [
         "https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opiskelijan-tyopoyta-pakki?targeting_set=tamk_student"
-      ],
-      "task": "Miten jätät ilmoittautumisen?",
-      "field": "tila",
-      "label": "Opiskelijan valinta",
-      "options": [
-        {
-          "label": "Lisää suunnitelmaan",
-          "value": "suunnitelma",
-          "ok": false,
-          "result": "Opintojakso on suunnitelmassa. Ilmoittautuminen puuttuu vielä."
-        },
-        {
-          "label": "Ilmoittaudu ryhmään",
-          "value": "ilmoitettu",
-          "ok": true,
-          "result": "Ilmoittautuminen on vastaanotettu. Ryhmäpaikka odottaa vielä vahvistusta."
-        }
-      ],
-      "to": "Ilmoittautumisen tila",
-      "proof": "Vastaanotettu pyyntö erottuu vahvistetusta paikasta.",
-      "format": "JSON"
+      ]
     },
     {
       "id": 4,
       "route": 4,
       "name": "Lukkarikone",
       "purpose": "Julkaistun lukujärjestyksen tarkastelu.",
-      "kind": "Käyttö",
-      "tech": "Kokeessa ehdotus ja voimassa oleva aika erotetaan. Pidemmässä demossa voit itse vertailla ratkaisuja ja päättää, milloin muutos julkaistaan.",
-      "tags": [
-        "kalenteri",
-        "optimointi",
-        "tilavaraus",
-        "julkaisu"
-      ],
       "sources": [
         "https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opiskelijan-tyopoyta-pakki?targeting_set=tamk_student",
         "https://opiskelijanopas.tuni.fi/fi/tamk/uudelle-opiskelijalle/opiskelijan-it-palvelut-lyhyesti"
-      ],
-      "task": "Mikä tila kelpaa klo 12 harjoitukseen?",
-      "field": "luokka",
-      "label": "Luokka",
-      "options": [
-        {
-          "label": "A24",
-          "value": "A24",
-          "ok": false,
-          "result": "Sama aika on jo varattu. Uudempi varaus jää voimaan."
-        },
-        {
-          "label": "B28",
-          "value": "B28",
-          "ok": true,
-          "result": "Ryhmä mahtuu. Tauko voisi lyhentyä 150 minuutista 30 minuuttiin."
-        },
-        {
-          "label": "C18",
-          "value": "C18",
-          "ok": false,
-          "result": "Kuusi konepaikkaa puuttuu."
-        }
-      ],
-      "to": "Ehdotus harjoitusajaksi",
-      "proof": "Vapaa ja riittävän suuri huone löytyy. Opiskelija näkee vahvistetun ajan vasta julkaisun jälkeen.",
-      "format": "JSON"
+      ]
     },
     {
       "id": 5,
       "route": 5,
       "name": "Tuudo",
       "purpose": "Lukujärjestyksen lukeminen puhelimesta.",
-      "kind": "Käyttö",
-      "tech": "Kaksi eri aikaan avattua näkymää voi näyttää eri tietoa. Kokeessa tarkistat ajan ja tilan vahvistettua muutosta vasten.",
-      "tags": [
-        "mobiili",
-        "ajantasaisuus",
-        "välimuisti",
-        "häiriö"
-      ],
       "sources": [
         "https://opiskelijanopas.tuni.fi/fi/tamk/uudelle-opiskelijalle/opiskelijan-it-palvelut-lyhyesti"
-      ],
-      "task": "Miten varmistat oikean ajan?",
-      "field": "paivitys",
-      "label": "Puhelimen näkymä",
-      "options": [
-        {
-          "label": "Katso aiempaa kuvaa",
-          "value": "aiempi",
-          "ok": false,
-          "result": "Kuvassa on vanha aika klo 14 ja A24. Tarkista uusin tieto."
-        },
-        {
-          "label": "Päivitä näkymä",
-          "value": "uusi",
-          "ok": true,
-          "result": "Puhelin näyttää nyt B28 klo 12. Aika ja tila täsmäävät opettajan ilmoitukseen."
-        }
-      ],
-      "to": "Mobiilinäkymä",
-      "proof": "Molemmat tiedot täsmäävät. Jos ristiriita jää, opiskelija tietää pyytää vahvistuksen.",
-      "format": "JSON"
+      ]
     },
     {
       "id": 6,
       "route": 6,
       "name": "Moodle",
       "purpose": "Oppimateriaalin jakaminen ja tehtävien palautus.",
-      "kind": "Käyttö",
-      "tech": "Tiedoston nimestä ja palautuksen tilasta voi tarkistaa, mikä versio on lähetetty. Tässä kokeessa käytetään valmiita esimerkkitiedostoja.",
-      "tags": [
-        "oppimisympäristö",
-        "palautus",
-        "tiedostoversio"
-      ],
       "sources": [
         "https://moodle.tuni.fi/mod/book/tool/print/index.php?id=229",
         "https://opiskelijanopas.tuni.fi/fi/tamk/uudelle-opiskelijalle/opiskelijan-it-palvelut-lyhyesti"
-      ],
-      "task": "Valitse palautettava työ.",
-      "field": "versio",
-      "label": "Tiedosto",
-      "options": [
-        {
-          "label": "Luonnos.pdf",
-          "value": "luonnos",
-          "ok": false,
-          "result": "Tästä versiosta puuttuu lähdeluettelo. Vaihda tiedosto ennen palautusta."
-        },
-        {
-          "label": "Valmis.pdf",
-          "value": "valmis",
-          "ok": true,
-          "result": "Palautuksessa on viimeistelty versio lähteineen."
-        }
-      ],
-      "to": "Palautuksen kuittaus",
-      "proof": "Opiskelija tunnistaa palauttamansa tiedoston ja näkee sen tilan.",
-      "format": "JSON"
+      ]
     },
     {
       "id": 7,
       "route": 7,
       "name": "Teams",
       "purpose": "Ryhmän työskentely yhdessä jaetun materiaalin parissa.",
-      "kind": "Käyttö",
-      "tech": "Katselu ja muokkaus ovat eri käyttöoikeuksia. Kokeessa annat omalle ryhmälle oikeuden päivittää yhtä asiakirjaa.",
-      "tags": [
-        "käyttöoikeudet",
-        "yhteiskirjoittaminen",
-        "tiedoston jako"
-      ],
       "sources": [
         "https://www.tuni.fi/fi/it-palvelut/kasikirja/opetuksen-digityokalut/koulutuksen-tietojarjestelmat/microsoft-365-pilvipalvelu-opetuksessa"
-      ],
-      "task": "Minkä oikeuden ryhmä tarvitsee?",
-      "field": "oikeus",
-      "label": "Ryhmän oikeus",
-      "options": [
-        {
-          "label": "Voi katsella",
-          "value": "luku",
-          "ok": false,
-          "result": "Ryhmä näkee tekstin, mutta kukaan muu ei voi täydentää sitä."
-        },
-        {
-          "label": "Voi muokata",
-          "value": "muokkaus",
-          "ok": true,
-          "result": "Ryhmän jäsen voi nyt lisätä oman osuutensa yhteiseen tiedostoon."
-        }
-      ],
-      "to": "Ryhmän raportti",
-      "proof": "Ryhmä pystyy muokkaamaan raporttia ilman erillisiä tiedostokopioita.",
-      "format": "JSON"
+      ]
     },
     {
       "id": 8,
       "route": 8,
       "name": "Zoom",
       "purpose": "Osallistuminen reaaliaikaiselle etätunnille.",
-      "kind": "Käyttö",
-      "tech": "Äänen kuuleminen ja oman puheen lähettäminen ovat eri toimintoja. Esimerkki näyttää mykistyksen vaikutuksen käyttämättä laitteen mikrofonia.",
-      "tags": [
-        "videotapaaminen",
-        "mykistys",
-        "ääni"
-      ],
       "sources": [
         "https://www.tuni.fi/fi/it-palvelut/kasikirja/videopalvelut/esittely-videopalveluista-0/esittely-videopalveluista",
         "https://blogs.tuni.fi/tamkblogi/tamk-blogi/viiden-minuutin-muistilista-sujuvaan-videomeininkiin-opintojaksoilla/"
-      ],
-      "task": "Miten saat äänesi kuuluviin?",
-      "field": "mikrofoni",
-      "label": "Esimerkin mikrofoni",
-      "options": [
-        {
-          "label": "Pidä mykistettynä",
-          "value": "kiinni",
-          "ok": false,
-          "result": "Kuulet muut, mutta äänesi ei välity ryhmälle."
-        },
-        {
-          "label": "Poista mykistys",
-          "value": "auki",
-          "ok": true,
-          "result": "Puheenvuoro voi nyt kuulua muille. Voit mykistää äänen uudelleen vuorosi jälkeen."
-        }
-      ],
-      "to": "Etätunnin äänitila",
-      "proof": "Osallistuja tunnistaa, milloin oma ääni välittyisi.",
-      "format": "JSON"
+      ]
     },
     {
       "id": 9,
       "route": 9,
       "name": "Panopto",
       "purpose": "Opetustallenteiden katselu.",
-      "kind": "Käyttö",
-      "tech": "Aikaleima kertoo, mistä kohdasta luku alkaa. Kokeessa siirryt suoraan valitun luvun alkuun.",
-      "tags": [
-        "video",
-        "aikaleima",
-        "luvut",
-        "haku"
-      ],
       "sources": [
         "https://www.tuni.fi/fi/it-palvelut/kasikirja/videopalvelut/esittely-videopalveluista-0/esittely-videopalveluista",
         "https://blogs.tuni.fi/tamkblogi/tamk-blogi/viiden-minuutin-muistilista-sujuvaan-videomeininkiin-opintojaksoilla/"
-      ],
-      "task": "Mistä kohdasta esimerkki alkaa?",
-      "field": "kohta",
-      "label": "Tallenteen luku",
-      "options": [
-        {
-          "label": "0.00 Aloitus",
-          "value": "0",
-          "ok": false,
-          "result": "Olet johdannossa. Esimerkki alkaa kolmen minuutin kohdalla."
-        },
-        {
-          "label": "3.00 Esimerkki",
-          "value": "180",
-          "ok": true,
-          "result": "Löysit harjoituksen ohjeen suoraan kolmen minuutin kohdalta."
-        },
-        {
-          "label": "7.00 Yhteenveto",
-          "value": "420",
-          "ok": false,
-          "result": "Esimerkki meni jo. Palaa edelliseen lukuun."
-        }
-      ],
-      "to": "Tallenteen aikajana",
-      "proof": "Siirtymä osuu haluttuun kohtaan ilman koko tallenteen katsomista.",
-      "format": "JSON"
+      ]
     },
     {
       "id": 10,
       "route": 10,
       "name": "EXAM",
       "purpose": "Tenttiajan ja tenttipaikan varaaminen.",
-      "kind": "Käyttö",
-      "tech": "Vapaat tenttipaikat ja oma kalenteri kannattaa tarkistaa erikseen. Kokeessa näet molemmat rinnakkain.",
-      "tags": [
-        "ajanvaraus",
-        "tenttipaikka",
-        "kalenteri"
-      ],
       "sources": [
         "https://sites.tuni.fi/exam/ohjeet/opiskelijan-ohjeet/"
-      ],
-      "task": "Valitse vapaa ja itsellesi sopiva aika.",
-      "field": "aika",
-      "label": "Tentti alkaa",
-      "options": [
-        {
-          "label": "Klo 9",
-          "value": "09",
-          "ok": false,
-          "result": "Kaikki paikat on varattu. Valitse toinen aika."
-        },
-        {
-          "label": "Klo 11",
-          "value": "11",
-          "ok": true,
-          "result": "Vapaa paikka löytyi ja ehdit myös iltapäivän harjoitukseen."
-        },
-        {
-          "label": "Klo 14",
-          "value": "14",
-          "ok": false,
-          "result": "Paikka on vapaa, mutta sinulla on harjoitus samaan aikaan."
-        }
-      ],
-      "to": "Oma tenttivaraus",
-      "proof": "Varaus mahtuu omaan päivään eikä vie kahta paikkaa.",
-      "format": "JSON"
+      ]
     },
     {
       "id": 11,
       "route": 11,
       "name": "Wihi",
       "purpose": "Opinnäytteen ohjaus ja palautteen käsittely.",
-      "kind": "Käyttö",
-      "tech": "Versiointi auttaa erottamaan, mikä työ vastaa viimeisimpään palautteeseen. Ohjaaja arvioi muutoksen erikseen.",
-      "tags": [
-        "opinnäytetyö",
-        "palaute",
-        "versiointi"
-      ],
       "sources": [
         "https://opiskelijanopas.tuni.fi/en/tamk/studying-0/thesis/wihi-student-guide",
         "https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opinnaytetyot/opinnaytetyoohje"
-      ],
-      "task": "Minkä version annat ohjaajalle?",
-      "field": "luonnos",
-      "label": "Suunnitelma",
-      "options": [
-        {
-          "label": "V1 · Koko koulu",
-          "value": "v1",
-          "ok": false,
-          "result": "Tässä versiossa rajaus on vielä liian laaja."
-        },
-        {
-          "label": "V2 · Yksi ryhmä",
-          "value": "v2",
-          "ok": true,
-          "result": "Korjattu suunnitelma on valmis ohjaajan tarkistettavaksi."
-        }
-      ],
-      "to": "Ohjaajan tarkistus",
-      "proof": "Korjattu versio erottuu vanhasta. Lähettäminen ei vielä tarkoita hyväksyntää.",
-      "format": "JSON"
+      ]
     },
     {
       "id": 12,
       "route": 12,
       "name": "Theseus",
       "purpose": "Julkaistujen opinnäytetöiden etsiminen.",
-      "kind": "Käyttö",
-      "tech": "Julkaisun kuvailutiedoissa otsikko ja tekijä ovat eri tietoja. Esimerkkihaku kohdistuu valitsemaasi tietoon.",
-      "tags": [
-        "opinnäytetyö",
-        "julkaisuarkisto",
-        "haku",
-        "kuvailutiedot"
-      ],
       "sources": [
         "https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opinnaytetyot/opinnaytetyoohje"
-      ],
-      "task": "Mistä etsit sanoja ”Sujuva opiskelupäivä”?",
-      "field": "haku",
-      "label": "Hakukenttä",
-      "options": [
-        {
-          "label": "Tekijästä",
-          "value": "tekija",
-          "ok": false,
-          "result": "Tekijän nimellä ei löytynyt osumaa. Kokeile samaa hakua otsikosta."
-        },
-        {
-          "label": "Otsikosta",
-          "value": "otsikko",
-          "ok": true,
-          "result": "Löysit kuvitteellisen opinnäytteen ”Sujuva opiskelupäivä”."
-        }
-      ],
-      "to": "Julkaisuhaku",
-      "proof": "Löydät työn otsikon avulla ilman tekijän nimeä. Kokeessa ei julkaista mitään.",
-      "format": "JSON"
+      ]
     }
   ]
 }

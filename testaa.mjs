@@ -267,7 +267,7 @@ try {
   await verifyMap({ send,js,press,key,shot,file,contains });
   assert.deepEqual(errors,[]);
   assert.deepEqual(external,[]);
-  console.log("OK · lukujärjestysdemon hyväksymiskokeet, opiskelijan polun kaikki 12 pysäkkiä vaihtoehtoineen, nollaus, paikallinen tallennus, 1366×768 ja 1280×620 työpöydät, 390×844 mobiili, näppäimistö, ei verkkopyyntöjä.");
+  console.log("OK · 12 tukitapausta käyttöliittymästä, väärä syy ja korjaus, peruminen ja uusintatesti, käyttäjän vahvistus, nollaus ja tilan palautus, pitkä lukujärjestysdemo, näppäimistö, 1366×768 ja 1280×620 työpöydät, 390×844 mobiili, ei verkkopyyntöjä.");
 } finally {
   socket?.close();
   if (browser.exitCode===null && browser.signalCode===null) {

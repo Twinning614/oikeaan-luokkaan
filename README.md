@@ -1,37 +1,43 @@
-# Opiskelijan polku
+# Opiskelijan polku · Järjestelmäasiantuntijan simulaattori
 
-Miten löydän sopivan koulutuksen? Onko ilmoittautumiseni jo hyväksytty? Mihin luokkaan menen maanantaina?
+”Sain hyväksymisviestin. Muut kurssini näkyvät, mutta tämän päivän tehtävää en löydä mistään.”
 
-Tutki opiskelijan matkaa hakemisesta valmistumiseen 12 lyhyen harjoituksen avulla. Valitse kartalta kiinnostava pysäkki, kokeile eri vaihtoehtoja ja katso, miten oma valinta vaikuttaa tilanteeseen. Voit myös siirtyä suoraan pidempään lukujärjestysdemoon.
+Ratkaise opiskelijan ongelma. Kysy, mitä hän yritti tehdä, vertaa opiskelijan ja opettajan näkymiä ja testaa ehdottamasi muutos. Pystyykö opiskelija nyt aloittamaan tehtävän? Entä näkyykö jollekulle jotain, minkä piti pysyä piilossa?
+
+Kartalla on 12 tukitapausta koulutuksen etsimisestä opinnäytteen julkaisuun. Voit aloittaa mistä tahansa. Yhden tapauksen voi esitellä 2–3 minuutissa.
 
 **Avaa GitHubissa [Oikeaan_luokkaan.html](./Oikeaan_luokkaan.html) ja valitse Download raw file.** Avaa ladattu tiedosto Chromessa tai Edgessä. Voit myös [ladata koko lähdekoodipaketin](https://github.com/Twinning614/oikeaan-luokkaan/archive/refs/heads/main.zip), purkaa sen ja avata saman tiedoston. Käyttöön riittää yksi HTML-tiedosto. Asennusta, käyttäjätunnusta tai verkkoyhteyttä ei tarvita. Julkisten lähteiden avaamiseen tarvitaan verkkoyhteys.
 
-Kaikki tilanteet ja opetustiedot ovat kuvitteellisia. Reittiviiva kuvaa opiskelijan etenemistä. Palvelut ovat itsenäisiä esimerkkejä, jotka perustuvat alla linkitettyihin julkisiin käyttöohjeisiin. Tehtävien vaihtoehdot ja palaute on tehty tätä harjoitusta varten. Sovellus ei lue tai muuta minkään oppilaitoksen tietoja.
+Tilanteet, henkilöt, havainnot ja järjestelmien vastaukset ovat kuvitteellisia. Julkiset ohjeet kertovat palvelujen käyttötarkoituksista. Kartan reitti kuvaa opiskelun vaiheita. Harjoitusten painikkeet, oikeudet ja prosessit ovat esimerkkejä. Ohjelma toimii paikallisesti, erillään oppilaitosten järjestelmistä.
 
-## Kolmen pysäkin esittely
+## Kokeile ensin pysäkkiä 6 · Moodle
 
-1. **Vertaa tiloja.** Kokeile Pepin käyttöä havainnollistavassa tehtävässä 18 konepaikkaa 24 opiskelijan ryhmälle. Vaihda sitten 28 paikkaan ja katso, montako jää vapaaksi.
-2. **Siirrä harjoitus.** Avaa pidempi lukujärjestysdemo kartan alapuolelta. A24 ehti mennä toiselle ryhmälle. Valitse B28 klo 12. Näytä ero tallennetun päätöksen ja julkaistun ajan välillä.
-3. **Tarkista opiskelijan näkymä.** Palaa karttaan ja valitse Tuudo. Vertaa vanhaa puhelinnäkymää vahvistettuun muutokseen. Pyydä toista henkilöä kertomaan kellonaika ja luokka. Jos vastaus jää epäselväksi, mitä tietoa hän vielä tarvitsisi?
+1. **Kuuntele opiskelijaa.** Valitse **Kysy käyttäjältä**. Selvitä, mitä ryhmää ilmoitus koskee ja mitä opiskelija näkee käyttäessään omaa linkkiään.
+2. **Tutki havaintoja.** Avaa Moodlessa kaikki kolme lähdettä, myös opettajan viesti avaamisajasta. Muilla pysäkeillä vertaa vähintään kahta lähdettä. Kerro, mikä havainto rajaa yhden mahdollisen syyn pois.
+3. **Kokeile muutosta.** Valitse todennäköinen syy ja käytä tapauksen omaa työkalua. Muuta yhtä asiaa kerrallaan ja seuraa vaikutusta.
+4. **Testaa tulos.** Valitse **Testaa korjaus**. Jos testi epäonnistuu, korjaa valintaa ja testaa uudelleen. Tarkista myös, mitä piti säilyä ennallaan.
+5. **Pyydä vahvistus.** Valitse **Pyydä käyttäjän vahvistus** ja lue simuloitu vastaus. Miten estäisit saman tilanteen ensi kerralla?
 
-Kartan pysäkkejä voi avata missä järjestyksessä tahansa. Hae esimerkiksi *Teams* tai *tentti*. Kohdasta **Miten kokeilu toimii?** löydät selityksen ja julkisen ohjeen. Kokeiluloki ja kartan valinnat säilyvät tässä selaimessa, jos selaimen paikallinen tietokanta on käytettävissä. Muuten harjoitus käyttää välilehden muistia. Aloita uusi kierros valitsemalla **Alkuun**.
+Jos kaipaat apua, avaa **Esitysvihje**. Valinnalla **Aloita tapaus alusta** voit harjoitella samaa tilannetta uudelleen. **Palaa opiskelijan polulle** vie karttaan.
+
+Kokeile seuraavaksi Teamsia ja vertaa ryhmäläisen sekä ulkopuolisen oikeuksia. Jos haluat vertailla useita tila- ja aikavaihtoehtoja, avaa kartalta pitkä lukujärjestysdemo.
 
 ## Pysäkit ja lähteet
 
-| Nro | Palvelu | Käytännön kysymys | Kokeiltava asia | Julkinen tausta |
+| Nro | Palvelu | Tukitapaus | Mitä tutkit | Julkinen tausta |
 | ---: | --- | --- | --- | --- |
-| 1 | **Opintopolku** | Löytyykö koulutus, johon voi osallistua kotoa? | hakusuodatin, koulutushaku | [Opintopolku](https://opintopolku.fi/konfo/fi/sivu/vinkkeja-opintopolun-hakutoiminnon-kayttoon) · [TAMK](https://www.tuni.fi/fi/tamk/hae/haku-amk-tutkintoihin/yhteishaku-suomenkielisiin-amk-tutkintoihin) |
-| 2 | **Peppi** | Mistä opettaja tietää, että tila riittää? | tilavaraus, kapasiteetti | [Opettaja](https://www.peppi-konsortio.fi/opettajalle/) · [Suunnittelija](https://www.peppi-konsortio.fi/suunnittelijalle/) |
-| 3 | **Pakki** | Olenko jo mukana opintojaksolla? | opintosuunnitelma, HOPS | [Pakki](https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opiskelijan-tyopoyta-pakki?targeting_set=tamk_student) |
-| 4 | **Lukkarikone** | Voisiko opiskelupäivä päättyä aiemmin? | kalenteri, optimointi | [Pakki](https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opiskelijan-tyopoyta-pakki?targeting_set=tamk_student) · [Opiskelijan opas](https://opiskelijanopas.tuni.fi/fi/tamk/uudelle-opiskelijalle/opiskelijan-it-palvelut-lyhyesti) |
-| 5 | **Tuudo** | Mihin luokkaan lähden? | mobiili, ajantasaisuus | [Opiskelijan opas](https://opiskelijanopas.tuni.fi/fi/tamk/uudelle-opiskelijalle/opiskelijan-it-palvelut-lyhyesti) |
-| 6 | **Moodle** | Lähtikö palautukseen oikea versio? | oppimisympäristö, palautus | [Moodle-ohje](https://moodle.tuni.fi/mod/book/tool/print/index.php?id=229) · [Opiskelijan opas](https://opiskelijanopas.tuni.fi/fi/tamk/uudelle-opiskelijalle/opiskelijan-it-palvelut-lyhyesti) |
-| 7 | **Teams** | Pääsevätkö muut kirjoittamaan samaan tiedostoon? | käyttöoikeudet, yhteiskirjoittaminen | [Teams opetuksessa](https://www.tuni.fi/fi/it-palvelut/kasikirja/opetuksen-digityokalut/koulutuksen-tietojarjestelmat/microsoft-365-pilvipalvelu-opetuksessa) |
-| 8 | **Zoom** | Miksi muut eivät kuule vastaustani? | videotapaaminen, mykistys | [Videopalvelut](https://www.tuni.fi/fi/it-palvelut/kasikirja/videopalvelut/esittely-videopalveluista-0/esittely-videopalveluista) · [Opetusesimerkki](https://blogs.tuni.fi/tamkblogi/tamk-blogi/viiden-minuutin-muistilista-sujuvaan-videomeininkiin-opintojaksoilla/) |
-| 9 | **Panopto** | Miten löydän esimerkin katsomatta koko luentoa? | video, aikaleima | [Videopalvelut](https://www.tuni.fi/fi/it-palvelut/kasikirja/videopalvelut/esittely-videopalveluista-0/esittely-videopalveluista) · [Opetusesimerkki](https://blogs.tuni.fi/tamkblogi/tamk-blogi/viiden-minuutin-muistilista-sujuvaan-videomeininkiin-opintojaksoilla/) |
-| 10 | **EXAM** | Mikä tenttiaika sopii päivääni? | ajanvaraus, tenttipaikka | [Tenttivaraus](https://sites.tuni.fi/exam/ohjeet/opiskelijan-ohjeet/) |
-| 11 | **Wihi** | Löytääkö ohjaaja korjatun suunnitelman? | opinnäytetyö, palaute | [Wihi-ohje (EN)](https://opiskelijanopas.tuni.fi/en/tamk/studying-0/thesis/wihi-student-guide) · [Opinnäytetyöohje](https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opinnaytetyot/opinnaytetyoohje) |
-| 12 | **Theseus** | Löydänkö valmistuneen opiskelijan työn? | opinnäytetyö, julkaisuarkisto | [Opinnäytetyöohje](https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opinnaytetyot/opinnaytetyoohje) |
+| 1 | **Opintopolku** | Koulutus katosi hausta | Hakuehtojen vertailu | [Opintopolku](https://opintopolku.fi/konfo/fi/sivu/vinkkeja-opintopolun-hakutoiminnon-kayttoon) · [TAMK](https://www.tuni.fi/fi/tamk/hae/haku-amk-tutkintoihin/yhteishaku-suomenkielisiin-amk-tutkintoihin) |
+| 2 | **Peppi** | Kaikille ei riitä konetta | Tilan varustelu ja saatavuus | [Opettaja](https://www.peppi-konsortio.fi/opettajalle/) · [Suunnittelija](https://www.peppi-konsortio.fi/suunnittelijalle/) |
+| 3 | **Pakki** | Paikkaa ei tullutkaan | Opintosuunnitelma ja ilmoittautuminen | [Pakki](https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opiskelijan-tyopoyta-pakki?targeting_set=tamk_student) |
+| 4 | **Lukkarikone** | Aamun ehdotus ei enää kelpaa | Ehdotuksen ja julkaistun ajan vertailu | [Pakki](https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opiskelijan-tyopoyta-pakki?targeting_set=tamk_student) · [Opiskelijan opas](https://opiskelijanopas.tuni.fi/fi/tamk/uudelle-opiskelijalle/opiskelijan-it-palvelut-lyhyesti) |
+| 5 | **Tuudo** | Puhelin näyttää kahta tuntia | Oman ryhmän kalenterin rajaus | [Opiskelijan opas](https://opiskelijanopas.tuni.fi/fi/tamk/uudelle-opiskelijalle/opiskelijan-it-palvelut-lyhyesti) |
+| 6 | **Moodle** | Hyväksytty kurssille, mutta kurssi puuttuu | Osallistuminen ja kurssin näkyvyys | [Moodle-ohje](https://moodle.tuni.fi/mod/book/tool/print/index.php?id=229) · [Opiskelijan opas](https://opiskelijanopas.tuni.fi/fi/tamk/uudelle-opiskelijalle/opiskelijan-it-palvelut-lyhyesti) |
+| 7 | **Teams** | Raporttia voi vain lukea | Ryhmän yhteisen tiedoston käyttöoikeudet | [Teams opetuksessa](https://www.tuni.fi/fi/it-palvelut/kasikirja/opetuksen-digityokalut/koulutuksen-tietojarjestelmat/microsoft-365-pilvipalvelu-opetuksessa) |
+| 8 | **Zoom** | Puhe ei kuulu etätunnilla | Äänitulo ja kokouksen mykistys | [Videopalvelut](https://www.tuni.fi/fi/it-palvelut/kasikirja/videopalvelut/esittely-videopalveluista-0/esittely-videopalveluista) · [Opetusesimerkki](https://blogs.tuni.fi/tamkblogi/tamk-blogi/viiden-minuutin-muistilista-sujuvaan-videomeininkiin-opintojaksoilla/) |
+| 9 | **Panopto** | Ohje katoaa ilman ääntä | Tallenteen ja tekstityksen vastaavuus | [Videopalvelut](https://www.tuni.fi/fi/it-palvelut/kasikirja/videopalvelut/esittely-videopalveluista-0/esittely-videopalveluista) · [Opetusesimerkki](https://blogs.tuni.fi/tamkblogi/tamk-blogi/viiden-minuutin-muistilista-sujuvaan-videomeininkiin-opintojaksoilla/) |
+| 10 | **EXAM** | Tenttilaite ei sovikaan | Ohjelmistovaatimus ja vapaa tenttiaika | [Tenttivaraus](https://sites.tuni.fi/exam/ohjeet/opiskelijan-ohjeet/) |
+| 11 | **Wihi** | Palaute koskee vanhaa versiota | Dokumentin versio ja palautepyyntö | [Wihi-ohje (EN)](https://opiskelijanopas.tuni.fi/en/tamk/studying-0/thesis/wihi-student-guide) · [Opinnäytetyöohje](https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opinnaytetyot/opinnaytetyoohje) |
+| 12 | **Theseus** | Julkaisulinkki vie väärään työhön | Julkaisun tunnistaminen ja pysyvä osoite | [Opinnäytetyöohje](https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opinnaytetyot/opinnaytetyoohje) |
 
 ## Oikeaan luokkaan
 
@@ -60,7 +66,8 @@ Esimerkin aiheena on [julkisessa hankintailmoituksessa](https://www.tarjouspalve
 ## Kehittäjälle
 
 - [Oikeaan_luokkaan.html](./Oikeaan_luokkaan.html) on valmis itsenäinen selainversio.
-- [data/kohteet.json](./data/kohteet.json) sisältää tehtävät, esimerkkivalinnat, palautteet ja lähteet.
+- [data/kohteet.json](./data/kohteet.json) kuvaa kartan pysäkit ja julkiset lähteet.
+- [data/tapaukset.json](./data/tapaukset.json) sisältää 12 kuvitteellista tapausta, työkalujen asetukset, testiehdot ja käyttäjien vastaukset. Tiedostosta näkee myös ratkaisut.
 - [src](./src/) sisältää käyttöliittymän ja toiminnallisuuden lähteet. Tee muutokset lähteisiin ja kokoa HTML-tiedosto uudelleen.
 - [rakenna.mjs](./rakenna.mjs) kokoaa sovelluksen ja [testaa.mjs](./testaa.mjs) ajaa selaintestit.
 

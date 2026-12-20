@@ -1,0 +1,1167 @@
+{
+  "cases": [
+    {
+      "id": 1,
+      "title": "Koulutus katosi hausta",
+      "role": "Hakija",
+      "ticket": "Löysin eilen koulutuksen, jonka voisin tehdä työn ohessa. Tänään haku näyttää nollaa. Loppuiko hakuaika?",
+      "ask": "Mitä koulutusta etsit ja mitä muutit eilisestä?",
+      "reply": "Etsin Digitaalista palvelumuotoilua. Valitsin illalla verkko-opetuksen, koska pääsen opiskelemaan vain kotoa.",
+      "checks": [
+        {
+          "name": "Koulutuksen kuvaus",
+          "rows": [
+            [
+              "Koulutus",
+              "Digitaalinen palvelumuotoilu"
+            ],
+            [
+              "Toteutus",
+              "Verkossa, tiistai-iltaisin"
+            ],
+            [
+              "Lähiopetus",
+              "Ei"
+            ]
+          ]
+        },
+        {
+          "name": "Hakunäkymä",
+          "rows": [
+            [
+              "Hakusana",
+              "Palvelumuotoilu"
+            ],
+            [
+              "Opiskelutapa",
+              "Vain verkossa"
+            ],
+            [
+              "Paikkakunta",
+              "Rantala"
+            ]
+          ]
+        },
+        {
+          "name": "Hakukohteen tiedot",
+          "rows": [
+            [
+              "Tila",
+              "Haku käynnissä"
+            ],
+            [
+              "Järjestäjän paikkakunta",
+              "Kivila"
+            ],
+            [
+              "Hakuaikaa jäljellä",
+              "8 päivää"
+            ]
+          ]
+        }
+      ],
+      "causes": [
+        "Hakuaika on päättynyt",
+        "Paikkakuntarajaus piilottaa koulutuksen",
+        "Koulutus edellyttää lähiopetusta"
+      ],
+      "cause": 1,
+      "tool": "Rajaa koulutushaku",
+      "controls": [
+        {
+          "key": "area",
+          "label": "Paikkakunta",
+          "options": [
+            "Rantala",
+            "Kaikki paikkakunnat"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "Kivila jää hakutulosten ulkopuolelle. Hakija ei löydä koulutusta."
+        },
+        {
+          "key": "mode",
+          "label": "Opiskelutapa",
+          "options": [
+            "Vain verkossa",
+            "Vain lähiopetus",
+            "Kaikki opiskelutavat"
+          ],
+          "initial": 0,
+          "target": 0,
+          "fail": "Hakijan pitää voida rajata tulokset yksinomaan verkossa suoritettaviin vaihtoehtoihin."
+        }
+      ],
+      "before": "0 tulosta hakusanalla Palvelumuotoilu.",
+      "after": "1 sopiva koulutus · Digitaalinen palvelumuotoilu, verkossa. Hakuaikaa on vielä 8 päivää.",
+      "test": "Tee sama haku uudelleen. Tarkista, että mukana on vain verkossa suoritettava koulutus ja että hakuaika on käynnissä.",
+      "confirmation": "Nyt löydän koulutuksen ja näen, että voin hakea siihen vielä tällä viikolla.",
+      "next": "Näytä aktiiviset rajaukset myös tyhjällä tulossivulla ja anna poistaa yksi rajaus kerrallaan.",
+      "hint": "Vertaa järjestäjän kotipaikkaa ja opiskelupaikkaa. Pidä kiinni hakijan tarpeesta."
+    },
+    {
+      "id": 2,
+      "title": "Kaikille ei riitä konetta",
+      "role": "Opettaja",
+      "ticket": "Luokassa on 30 paikkaa, mutta viimeksi osa opiskelijoista joutui seuraamaan vierestä. Miten estän sen ensi kerralla?",
+      "ask": "Kuinka moni tarvitsee oman työaseman ja voiko tuntia siirtää?",
+      "reply": "Kaikki 24 tekevät harjoituksen samaan aikaan. Aika on sovittu klo 12–13.30. Tilaa voi vaihtaa.",
+      "checks": [
+        {
+          "name": "Nykyinen tunti",
+          "rows": [
+            [
+              "Tila",
+              "D30"
+            ],
+            [
+              "Istumapaikkoja",
+              "30"
+            ],
+            [
+              "Konepaikkoja",
+              "18"
+            ]
+          ]
+        },
+        {
+          "name": "Vaihtoehdot",
+          "rows": [
+            [
+              "A24",
+              "24 konetta"
+            ],
+            [
+              "B28",
+              "28 konetta"
+            ],
+            [
+              "Ryhmä",
+              "24 opiskelijaa"
+            ]
+          ]
+        },
+        {
+          "name": "Tilojen kalenteri",
+          "rows": [
+            [
+              "A24",
+              "Varattu klo 12–13.30"
+            ],
+            [
+              "B28",
+              "Vapaa klo 12–13.30"
+            ],
+            [
+              "Klo 14",
+              "Ryhmällä on toinen tunti"
+            ]
+          ]
+        }
+      ],
+      "causes": [
+        "Tilassa on liian vähän konepaikkoja",
+        "Tilassa on liian vähän istumapaikkoja",
+        "Samaan aikaan on toinen ryhmä D30:ssä"
+      ],
+      "cause": 0,
+      "tool": "Korjaa tilavaraus",
+      "controls": [
+        {
+          "key": "room",
+          "label": "Harjoitusluokka",
+          "options": [
+            "D30",
+            "A24",
+            "B28"
+          ],
+          "initial": 0,
+          "target": 2,
+          "fail": "D30:ssa kuusi jää ilman konetta. A24 on varattu sovittuun aikaan."
+        },
+        {
+          "key": "time",
+          "label": "Ajankohta",
+          "options": [
+            "14.00–15.30",
+            "12.00–13.30"
+          ],
+          "initial": 1,
+          "target": 1,
+          "fail": "Klo 14 ryhmällä on jo toinen tunti. Säilytä sovittu aika."
+        }
+      ],
+      "before": "D30 · konepaikat 18/24. Kuusi jää ilman konetta.",
+      "after": "B28 klo 12–13.30 · 24 konepaikkaa käytössä ja neljä vapaana.",
+      "test": "Vertaa varustelua ryhmän kokoon ja tarkista koko 90 minuutin vapaa aika opettajan varauksesta.",
+      "confirmation": "B28 näkyy oikeaan aikaan ja jokainen saa oman koneen. Harjoitus voi alkaa suunnitellusti.",
+      "next": "Pyydä tilatarpeessa erikseen istuma- ja konepaikkojen määrä.",
+      "hint": "Mikä luku ratkaisee juuri tässä harjoituksessa, ja onko sopiva tila vapaa?"
+    },
+    {
+      "id": 3,
+      "title": "Paikkaa ei tullutkaan",
+      "role": "Opiskelija",
+      "ticket": "Olen lisännyt kurssin suunnitelmaan. Miksi en vielä näe vahvistettua paikkaa?",
+      "ask": "Minkä ryhmän haluat ja saitko ilmoittautumisesta kuittauksen?",
+      "reply": "Tarvitsen iltaryhmän. Lisäsin kurssin suunnitelmaan, mutta mitään kuittausta en saanut.",
+      "checks": [
+        {
+          "name": "Opintosuunnitelma",
+          "rows": [
+            [
+              "Opintojakso",
+              "Kirjaamisen perusteet · 5 op"
+            ],
+            [
+              "Tila",
+              "Suunniteltu"
+            ]
+          ]
+        },
+        {
+          "name": "Ilmoittautumiset",
+          "rows": [
+            [
+              "Päiväryhmä P1",
+              "Ei pyyntöä"
+            ],
+            [
+              "Iltaryhmä I2",
+              "Ei pyyntöä"
+            ],
+            [
+              "Avoinna",
+              "Molemmat ryhmät"
+            ]
+          ]
+        },
+        {
+          "name": "Ryhmien ajat",
+          "rows": [
+            [
+              "P1",
+              "Maanantaisin klo 9"
+            ],
+            [
+              "I2",
+              "Torstaisin klo 17"
+            ],
+            [
+              "Valintapäätös",
+              "Ilmoittautumisajan jälkeen"
+            ]
+          ]
+        }
+      ],
+      "causes": [
+        "Pyyntö odottaa jo opettajan päätöstä",
+        "Ryhmiin ei voi enää ilmoittautua",
+        "Kurssi on suunnitelmassa ilman ilmoittautumista"
+      ],
+      "cause": 2,
+      "tool": "Kokeile ohjetta opiskelijan roolissa",
+      "controls": [
+        {
+          "key": "group",
+          "label": "Valittu ryhmä",
+          "options": [
+            "P1 · päivä",
+            "I2 · ilta"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "Päiväryhmä ei sovi opiskelijan aikatauluun."
+        },
+        {
+          "key": "action",
+          "label": "Opiskelijan oma toimi",
+          "options": [
+            "Tallenna suunnitelma",
+            "Jätä ilmoittautuminen"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "Pelkkä suunnitelman tallennus ei jätä ryhmäpyyntöä."
+        }
+      ],
+      "before": "Kurssi suunnitelmassa · ei ilmoittautumista.",
+      "after": "I2 · yksi ilmoittautuminen vastaanotettu. Ryhmäpaikka odottaa valintapäätöstä.",
+      "test": "Avaa ilmoittautumisten tilanne uudelleen. Tarkista oikea ryhmä ja yksi pyyntö. Paikkaa ei pidä vielä luvata.",
+      "confirmation": "Näen I2:n ja tiedän nyt, että pyyntö on vastaanotettu. Odotan vielä päätöstä.",
+      "next": "Näytä suunnitelman vieressä erikseen ilmoittautumisen tila ja seuraava toimi.",
+      "hint": "Etsi kuittaus. Miten opiskelija tunnistaa, että pyyntö todella jätettiin?"
+    },
+    {
+      "id": 4,
+      "title": "Aamun ehdotus ei enää kelpaa",
+      "role": "Lukujärjestyssuunnittelija",
+      "ticket": "Sain ehdotuksen siirtää harjoitus klo 12:een. Toinen suunnittelija sanoo juuri varanneensa saman tilan. Voinko hyväksyä muutoksen?",
+      "ask": "Mikä aika on opiskelijoilla nyt ja mikä tavoite siirrolla on?",
+      "reply": "Nyt harjoitus on A24:ssä klo 14. Tavoitteena on aloittaa jo klo 12. Opettaja ehtii vaihtaa luokkaa.",
+      "checks": [
+        {
+          "name": "Aamun laskenta",
+          "rows": [
+            [
+              "Klo 9",
+              "A24 oli vapaa klo 12"
+            ],
+            [
+              "Klo 11",
+              "Ehdotus A24 klo 12–13.30"
+            ],
+            [
+              "Ryhmä",
+              "24 opiskelijaa"
+            ]
+          ]
+        },
+        {
+          "name": "Tuoreet varaukset",
+          "rows": [
+            [
+              "Klo 10",
+              "A24 varattiin toiselle ryhmälle klo 12–13.30"
+            ],
+            [
+              "B28",
+              "Vapaa klo 12 · 28 konetta"
+            ],
+            [
+              "C18",
+              "Vapaa klo 12 · 18 konetta"
+            ]
+          ]
+        },
+        {
+          "name": "Opiskelijan päivä",
+          "rows": [
+            [
+              "Edellinen tunti päättyy",
+              "Klo 11.30"
+            ],
+            [
+              "Nyt julkaistu",
+              "A24 klo 14–15.30"
+            ],
+            [
+              "Siirtymä B28:aan",
+              "10 minuuttia"
+            ]
+          ]
+        }
+      ],
+      "causes": [
+        "Opettaja ei ehdi siirtyä",
+        "Laskenta käytti varausta edeltävää tilannetta",
+        "Ryhmä on liian suuri kaikkiin tiloihin"
+      ],
+      "cause": 1,
+      "tool": "Päivitä suunnittelijan ehdotus",
+      "controls": [
+        {
+          "key": "room",
+          "label": "Uusi tila klo 12",
+          "options": [
+            "A24",
+            "B28",
+            "C18"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "A24 on jo varattu ja C18:ssa on kuusi paikkaa liian vähän."
+        },
+        {
+          "key": "publish",
+          "label": "Käsittely harjoituksessa",
+          "options": [
+            "Jätä ehdotukseksi",
+            "Hyväksy ja julkaise"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "Luonnos ei muuta opiskelijan kalenteria. Julkaistu aika on vielä klo 14."
+        }
+      ],
+      "before": "Opiskelijalla A24 klo 14. Aamun ehdotus törmää uudempaan varaukseen.",
+      "after": "Yksi harjoitus B28:ssa klo 12–13.30. Toinen ryhmä pitää A24:n ja tauko lyhenee 120 minuuttia.",
+      "test": "Hae uusin kalenterinäkymä. Tarkista opiskelijan ja opettajan sama aika, yksi harjoitus sekä toisen ryhmän A24-varaus.",
+      "confirmation": "Molemmilla on vain yksi harjoitus klo 12 tilassa B28. Myös kollegan varaus säilyi.",
+      "next": "Tarkista muuttuneet varaukset vielä tallennettaessa ja pidä ehdotus erillään julkaisusta.",
+      "hint": "Vertaile kolmea kellonaikaa. Milloin laskennan käyttämä tieto muuttui?"
+    },
+    {
+      "id": 5,
+      "title": "Puhelin näyttää kahta tuntia",
+      "role": "Opiskelija",
+      "ticket": "Puhelimeni näyttää samasta harjoituksesta kaksi aikaa. Mistä tiedän, kumpaan menen?",
+      "ask": "Mihin ryhmään kuulut ja mitä aikoja puhelimessa näkyy?",
+      "reply": "Oma ryhmäni on I2. Puhelimessa näkyvät sekä klo 12 että klo 14. Seurasin aiemmin myös kaverin ryhmää.",
+      "checks": [
+        {
+          "name": "Oma ryhmä",
+          "rows": [
+            [
+              "Vahvistettu ryhmä",
+              "I2"
+            ],
+            [
+              "Harjoitus",
+              "Torstai · B28 klo 12–13.30"
+            ]
+          ]
+        },
+        {
+          "name": "Puhelimen kalenteri",
+          "rows": [
+            [
+              "Klo 12",
+              "I2 · B28"
+            ],
+            [
+              "Klo 14",
+              "P1 · A24"
+            ],
+            [
+              "Molemmat",
+              "Harjoitus 3"
+            ]
+          ]
+        },
+        {
+          "name": "Kalenterin rajaukset",
+          "rows": [
+            [
+              "Seuratut ryhmät",
+              "I2 ja P1"
+            ],
+            [
+              "Näkymä",
+              "Kaikki seuratut"
+            ],
+            [
+              "Tieto tarkistettu",
+              "Tänään klo 11.15"
+            ]
+          ]
+        }
+      ],
+      "causes": [
+        "Puhelimessa näkyy kahden eri ryhmän opetus",
+        "Sama tunti on varattu kahdesti ryhmälle I2",
+        "Puhelimesta puuttuu I2:n vahvistettu tunti"
+      ],
+      "cause": 0,
+      "tool": "Rajaa puhelimen kalenteri",
+      "controls": [
+        {
+          "key": "group",
+          "label": "Valittu ryhmä",
+          "options": [
+            "P1",
+            "I2"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "P1:n tunti on klo 14. Opiskelijan vahvistettu ryhmä on I2."
+        },
+        {
+          "key": "view",
+          "label": "Näytä kalenterissa",
+          "options": [
+            "Kaikki seuratut",
+            "Vain valittu ryhmä"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "Kalenterissa näkyy yhä kaksi eri ryhmää. Toisen ryhmän varausta ei pidä poistaa."
+        }
+      ],
+      "before": "Torstai · Harjoitus 3 klo 12 ja klo 14.",
+      "after": "Torstai · Harjoitus 3 vain kerran, I2 klo 12–13.30 tilassa B28.",
+      "test": "Avaa puhelimen torstai uudelleen ja vertaa sitä oman ryhmän vahvistettuun tuntiin. Säilytä P1:n varaus.",
+      "confirmation": "Nyt tiedän, että menen B28:aan klo 12. Kaverin ryhmän aikaa ei enää näy omassa näkymässäni.",
+      "next": "Näytä ryhmätunnus heti kellonajan vieressä, kun käyttäjä seuraa useita ryhmiä.",
+      "hint": "Vertaa tuntien ryhmätunnuksia ennen kuin päätät, onko kyse tuplavarauksesta."
+    },
+    {
+      "id": 6,
+      "title": "Hyväksytty kurssille, mutta kurssi puuttuu",
+      "role": "Opiskelija",
+      "ticket": "Sain hyväksymisviestin. Muut kurssini näkyvät, mutta tämän päivän tehtävää en löydä mistään.",
+      "ask": "Mikä ryhmätunnus hyväksymisviestissä on ja mitä kurssin linkistä tapahtuu?",
+      "reply": "Viestissä lukee I2. Kun avaan opettajan lähettämän linkin, saan ilmoituksen, ettei kurssi ole opiskelijoiden käytettävissä.",
+      "checks": [
+        {
+          "name": "Osallistujat",
+          "rows": [
+            [
+              "Ryhmä",
+              "Kirjaamisen perusteet · I2"
+            ],
+            [
+              "Ilmoittautuminen",
+              "Hyväksytty"
+            ],
+            [
+              "Kurssin osallistujaluettelo",
+              "Mukana opiskelijana"
+            ]
+          ]
+        },
+        {
+          "name": "Opettajan näkymä",
+          "rows": [
+            [
+              "I2 · tämän päivän kurssi",
+              "Piilotettu opiskelijoilta"
+            ],
+            [
+              "Tehtävä 1",
+              "Valmis ja näkyvissä kurssilla"
+            ],
+            [
+              "I3 · ensi kuun kurssi",
+              "Piilotettu opiskelijoilta"
+            ]
+          ]
+        },
+        {
+          "name": "Opettajan viesti",
+          "rows": [
+            [
+              "I2",
+              "Saa avata tänään klo 9"
+            ],
+            [
+              "Kello nyt",
+              "9.15"
+            ],
+            [
+              "I3",
+              "Valmistelu kesken, pidetään suljettuna"
+            ]
+          ]
+        }
+      ],
+      "causes": [
+        "Hyväksytty opiskelija puuttuu kurssin osallistujista",
+        "Kurssi on auki, mutta tehtävä odottaa julkaisua",
+        "Oikea kurssi on yhä piilotettu opiskelijoilta"
+      ],
+      "cause": 2,
+      "tool": "Kokeile muutosta opettajan roolissa",
+      "controls": [
+        {
+          "key": "course",
+          "label": "Muokattava kurssi",
+          "options": [
+            "I3 · ensi kuussa",
+            "I2 · tänään"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "Muutos kohdistuu ensi kuun I3-kurssiin. I2 pysyy suljettuna. I3:n pitää jäädä piiloon."
+        },
+        {
+          "key": "visibility",
+          "label": "Kurssin näkyvyys",
+          "options": [
+            "Piilotettu",
+            "Näytä osallistujille"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "Opiskelijana ei vieläkään pääse tehtävään, vaikka opettaja näkee sen."
+        }
+      ],
+      "before": "Opettaja näkee tehtävän 1. Opiskelijalta puuttuu koko I2-kurssi.",
+      "after": "Opiskelija pääsee I2-kurssille ja avaa tehtävän 1. Keskeneräinen I3 on piilossa.",
+      "test": "Avaa alkuperäinen linkki I2-opiskelijana ja tarkista tehtävä 1. Varmista myös, että I3 jäi suljetuksi.",
+      "confirmation": "Avasin saman linkin uudestaan. Nyt näen oman kurssini ja pääsen aloittamaan tehtävän 1.",
+      "next": "Lisää kurssin avaukseen tarkistus opiskelijan näkymässä ennen aloitusviestin lähettämistä.",
+      "hint": "Mitä opettajan oma näkymä ei kerro? Vertaa osallistujaluetteloa ja ryhmien avaamisaikoja."
+    },
+    {
+      "id": 7,
+      "title": "Raporttia voi vain lukea",
+      "role": "Opiskelija",
+      "ticket": "Saan avattua ryhmäraporttimme, mutta en pääse kirjoittamaan omaa osuuttani. Pitäisikö minun tehdä uusi kopio?",
+      "ask": "Kenen pitää voida kirjoittaa ja mitä muut ryhmän jäsenet näkevät?",
+      "reply": "Vain nelihenkinen ryhmä Sininen kirjoittaa. Me kaikki pääsemme lukemaan, mutta kukaan meistä ei voi muokata.",
+      "checks": [
+        {
+          "name": "Tiedoston tiedot",
+          "rows": [
+            [
+              "Tiedosto",
+              "Kenttäraportti.docx"
+            ],
+            [
+              "Sijainti",
+              "Sinisen alkuperäinen yhteinen tiedosto"
+            ],
+            [
+              "Versio",
+              "3 · omistaja opettaja"
+            ]
+          ]
+        },
+        {
+          "name": "Käyttöoikeudet",
+          "rows": [
+            [
+              "Sininen · 4 jäsentä",
+              "Voi tarkastella"
+            ],
+            [
+              "Muu kurssi",
+              "Ei pääsyä"
+            ],
+            [
+              "Opettaja",
+              "Omistaja"
+            ]
+          ]
+        },
+        {
+          "name": "Työskentelyohje",
+          "rows": [
+            [
+              "Sisältö",
+              "Keskeneräisiä havaintoja"
+            ],
+            [
+              "Muokkaajat",
+              "Vain Sininen ja opettaja"
+            ],
+            [
+              "Palautus",
+              "Yksi yhteinen tiedosto"
+            ]
+          ]
+        }
+      ],
+      "causes": [
+        "Jaettu tiedosto on vanha erillinen kopio",
+        "Ryhmälle on annettu vain katseluoikeus",
+        "Oikeus on annettu eri ryhmälle"
+      ],
+      "cause": 1,
+      "tool": "Kokeile jakoa tiedoston omistajana",
+      "controls": [
+        {
+          "key": "audience",
+          "label": "Oikeuden saajat",
+          "options": [
+            "Sininen · 4 jäsentä",
+            "Koko kurssi",
+            "Kaikki linkin saaneet"
+          ],
+          "initial": 0,
+          "target": 0,
+          "fail": "Jako ulottuu ryhmän ulkopuolelle. Testikäyttäjä toisesta ryhmästä pääsee tiedostoon."
+        },
+        {
+          "key": "access",
+          "label": "Oikeus",
+          "options": [
+            "Voi tarkastella",
+            "Voi muokata"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "Ryhmä saa tiedoston edelleen vain lukutilassa."
+        }
+      ],
+      "before": "Sininen · neljä lukijaa. Muut ryhmät eivät pääse raporttiin.",
+      "after": "Sininen voi muokata samaa raporttia. Muu kurssi ei pääse tiedostoon.",
+      "test": "Lisää testirivi Sinisen jäsenenä. Tarkista toisella ryhmällä, ettei raportti avaudu. Varmista, että tiedostoja on yksi.",
+      "confirmation": "Sain oman kappaleeni samaan tiedostoon ja muut ryhmäläiset näkevät sen. Kopioita ei tarvittu.",
+      "next": "Tee kurssin ryhmätyöpohjaan tarkistus sekä ryhmäläisen että ulkopuolisen oikeuksista.",
+      "hint": "Tarkista, kuka saa tehdä mitä. Uusi tiedostokopio ei korjaisi alkuperäisen oikeuksia."
+    },
+    {
+      "id": 8,
+      "title": "Puhe ei kuulu etätunnilla",
+      "role": "Opettaja",
+      "ticket": "Kuulen opiskelijat, mutta he eivät kuule minua. Esitykseni alkaa minuutin päästä.",
+      "ask": "Mikä äänilaite on käytössä ja liikkuuko mikrofonin mittari?",
+      "reply": "Kuulokkeet ovat kiinni. Äänitestin palkki ei liiku. Mykistin myös äänen tauon ajaksi.",
+      "checks": [
+        {
+          "name": "Laitetesti",
+          "rows": [
+            [
+              "Kannettavan mikrofoni",
+              "0 / 5 · ei signaalia"
+            ],
+            [
+              "USB-kuulokemikrofoni",
+              "4 / 5 · puhe kuuluu"
+            ],
+            [
+              "Kaiuttimet",
+              "Testiääni kuuluu"
+            ]
+          ]
+        },
+        {
+          "name": "Kokouksen äänet",
+          "rows": [
+            [
+              "Valittu mikrofoni",
+              "Kannettavan mikrofoni"
+            ],
+            [
+              "Oma ääni",
+              "Mykistetty"
+            ],
+            [
+              "Yhteys",
+              "Kokouksen ääni yhdistetty"
+            ]
+          ]
+        },
+        {
+          "name": "Puheenvuoro",
+          "rows": [
+            [
+              "Kokouksen vetäjä",
+              "Puhe sallittu"
+            ],
+            [
+              "Opettaja",
+              "Vuoro alkaa nyt"
+            ],
+            [
+              "Opiskelija",
+              "Valmiina kuuntelutestiin"
+            ]
+          ]
+        }
+      ],
+      "causes": [
+        "Väärä äänitulo ja oma mykistys estävät puheen",
+        "Kokouksen äänikanavaan ei ole liitytty",
+        "Vetäjä on estänyt osallistujien puheenvuorot"
+      ],
+      "cause": 0,
+      "tool": "Säädä kokouksen ääniä",
+      "controls": [
+        {
+          "key": "input",
+          "label": "Mikrofoni",
+          "options": [
+            "Kannettavan mikrofoni",
+            "USB-kuulokemikrofoni"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "Valitusta mikrofonista ei tule puhesignaalia. Mittari pysyy nollassa."
+        },
+        {
+          "key": "mute",
+          "label": "Oma ääni",
+          "options": [
+            "Mykistetty",
+            "Mikrofoni auki"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "Mikrofoni poimii puhetta, mutta kokous ei välitä sitä kuuntelijalle."
+        }
+      ],
+      "before": "Kuuntelija ei kuule puhetta. Valitun tulon taso on 0/5.",
+      "after": "Tulon taso 4/5. Kuuntelija kuulee testilauseen kerran, ilman kaikua.",
+      "test": "Toista kuvitteellinen testilause puheenvuorolla. Tarkista sekä tulotaso että kuuntelijan ääni.",
+      "confirmation": "Opiskelija toisti testilauseeni oikein. Voin aloittaa opetuksen.",
+      "next": "Liitä aloitusohjeeseen erikseen laitetesti ja kokouksen mykistyksen tarkistus.",
+      "hint": "Kuuleminen ja kuulluksi tuleminen ovat eri asioita. Seuraa äänen reittiä puhujalta kuulijalle."
+    },
+    {
+      "id": 9,
+      "title": "Ohje katoaa ilman ääntä",
+      "role": "Opiskelija",
+      "ticket": "Yritän katsoa tämän viikon harjoitusohjetta ilman ääntä. Tekstissä puhutaan ihan eri tehtävästä. Mitä pitäisi palauttaa?",
+      "ask": "Mitä kohtaa katsot ja mikä ohje ruudulla näkyy?",
+      "reply": "Kohdassa 04.20 opettaja näyttää kaaviota. Tekstissä kehotetaan palauttamaan essee, vaikka nyt piti tehdä kaavio.",
+      "checks": [
+        {
+          "name": "Kurssin tehtävä",
+          "rows": [
+            [
+              "Viikko 3",
+              "Kaavio · palautus torstaina"
+            ],
+            [
+              "Viikko 2",
+              "Essee · palautus perjantaina"
+            ]
+          ]
+        },
+        {
+          "name": "Tallenteiden kohdat",
+          "rows": [
+            [
+              "Viikko 3 · 04.20",
+              "Ruudulla kaavio"
+            ],
+            [
+              "Viikko 2 · 04.20",
+              "Ruudulla esseepohja"
+            ],
+            [
+              "Avoin video",
+              "Viikko 3"
+            ]
+          ]
+        },
+        {
+          "name": "Tekstityksen esikatselu",
+          "rows": [
+            [
+              "Valittu raita",
+              "FI 2 · Palauta essee perjantaina."
+            ],
+            [
+              "Tarkistettu raita",
+              "FI 3 · Palauta kaavio torstaina."
+            ],
+            [
+              "Opettajan lupa",
+              "Korvaa väärä tekstitys"
+            ]
+          ]
+        }
+      ],
+      "causes": [
+        "Oikeaan videoon on liitetty eri viikon tekstitys",
+        "Opiskelija katsoo viikon 2 videota",
+        "Kurssilla ei ole tarkistettua tekstitystä"
+      ],
+      "cause": 0,
+      "tool": "Vertaa kuvaa ja tekstitystä",
+      "controls": [
+        {
+          "key": "video",
+          "label": "Tallenne",
+          "options": [
+            "Viikko 2",
+            "Viikko 3"
+          ],
+          "initial": 1,
+          "target": 1,
+          "fail": "Väärä tallenne. Opiskelija tarvitsee kaavion ohjeen viikolta 3."
+        },
+        {
+          "key": "track",
+          "label": "Tekstitys",
+          "options": [
+            "FI 2 · essee",
+            "Ei tekstitystä",
+            "FI 3 · kaavio"
+          ],
+          "initial": 0,
+          "target": 2,
+          "fail": "Tekstityksestä ei saa kaavion palautusohjetta. Ilman ääntä katsova jää vaille oikeaa määräpäivää."
+        }
+      ],
+      "before": "04.20 · Kuvassa kaavio. Tekstissä kehotetaan palauttamaan essee perjantaina.",
+      "after": "04.20 · Kuvassa kaavio. Tekstitys kuuluu ”Palauta kaavio torstaina.”",
+      "test": "Katso sama kohta ilman ääntä. Vertaa kuvassa olevaa tehtävää ja tekstin määräpäivää kurssin ohjeeseen.",
+      "confirmation": "Näen nyt ilman ääntäkin, että kaavio pitää palauttaa torstaina.",
+      "next": "Tarkista jokaisesta julkaistavasta tallenteesta yksi tehtäväkohta ilman ääntä ja vertaa sitä tehtävänantoon.",
+      "hint": "Mikä kolmesta eroaa muista kohdassa 04.20 – kuva, kurssin ohje vai tekstitys?"
+    },
+    {
+      "id": 10,
+      "title": "Tenttilaite ei sovikaan",
+      "role": "Opiskelija",
+      "ticket": "Varasin tentin, mutta vahvistuksessa ei mainita tenttiin tarvittavaa ohjelmaa. Miten saan sopivan paikan menettämättä varaustani?",
+      "ask": "Mitä tarvitset tentissä ja milloin pääset paikalle?",
+      "reply": "Tarvitsen taulukkolaskennan koko 90 minuutiksi. Olen opetuksessa klo 11.30 asti. Tentti pitää saada valmiiksi tänään klo 15 mennessä.",
+      "checks": [
+        {
+          "name": "Tenttivaraus",
+          "rows": [
+            [
+              "Nykyinen",
+              "Laite 04 · klo 12–13.30"
+            ],
+            [
+              "Voimassa",
+              "Yksi varaus"
+            ],
+            [
+              "Kesto",
+              "90 minuuttia"
+            ]
+          ]
+        },
+        {
+          "name": "Työasemat",
+          "rows": [
+            [
+              "Laite 04",
+              "Ilman taulukkolaskentaa"
+            ],
+            [
+              "Laite 07",
+              "Taulukkolaskenta käytössä"
+            ],
+            [
+              "Laite 08",
+              "Ilman taulukkolaskentaa"
+            ]
+          ]
+        },
+        {
+          "name": "Laitteen 07 kalenteri",
+          "rows": [
+            [
+              "Klo 10–11.30",
+              "Vapaa"
+            ],
+            [
+              "Klo 12–13.30",
+              "Varattu toiselle"
+            ],
+            [
+              "Klo 13.30–15",
+              "Vapaa"
+            ]
+          ]
+        }
+      ],
+      "causes": [
+        "Opetuksen jälkeen ei ole vapaita aikoja",
+        "Tentti on pidempi kuin kaikki vapaat ajat",
+        "Varatusta koneesta puuttuu vaadittu ohjelma"
+      ],
+      "cause": 2,
+      "tool": "Kokeile varauksen vaihtoa",
+      "controls": [
+        {
+          "key": "station",
+          "label": "Tenttilaite",
+          "options": [
+            "04",
+            "07",
+            "08"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "Valitulla koneella ei ole taulukkolaskentaa. Aiempi varaus jää voimaan."
+        },
+        {
+          "key": "slot",
+          "label": "Tenttiaika",
+          "options": [
+            "10.00–11.30",
+            "12.00–13.30",
+            "13.30–15.00"
+          ],
+          "initial": 1,
+          "target": 2,
+          "fail": "Aamulla on opetusta ja klo 12 tarvittava laite on varattu. Vanha varaus säilyy."
+        }
+      ],
+      "before": "Varaus 04 klo 12–13.30 · vaadittu ohjelma puuttuu.",
+      "after": "Yksi varaus laitteelle 07 klo 13.30–15. Taulukkolaskenta käytössä, kesto 90 min.",
+      "test": "Tarkista varausvahvistuksesta kesto, ohjelma ja kellonaika. Onnistuneen vaihdon jälkeen opiskelijalla on vain yksi varaus.",
+      "confirmation": "Nyt vahvistuksessa näkyvät sekä ohjelma että minulle sopiva aika. Vanhaa varausta ei enää näy.",
+      "next": "Näytä tentin ohjelmistovaatimus jo ennen kuin opiskelija valitsee työaseman.",
+      "hint": "Vapaa aika ei yksin riitä. Rajaa ensin sopivat laitteet ja vertaa sitten aikoja."
+    },
+    {
+      "id": 11,
+      "title": "Palaute koskee vanhaa versiota",
+      "role": "Opinnäytetyön tekijä",
+      "ticket": "Ohjaaja pyytää taas lisäämään aikataulun. Lisäsin sen jo eilen. Onko työni kadonnut?",
+      "ask": "Minkä version lähetit ohjaajalle ja missä aikataulu näkyy?",
+      "reply": "Lisäsin aikataulun suunnitelman kolmanteen versioon sivulle 4. Tallensin tiedoston, mutta en muista pyytäneeni siitä uutta palautetta.",
+      "checks": [
+        {
+          "name": "Suunnitelmat",
+          "rows": [
+            [
+              "Versio 2",
+              "Sivuja 3 · ei aikataulua"
+            ],
+            [
+              "Versio 3",
+              "Sivuja 4 · lopussa aikataulu"
+            ]
+          ]
+        },
+        {
+          "name": "Ohjaajan näkymä",
+          "rows": [
+            [
+              "Palautepyyntö",
+              "Versio 2"
+            ],
+            [
+              "Viimeisin kommentti",
+              "Lisää aikataulu"
+            ],
+            [
+              "Vastattu",
+              "Eilen klo 13.00"
+            ]
+          ]
+        },
+        {
+          "name": "Opiskelijan työtila",
+          "rows": [
+            [
+              "Klo 16.30",
+              "Versio 3 tallennettu luonnoksena"
+            ],
+            [
+              "Uusi palautepyyntö",
+              "Ei lähetetty"
+            ],
+            [
+              "Aiempi palaute",
+              "Säilytettävä vertailua varten"
+            ]
+          ]
+        }
+      ],
+      "causes": [
+        "Ohjaaja on jo kommentoinut uusinta versiota",
+        "Uusin versio on yhä luonnos",
+        "Aikataulu puuttuu molemmista versioista"
+      ],
+      "cause": 1,
+      "tool": "Kokeile palautepyyntöä tekijänä",
+      "controls": [
+        {
+          "key": "version",
+          "label": "Suunnitelma",
+          "options": [
+            "Versio 2",
+            "Versio 3"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "Ohjaajalle näkyvässä suunnitelmassa ei ole sivua 4."
+        },
+        {
+          "key": "action",
+          "label": "Käsittely",
+          "options": [
+            "Säilytä luonnos",
+            "Pyydä palautetta"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "Luonnos säilyy opiskelijalla. Uutta palautepyyntöä ei näy ohjaajalla."
+        }
+      ],
+      "before": "Ohjaajalla versio 2 · kolme sivua. Opiskelijalla versio 3 · neljä sivua.",
+      "after": "Ohjaajalla yksi uusi palautepyyntö versiosta 3. Sivulla 4 on aikataulu ja vanha kommentti säilyy versiossa 2.",
+      "test": "Avaa pyyntö ohjaajana. Etsi aikataulu ja tarkista, että edellinen kommentti liittyy yhä vanhaan tiedostoon.",
+      "confirmation": "Ohjaaja löysi nyt aikataulun sivulta 4. Näen myös, mitä hän pyysi edellisellä kierroksella.",
+      "next": "Näytä palautteen yhteydessä versionumero ja erottele luonnoksen tallennus palautepyynnöstä.",
+      "hint": "Mihin tiedostoon kommentti liittyi? Vertaa sen kellonaikaa viimeiseen tallennukseen."
+    },
+    {
+      "id": 12,
+      "title": "Julkaisulinkki vie väärään työhön",
+      "role": "Valmistunut opiskelija",
+      "ticket": "Lähetin opinnäytteeni linkin työnantajalle. Hän näkee samalla nimellä tehdyn toisen työn. Löytyykö luotettava linkki juuri minun työhöni?",
+      "ask": "Mikä työn nimi on ja mitkä tiedot erottavat sen toisesta julkaisusta?",
+      "reply": "Työni on nimeltään Sujuva arki kampuksella. Se ilmestyi 2026 ja käsittelee esteettömiä reittejä. Työ on julkaistu avoimesti.",
+      "checks": [
+        {
+          "name": "Hakutulokset",
+          "rows": [
+            [
+              "Tietue A",
+              "Sujuva arki kampuksella · 2025"
+            ],
+            [
+              "Tietue B",
+              "Sujuva arki kampuksella · 2026"
+            ]
+          ]
+        },
+        {
+          "name": "Tiivistelmät",
+          "rows": [
+            [
+              "Tietue A",
+              "Kampusravintoloiden jonot"
+            ],
+            [
+              "Tietue B",
+              "Esteettömät reitit kampuksella"
+            ],
+            [
+              "Saatavuus",
+              "Molemmat avoimia"
+            ]
+          ]
+        },
+        {
+          "name": "Osoitteiden vertailu",
+          "rows": [
+            [
+              "Aiemmin jaettu",
+              "Pysyvä tunniste DEMO-A"
+            ],
+            [
+              "Hakusivu",
+              "Kaksi samannimistä julkaisua"
+            ],
+            [
+              "Tietue B",
+              "Pysyvä tunniste DEMO-B"
+            ]
+          ]
+        }
+      ],
+      "causes": [
+        "Saman työn uusin versio odottaa julkaisua",
+        "Avoin haku näyttää vain vanhemman työn",
+        "Jaettu tunniste kuuluu toiseen julkaisuun"
+      ],
+      "cause": 2,
+      "tool": "Valitse osoite jaettavaksi",
+      "controls": [
+        {
+          "key": "record",
+          "label": "Julkaisu",
+          "options": [
+            "Tietue A · 2025",
+            "Tietue B · 2026"
+          ],
+          "initial": 0,
+          "target": 1,
+          "fail": "A käsittelee kampusravintoloita. Valmistunut tarkoitti esteettömiä reittejä."
+        },
+        {
+          "key": "link",
+          "label": "Osoitetyyppi",
+          "options": [
+            "Hakutulossivu",
+            "Julkaisun pysyvä osoite"
+          ],
+          "initial": 1,
+          "target": 1,
+          "fail": "Haku palauttaa kaksi tulosta. Vastaanottaja joutuu edelleen arvaamaan oikean työn."
+        }
+      ],
+      "before": "DEMO-A · Sujuva arki kampuksella, 2025 · kampusravintolat.",
+      "after": "DEMO-B · Sujuva arki kampuksella, 2026 · esteettömät reitit. Yksi avoin julkaisu.",
+      "test": "Avaa osoite kuvitteellisena ulkopuolisena lukijana. Tarkista vuosi ja tiivistelmä ilman kirjautumista.",
+      "confirmation": "Testasin linkin uudestaan. Se vie suoraan omaan työhöni ja tiivistelmässä puhutaan esteettömistä reiteistä.",
+      "next": "Ohjeista tarkistamaan pysyvä osoite ja kaksi erottavaa tietoa lukijan näkymässä ennen jakamista.",
+      "hint": "Pelkkä nimi ei riitä. Mitkä kaksi tietoa yksilöivät juuri tämän julkaisun?"
+    }
+  ]
+}

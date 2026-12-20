@@ -1,0 +1,12 @@
+# Paikalliset tarkistustulokset
+/qa/
+/test-results/
+*.log
+
+# Käyttöjärjestelmien ja editorien paikalliset tiedostot
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*

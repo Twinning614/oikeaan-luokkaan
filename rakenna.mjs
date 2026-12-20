@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {readFileSync,writeFileSync} from "node:fs";
+import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
 
 const read = path => readFileSync(new URL(path,import.meta.url),"utf8").replace(/\r\n/g,"\n");
 const data = JSON.parse(read("./data/kohteet.json"));
@@ -64,4 +64,6 @@ const artifact = read("./src/polku.html")
   .replace("/* TYYLIT */",()=>read("./src/polku.css")+"\n"+read("./src/tyotila.css"))
   .replace("/* SOVELLUS */",()=>scripts);
 writeFileSync(new URL("./Oikeaan_luokkaan.html",import.meta.url),artifact);
-console.log("Oikeaan_luokkaan.html · "+itemIds.size+" pysäkkiä ja "+caseData.cases.length+" tapausta");
+mkdirSync(new URL("./docs/",import.meta.url),{recursive:true});
+writeFileSync(new URL("./docs/index.html",import.meta.url),artifact);
+console.log("Oikeaan_luokkaan.html ja docs/index.html · "+itemIds.size+" pysäkkiä ja "+caseData.cases.length+" tapausta");

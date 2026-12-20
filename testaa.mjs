@@ -1,6 +1,7 @@
 import {execFileSync, spawn} from "node:child_process";
 import {existsSync, mkdtempSync, readFileSync, writeFileSync, mkdirSync, rmSync} from "node:fs";
 import {once} from "node:events";
+import {createServer} from "node:http";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -11,6 +12,10 @@ import {verifyMap} from "./tests/kartta.mjs";
 const folder = fileURLToPath(new URL(".",import.meta.url));
 const file = new URL("Oikeaan_luokkaan.html",import.meta.url).href;
 const timetableFile = new URL("src/lukkari.html",import.meta.url).href;
+const pagesFile = new URL("docs/index.html",import.meta.url);
+const pagesBytes = readFileSync(pagesFile);
+assert.ok(pagesBytes.equals(readFileSync(new URL(file))),"Verkko- ja offline-koonnit eroavat. Aja node rakenna.mjs.");
+assert.ok(existsSync(new URL("docs/.nojekyll",import.meta.url)),"Pagesin .nojekyll puuttuu");
 function onPath(name) {
   try {
     return execFileSync(process.platform==="win32" ? "where.exe" : "which",[name],{
@@ -41,6 +46,8 @@ const browser = spawn(browserPath,["--headless=new","--disable-background-networ
   {windowsHide:true,stdio:"ignore"});
 const errors = [], external = [], downloads = new Map(), pending = new Map();
 let socket;
+let pagesServer;
+const localHttp = new Set();
 let request = 0;
 const desktop = [1366,768];
 const shortDesktop = [1280,620];
@@ -58,7 +65,10 @@ try {
       pending.delete(packet.id);
     }
     if(packet.method==="Runtime.exceptionThrown") errors.push(packet.params.exceptionDetails.text);
-    if(packet.method==="Network.requestWillBeSent" && /^https?:/.test(packet.params.request.url)) external.push(packet.params.request.url);
+    if(packet.method==="Network.requestWillBeSent") {
+      const url = packet.params.request.url.split("#",1)[0];
+      if (/^https?:/.test(url) && !localHttp.has(url)) external.push(url);
+    }
     if(packet.method==="Browser.downloadProgress" && packet.params.state==="completed") downloads.set(packet.params.guid,packet.params);
   };
   await new Promise((resolve,reject)=>{socket.onopen=resolve;socket.onerror=reject;});
@@ -265,9 +275,44 @@ try {
   await contains("status","Paluu estettiin"); await contains("edition","J2");
   assert.equal(await js("s.batches.size"),1);
   await verifyMap({ send,js,press,key,shot,file,contains });
+
+  const projectPath = "/oikeaan-luokkaan/";
+  pagesServer = createServer((incoming,response)=>{
+    if (incoming.url===projectPath) {
+      response.writeHead(200,{"Content-Type":"text/html; charset=utf-8"});
+      response.end(pagesBytes);
+    } else {
+      response.writeHead(incoming.url==="/favicon.ico" ? 204 : 404);
+      response.end();
+    }
+  });
+  pagesServer.listen(0,"127.0.0.1");
+  await once(pagesServer,"listening");
+  const origin = "http://127.0.0.1:"+pagesServer.address().port;
+  const site = origin+projectPath;
+  localHttp.add(site);
+  localHttp.add(origin+"/favicon.ico");
+  await send("Network.emulateNetworkConditions",{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+
+  async function openServed(target,ready) {
+    const navigation = await send("Page.navigate",{url:target});
+    assert.ok(!navigation.errorText,navigation.errorText);
+    for (let checks=0;checks<90;checks++) {
+      if (await js("location.href==="+JSON.stringify(target)+" && ("+ready+")")) return;
+      await delay(50);
+    }
+    assert.fail("HTTP-versio ei avannut näkymää: "+target);
+  }
+  await openServed(site,"document.querySelectorAll('#stops button').length===12 && !document.getElementById('map-page').hidden");
+  await openServed("about:blank","Boolean(document.body)");
+  await openServed(site+"#tapaus-6","Boolean(document.getElementById('case-ask')) && !document.getElementById('case-page').hidden");
+  await contains("case-title","Hyväksytty kurssille");
+  await openServed("about:blank","Boolean(document.body)");
+  await openServed(site+"#lukkari","Boolean(document.getElementById('timetable-frame')?.contentDocument?.getElementById('propose'))");
+
   assert.deepEqual(errors,[]);
   assert.deepEqual(external,[]);
-  console.log("OK · 12 tukitapausta käyttöliittymästä, väärä syy ja korjaus, peruminen ja uusintatesti, käyttäjän vahvistus, nollaus ja tilan palautus, pitkä lukujärjestysdemo, näppäimistö, 1366×768 ja 1280×620 työpöydät, 390×844 mobiili, ei verkkopyyntöjä.");
+  console.log("OK · identtiset HTML-koonnit, 12 tukitapausta käyttöliittymästä, väärä syy ja korjaus, peruminen ja uusintatesti, käyttäjän vahvistus, nollaus ja tilan palautus, pitkä lukujärjestysdemo, näppäimistö, 1366×768 ja 1280×620 työpöydät, 390×844 mobiili, kartta ja suorat linkit HTTP:llä, ei ulkoisia verkkopyyntöjä.");
 } finally {
   socket?.close();
   if (browser.exitCode===null && browser.signalCode===null) {
@@ -275,6 +320,7 @@ try {
     browser.kill();
     await exit;
   }
+  if (pagesServer?.listening) await new Promise(resolve=>pagesServer.close(resolve));
   try { rmSync(profile,{recursive:true,maxRetries:4,retryDelay:200}); }
   catch { console.warn("Selaimen väliaikaisen testiprofiilin poisto odottaa selaimen sulkeutumista."); }
 }

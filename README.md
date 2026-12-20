@@ -1,5 +1,7 @@
 # Opiskelijan polku
 
+**[Avaa simulaattori selaimessa](https://twinning614.github.io/oikeaan-luokkaan/)**
+
 **Järjestelmäasiantuntijan simulaattori · 12 tukitapausta koulutushausta valmistumiseen**
 
 Miksi hyväksytty opiskelija ei pääse kurssille? Voiko 24 opiskelijan hyppytuntia lyhentää kahdella tunnilla viemättä toiselta ryhmältä luokkaa?
@@ -54,7 +56,9 @@ Luokanvaihdon painolla 4 syntyy tasapeli, jolloin nykyinen aika säilyy. Painoll
 
 ## Kokeile itse
 
-**Avaa GitHubissa [Oikeaan_luokkaan.html](./Oikeaan_luokkaan.html) ja valitse Download raw file.** Avaa ladattu tiedosto Chromessa tai Edgessä. Voit myös [ladata koko lähdekoodipaketin](https://github.com/Twinning614/oikeaan-luokkaan/archive/refs/heads/main.zip), purkaa sen ja avata saman tiedoston. Käyttöön riittää yksi HTML-tiedosto. Asennusta, käyttäjätunnusta tai verkkoyhteyttä ei tarvita. Julkisten lähteiden avaamiseen tarvitaan verkkoyhteys.
+**Verkossa** voit aloittaa kartalta tai [avata suoraan Moodle-tapauksen](https://twinning614.github.io/oikeaan-luokkaan/#tapaus-6). Käyttö ei vaadi kirjautumista.
+
+**Ilman verkkoyhteyttä** avaa GitHubissa [Oikeaan_luokkaan.html](./Oikeaan_luokkaan.html), valitse **Download raw file** ja avaa ladattu tiedosto Chromessa tai Edgessä. Voit myös [ladata koko lähdekoodipaketin](https://github.com/Twinning614/oikeaan-luokkaan/archive/refs/heads/main.zip) ja avata saman tiedoston puretusta kansiosta. Käyttöön riittää yksi HTML-tiedosto. Julkisten lähteiden avaamiseen tarvitaan verkkoyhteys.
 
 <details>
 <summary><strong>Ratkaise ensimmäinen tapaus kartalla</strong></summary>
@@ -109,7 +113,7 @@ Laajan lukujärjestysdemon taustalla on [julkisessa hankintailmoituksessa](https
 
 ## Kehittäjälle
 
-- [Oikeaan_luokkaan.html](./Oikeaan_luokkaan.html) on valmis itsenäinen selainversio.
+- [Oikeaan_luokkaan.html](./Oikeaan_luokkaan.html) on itsenäinen offline-versio. [docs/index.html](./docs/index.html) on sama koonti GitHub Pagesiin. Pages käyttää `main`-haaran `/docs`-kansiota.
 - [data/kohteet.json](./data/kohteet.json) kuvaa kartan pysäkit ja julkiset lähteet.
 - [data/tapaukset.json](./data/tapaukset.json) sisältää 12 kuvitteellista tapausta, työkalujen asetukset, testiehdot ja käyttäjien vastaukset. Tiedostosta näkee myös ratkaisut.
 - [src](./src/) sisältää käyttöliittymän ja toiminnallisuuden lähteet. Tee muutokset lähteisiin ja kokoa HTML-tiedosto uudelleen.
@@ -122,6 +126,6 @@ node rakenna.mjs
 node testaa.mjs
 ```
 
-Selaimen ohjelmapolun voi antaa komennon `node testaa.mjs` ensimmäisenä argumenttina. Kuvakaappaukset tallentuvat paikalliseen `qa/`-kansioon. Tavoitteena on tarkistaa sekä onnistumiset että tilanteet, joissa käyttäjän pitää korjata valinta. Testit koskevat tämän demon toimintaa.
+Selaimen ohjelmapolun voi antaa komennon `node testaa.mjs` ensimmäisenä argumenttina. Testi vertaa koontitiedostoja tavulleen, ajaa harjoitukset offline-tiedostosta ja tarkistaa kartan sekä suorat tapaus- ja lukujärjestyslinkit paikallisen HTTP-palvelimen kautta. Kuvakaappaukset tallentuvat paikalliseen `qa/`-kansioon.
 
 Värivalinnat perustuvat [Tampereen korkeakouluyhteisön julkiseen graafiseen ohjeeseen](https://markkinointipankki.tuni.fi/wp-content/uploads/2023/02/TUNI_Graafinenohjeistus_022023.pdf#page=14). Kyseessä on itsenäinen työnäyte.

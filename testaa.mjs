@@ -6,9 +6,11 @@ import {join} from "node:path";
 import {fileURLToPath} from "node:url";
 import assert from "node:assert/strict";
 import {setTimeout as delay} from "node:timers/promises";
+import {verifyMap} from "./tests/kartta.mjs";
 
 const folder = fileURLToPath(new URL(".",import.meta.url));
 const file = new URL("Oikeaan_luokkaan.html",import.meta.url).href;
+const timetableFile = new URL("src/lukkari.html",import.meta.url).href;
 function onPath(name) {
   try {
     return execFileSync(process.platform==="win32" ? "where.exe" : "which",[name],{
@@ -65,7 +67,7 @@ try {
     return new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params}));});
   }
   async function js(expression) {
-    const response=await send("Runtime.evaluate",{expression,returnByValue:true});
+    const response=await send("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});
     assert.ok(!response.exceptionDetails,response.exceptionDetails?.exception?.description);
     return response.result.value;
   }
@@ -101,7 +103,7 @@ try {
   await Promise.all([send("Page.enable"),send("Runtime.enable"),send("Network.enable")]);
   await send("Network.emulateNetworkConditions",{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
   await send("Browser.setDownloadBehavior",{behavior:"allow",downloadPath:downloadDir,eventsEnabled:true});
-  await send("Page.navigate",{url:file});
+  await send("Page.navigate",{url:timetableFile});
   for(let n=0;n<100;n++) {
     if(await js("Boolean(document.getElementById('propose'))")) break;
     await delay(50);
@@ -164,13 +166,13 @@ try {
   assert.equal(await js("actions.publish(); s.publication"),2);
   await contains("student-view","12.00–13.30");
   await contains("teacher-view","Aikaa jää 20 min");
-  await contains("teacher-view","Ohjeessa 14.00");
+  await contains("teacher-view","Kurssiohjeessa 14.00");
   assert.ok(!(await content("student-view")).includes("14.00–15.30"));
   await shot("05-julkaistu",...desktop);
   await press("published-roles");
   const roleTop=await js("window.scrollY");
   await shot("06-kayttajat",...desktop,roleTop);
-  await click("moodle-update");
+  await click("note-update");
   await click("report");
   await contains("student-view","14.00–15.30");
   await contains("incident","DEMO-42");
@@ -193,8 +195,8 @@ try {
   assert.ok(log.some(item=>item.role==="Palveluvastaava"));
   assert.ok(log.some(item=>item.description.includes("V9 säilyi")));
   await click("systems");
-  await contains("technical","TUNI Moodle");
-  await shot("10-tietovirta",...desktop,await js("document.getElementById('technical').offsetTop-15"));
+  await contains("technical","Kurssiohje");
+  await shot("10-vaikutukset",...desktop,await js("document.getElementById('technical').offsetTop-15"));
   await js("document.querySelector('#impact').value='changes'; document.querySelector('#impact').dispatchEvent(new Event('change'))");
   assert.ok(await js("Array.from(document.querySelectorAll('#technical .system-grid .tag')).every(tag=>tag.textContent==='Muuttuu')"));
   await click("restore"); await click("approve"); await click("check"); await click("publish");
@@ -262,9 +264,10 @@ try {
   await click("systems"); await click("lockOriginal"); await click("restore");
   await contains("status","Paluu estettiin"); await contains("edition","J2");
   assert.equal(await js("s.batches.size"),1);
+  await verifyMap({ send,js,press,key,shot,file,contains });
   assert.deepEqual(errors,[]);
   assert.deepEqual(external,[]);
-  console.log("OK · näppäimistö ja esitysvihjeet, varausristiriita, kuusi vaihtoehtoa, painot ja tasapeli, 29 opiskelijaa, viime hetken lukitukset, kadonnut kuitti ja ristiriitainen erä, tarkistus ja julkaisu, roolit ja Moodle, Tuudo-häiriö, paluu sekä estetty paluu, JSON/ICS, 1366×768 ja 1280×620 työpöydät sekä 390×844 mobiili, ei verkkopyyntöjä.");
+  console.log("OK · lukujärjestysdemon hyväksymiskokeet, opiskelijan polun kaikki 12 pysäkkiä vaihtoehtoineen, nollaus, paikallinen tallennus, 1366×768 ja 1280×620 työpöydät, 390×844 mobiili, näppäimistö, ei verkkopyyntöjä.");
 } finally {
   socket?.close();
   if (browser.exitCode===null && browser.signalCode===null) {

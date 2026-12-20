@@ -3,896 +3,705 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:">
-<title>Oikeaan luokkaan | Työnäyte</title>
-<style>
-:root {
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src about: 'self'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Opiskelijan polku | Oikeaan luokkaan</title>
+<style>:root {
   color-scheme: light;
-  --ink: #1b1229;
-  --mute: #5b506b;
-  --line: #e3d8ef;
-  --bg: #f7f5fb;
-  --purple: #4e008e;
-  --bright: #7300b6;
-  --lilac: #eedffb;
-  --mint: #7dcdbe;
-  --pink: #f5a5c8;
-  --blue: #82c8f0;
-  --green-ink: #124e40;
-  --rose-ink: #742044;
-  --paper: #fff;
+  --violet:#4e008e;
+  --ink:#1d102a;
+  --mute:#5b4b69;
+  --line:#cdb3e5;
+  --soft:#f6eeff;
+  --white:#fff;
+  --mint:#7dcdbe;
+  --pink:#f5a5c8;
+  --blue:#82c8f0;
+  --safe:#124e40;
+  --warn:#742044;
 }
-* { box-sizing: border-box }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 "Segoe UI", system-ui, sans-serif }
-button, select { font: inherit }
-button, summary, select { cursor: pointer }
-button:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
-  outline: 3px solid #19719b;
-  outline-offset: 4px;
+* { box-sizing:border-box }
+html { scrollbar-gutter:stable }
+body { margin:0; color:var(--ink); background:#fdfbff; font:16px/1.4 "Segoe UI",system-ui,sans-serif }
+h1,h2,h3,p,ul,ol { margin:0 }
+button,input,select { font:inherit }
+button,select,summary { cursor:pointer }
+a { color:inherit }
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible {
+  outline:3px solid #19719b; outline-offset:3px;
 }
-button:disabled { cursor: default }
-h1, h2, h3, p { margin: 0 }
-h1 { font-size: clamp(2.4rem, 4.7vw, 5rem); font-weight: 800; line-height: 1.02; letter-spacing: -.044em }
-h2 { font-size: clamp(1.3rem, 2.15vw, 2.2rem); font-weight: 780; line-height: 1.15; letter-spacing: -.036em }
-h3 { font-size: 1.12rem; line-height: 1.25; letter-spacing: -.018em }
-[hidden], .icon-library { display: none !important }
-.icon { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
-header { background: var(--purple); color: white }
-.bar, main { max-width: 1740px; margin-inline: auto; padding-inline: clamp(22px, 2.4vw, 43px) }
-.bar { min-height: clamp(60px, 4.7vw, 80px); display: flex; justify-content: space-between; align-items: center; gap: 18px }
-.brand { display: flex; align-items: center; gap: .55em; font-weight: 780; font-size: clamp(1.35rem, 2.25vw, 2.45rem); letter-spacing: -.033em; white-space: nowrap }
-.brand span { border-left: 1px solid #e6bdf6; padding-left: .55em }
-.brand .icon { width: 1.27em; height: 1.27em }
-.nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(3px, .7vw, 14px) }
-.nav button {
-  display: flex; align-items: center; justify-content: center; gap: .52em; min-height: 44px;
-  padding: 5px clamp(6px, .68vw, 11px); border: 0; border-radius: 9px;
-  background: transparent; color: white; font-size: clamp(.86rem, 1.45vw, 1.5rem); font-weight: 660; white-space: nowrap;
+[hidden],.icon-library { display:none !important }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.icon { width:1.35em; height:1.35em; fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0 }
+.top { background:var(--violet); color:#fff }
+.top-inner,main { max-width:1770px; margin-inline:auto; padding-inline:clamp(16px,2.2vw,37px) }
+.top-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:clamp(54px,4vw,70px) }
+.brand { display:flex; align-items:center; gap:12px; text-decoration:none; font-size:clamp(1.2rem,2.1vw,2.2rem); font-weight:800; letter-spacing:-.035em; white-space:nowrap }
+.brand .icon { width:2.7em; stroke-width:2.1 }
+.brand span { padding-left:.55em; border-left:1px solid #ead3fa }
+.top nav { display:flex; align-items:center; gap:7px }
+.top nav :is(a,button) {
+  display:inline-flex; align-items:center; justify-content:center; gap:.45em; min-height:42px; border:0;
+  padding:4px 11px; border-radius:8px; background:none; color:inherit; font-weight:640; text-decoration:none; white-space:nowrap;
 }
-.nav button:hover, .nav button[aria-pressed=true], .nav button[aria-expanded=true] { background: #ffffff24 }
-.nav button:focus-visible { outline-color: white }
-main { padding-bottom: 25px }
-.intro { padding: clamp(24px, 2.6vw, 43px) 7px clamp(20px, 2.05vw, 34px); display: flex; justify-content: space-between; align-items: flex-start; gap: 18px }
-.lesson-meta { display: flex; flex-wrap: wrap; column-gap: .76em; margin-top: 5px; font-size: clamp(1rem, 1.65vw, 1.75rem); color: #403650; font-weight: 550 }
-.lesson-meta span + span::before { content: "·"; padding-right: .76em; font-weight: 800 }
-.scope { display: inline-flex; gap: .5em; align-items: center; margin-top: 18px; color: #4d405d; font-size: clamp(.9rem, 1.32vw, 1.35rem); white-space: nowrap }
-.panel { background: var(--paper); border: 1px solid #c9a7e8; border-radius: 14px; padding: 18px; min-width: 0 }
-.calendar-panel { padding: 0; overflow: hidden }
-.heading { display: flex; justify-content: space-between; align-items: center; gap: 12px }
-.calendar-panel .heading { padding: clamp(11px, 1vw, 17px) clamp(15px, 1.7vw, 28px); border-bottom: 1px solid var(--line) }
-.tag { display: inline-flex; align-items: center; gap: .45em; background: var(--lilac); color: var(--purple); padding: 4px 10px; border-radius: 8px; font-weight: 740; font-size: .79rem; white-space: nowrap }
-.tag.ok { background: #ccf1e7; color: var(--green-ink) }
-.tag.stop { background: #fbdeec; color: var(--rose-ink) }
-#edition { font-size: clamp(.87rem, 1.45vw, 1.45rem); border-radius: 12px; padding-inline: .68em }
-#edition small { font-size: .7em; color: #206352 }
-#timeline { padding: 10px clamp(22px, 3.8vw, 64px) clamp(15px, 1.8vw, 30px); --step: 16.666667% }
-.axis { position: relative; height: clamp(23px, 2.9vw, 48px); color: #2a143e; font-size: clamp(.81rem, 1.5vw, 1.6rem); font-weight: 740; font-variant-numeric: tabular-nums }
-.axis span { position: absolute; left: calc(var(--step) * var(--hour)); transform: translateX(-50%) }
-.track {
-  height: clamp(74px, 7.3vw, 124px); position: relative; margin-bottom: 0;
-  background: repeating-linear-gradient(90deg, #d6c6e7 0 1px, transparent 1px var(--step)), #fdfbff;
-  border: 1px solid #ded2e9; border-width: 1px 1px 1px 0;
+.top nav :is(a,button):hover,.top nav button[aria-expanded=true] { background:#ffffff22 }
+.top :focus-visible { outline-color:white }
+main { padding-bottom:18px }
+.intro { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:clamp(12px,1.8vw,26px) 6px clamp(13px,1.6vw,24px) }
+h1 { font-size:clamp(2rem,4vw,4.2rem); font-weight:850; letter-spacing:-.06em; line-height:1 }
+.intro p { color:var(--mute); margin-top:5px; font-size:clamp(.97rem,1.42vw,1.5rem) }
+.search { flex:0 1 43%; display:flex; align-items:center; position:relative; gap:8px; color:var(--violet) }
+.search > .icon { position:absolute; left:12px; pointer-events:none; font-size:1.2em }
+.search input { width:100%; min-height:46px; background:white; border:1px solid #a87acb; border-radius:9px; color:var(--ink); padding:7px 10px 7px 43px }
+#search-results { position:absolute; inset:calc(100% + 5px) 0 auto; max-height:min(340px,50vh); overflow:auto; z-index:8; background:white; color:var(--ink); border:1px solid var(--line); box-shadow:0 8px 26px #33114422; border-radius:9px; padding:5px }
+#search-results button { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; padding:8px; min-height:39px; color:inherit; border:0; border-radius:6px; background:white; text-align:left }
+#search-results button:hover { background:var(--soft) }
+#search-results small,#search-results p { color:var(--mute); font-size:.86rem }
+#search-results p { padding:7px }
+.workspace { display:grid; grid-template-columns:minmax(0,2.18fr) minmax(315px,1fr); align-items:stretch; gap:15px }
+.campus { position:relative; display:grid; align-items:center; align-self:start; isolation:isolate; min-width:0; height:clamp(440px,36vw,561px); border-radius:18px; overflow:hidden;
+  background:radial-gradient(circle,#a678cc31 .75px,transparent 1.15px) 0 0/9px 9px,#f6efff;
 }
-.track::before { position: absolute; content: ""; left: 0; right: 0; top: -20px; height: 19px; background: repeating-linear-gradient(90deg, #baa5d3 0 1px, transparent 1px var(--step)); pointer-events: none }
-.slot { position: absolute; inset-block: -1px; border-radius: 10px; display: grid; align-content: center; padding: 0 clamp(7px, 1.3vw, 22px); font-size: clamp(.95rem, 1.85vw, 2rem); line-height: 1.17; font-weight: 780; letter-spacing: -.025em }
-.slot small { display: block; font-size: .83em; font-weight: 560; letter-spacing: 0; margin-top: .18em }
-.previous { left: 0; width: 25%; background: #d8bdf7; color: #260d3b; z-index: 1 }
-.lesson { background: var(--bright); color: white; z-index: 2 }
-.lesson.published { background: var(--purple) }
-.projection { background: #e8f4fe; color: #15435c; border: 2px dashed #427a9b; z-index: 3 }
-.blocked { background: #fde4f0; color: var(--rose-ink); border: 2px dashed #a94e77; z-index: 3 }
-.gap-line {
-  position: absolute; inset-block: 0; left: 25%; display: flex; align-items: center; justify-content: center;
-  background: repeating-linear-gradient(135deg,#f7f0ff 0 5px,#eedef8 5px 8px,#fdfaff 8px 11px);
-  color: #28123a; text-align: center;
+.landscape { position:absolute; width:100%; color:#9663bc; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
+.landscape-top { top:0; height:25% }
+.landscape-bottom { bottom:0; height:18%; opacity:.75; transform:scaleX(-1) }
+.track-map { position:relative; margin:34px 6px 12px; isolation:isolate }
+.route-lines { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; fill:none; stroke:var(--violet); stroke-width:10; z-index:-1; stroke-linecap:round }
+.small-lines { display:none }
+#stops { position:relative; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); grid-template-rows:repeat(2,118px); gap:17px 0; padding:13px 15px 0; list-style:none }
+.stop { grid-column:var(--desktop-col); grid-row:var(--desktop-row); display:grid; justify-items:center; min-width:0; position:relative }
+.stop button { display:grid; justify-items:center; align-content:start; width:100%; gap:2px; padding:0 1px; border:0; border-radius:12px; min-width:0; background:none; color:var(--ink); line-height:1.11 }
+.stop button:focus-visible { outline-offset:1px }
+.stop .number { position:relative; top:-6px; min-height:16px; font-size:.73rem; font-weight:800; font-variant-numeric:tabular-nums; color:var(--violet) }
+.stop .bubble { position:relative; display:grid; place-items:center; width:clamp(53px,5.25vw,88px); height:clamp(53px,5.25vw,88px); border-radius:50%; border:2px solid #320754; background:white; color:#2d0b48; transition:transform .18s ease, box-shadow .18s ease }
+.bubble .icon { width:56%; height:56%; stroke-width:1.7 }
+.fill { fill:var(--icon-fill,none) }
+.bubble { --icon-fill:var(--tone) }
+.stop .stop-title { margin-top:1px; font-weight:800; font-size:clamp(.66rem,1.06vw,1.15rem); letter-spacing:-.02em; text-align:center; text-wrap:balance }
+.stop .name { color:var(--mute); font-size:clamp(.59rem,.88vw,.92rem); text-align:center }
+.stop :is(button:hover,button[aria-pressed=true]) .bubble { transform:translateY(-3px); box-shadow:0 5px 0 #59407235 }
+.stop button[aria-pressed=true] .bubble { color:#fff; background:var(--violet); transform:none; box-shadow:0 0 0 3px #f7eaff,0 0 0 6px var(--tone) }
+.stop button[aria-pressed=true] .bubble { --icon-fill:#ffffff1a }
+.stop button[aria-pressed=true] .stop-title { color:var(--violet) }
+.panel { background:white; border:1px solid var(--line); border-radius:14px; min-width:0 }
+.activity { padding:clamp(12px,1.45vw,22px); align-self:stretch }
+.activity-head { display:flex; align-items:center; gap:10px; margin-bottom:6px }
+.activity-head .mark { display:grid; place-items:center; width:42px; height:42px; flex:none; background:color-mix(in srgb,var(--tone) 35%,white); color:var(--violet); border-radius:9px; font-size:1.2em }
+.activity-head h2 { font-size:clamp(1.65rem,2.65vw,2.85rem); line-height:1.02; letter-spacing:-.051em; font-weight:820 }
+.activity-head p { font-size:.83rem; color:var(--violet); font-weight:760; line-height:1.1; margin-bottom:2px }
+.question { font-weight:740; font-size:clamp(1rem,1.33vw,1.3rem); line-height:1.22; text-wrap:balance }
+.activity-intro { color:var(--mute); font-size:clamp(.84rem,1vw,.98rem); margin-top:4px }
+.activity fieldset { min-width:0; border:0; margin:9px 0 0; padding:0 }
+.activity legend { font-weight:720; font-size:.86rem; padding:0; color:var(--violet); margin-bottom:4px }
+.choices { display:flex; gap:5px; flex-wrap:wrap }
+.choice { position:relative; display:flex; align-items:center; min-height:36px; border:1px solid var(--line); border-radius:8px; font-size:.84rem; line-height:1.13; cursor:pointer }
+.choice input { position:absolute; inset:0; margin:0; opacity:0 }
+.choice span { padding:6px 8px; font-weight:630; pointer-events:none }
+.choice:has(input:checked) { background:var(--soft); border-color:#9551bd; color:var(--violet) }
+.choice:has(input:focus-visible) { outline:3px solid #19719b; outline-offset:2px }
+.primary,.quiet { border:1px solid var(--line); border-radius:9px; padding:7px 10px; min-height:40px; font-weight:700; font-size:.92rem; color:var(--violet); background:white }
+.quiet:hover,.tour-step:hover { background:var(--soft) }
+a.quiet { display:inline-flex; align-items:center; text-decoration:none }
+.primary { display:flex; align-items:center; justify-content:center; gap:7px; width:100%; background:var(--violet); color:#fff; border-color:var(--violet); margin-top:8px }
+.primary:hover { background:#6500a8 }
+.primary:disabled { opacity:.58; cursor:progress }
+.example { position:relative; font-size:.87rem; margin-top:9px }
+.example-list { list-style:none; padding:0; display:grid; gap:4px }
+.example-list li { display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:37px; border-radius:8px; background:#f7f2fc; padding:5px 8px; line-height:1.16 }
+.example-list small,.example-caption,.sound-preview small { display:block; font-size:.78rem; color:var(--mute); margin-top:2px }
+.mini-tag { color:var(--violet); background:#e9ddf7; border-radius:21px; padding:2px 6px; font-size:.7rem; font-weight:720; text-align:center }
+.example-caption { margin-top:4px }
+.feedback { background:#e5f6ef; color:var(--safe); border-radius:8px; padding:6px 8px; font-size:.84rem; margin-top:7px; font-weight:670 }
+.feedback.blocked { background:#fbe5f0; color:var(--warn) }
+.explain { margin-top:7px; font-size:.82rem }
+summary { color:var(--violet); font-weight:740 }
+.explain p,.publication p { margin-top:4px; color:var(--mute) }
+.explain p:last-child { color:var(--ink) }
+.seat-counters { display:flex; gap:7px; align-items:baseline; color:var(--mute); font-size:.8rem }
+.seat-counters strong { font-size:1.23rem; font-variant-numeric:tabular-nums; color:var(--violet) }
+.seats { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:3px }
+.seats span { display:grid; place-items:center; height:14px; background:#eae0f3; color:var(--violet); border-radius:3px; font-size:.78rem; line-height:1; font-weight:800 }
+.seats span.occupied { background:#bce6dd }
+.seats span.missing { background:#f7d8e6; color:var(--warn) }
+.example-link { display:inline-flex; align-items:center; gap:.3em; font-weight:750; color:var(--violet); margin-top:7px; text-underline-offset:.2em }
+.phone-preview,.sound-preview { display:flex; align-items:center; gap:8px; background:#f4eefb; border-radius:8px; padding:7px 9px }
+.phone-preview > .icon { color:var(--violet); font-size:1.9em }
+.phone-preview small,.phone-preview strong,.phone-preview span { display:block; line-height:1.24 }
+.phone-preview small { font-size:.73rem; color:var(--mute) }
+.phone-preview span { color:var(--violet); font-weight:740 }
+.sound-meter { display:flex; align-items:center; gap:3px; height:33px }
+.sound-meter span { width:4px; height:4px; border-radius:3px; background:#9579af }
+.sound-meter.speaking span { height:11px; background:#277b69 }
+.sound-meter.speaking span:nth-child(2n) { height:22px }
+.sound-meter.speaking span:nth-child(3) { height:32px }
+.video-preview { display:grid; grid-template-columns:min-content 1fr max-content; align-items:center; gap:3px 6px; padding:8px; color:white; background:#3a1658; border-radius:8px }
+.video-preview progress { grid-column:1/-1; width:100%; height:8px; accent-color:var(--mint) }
+.video-preview span { font-size:.78rem; opacity:.87 }
+.empty-note,.publication { border-radius:8px; padding:8px; background:#f7f2fc }
+.tour { display:grid; grid-template-columns:max-content repeat(3,minmax(0,1fr)); gap:8px; align-items:center; padding:8px 11px; margin-top:14px }
+.tour h2 { font-size:clamp(1.13rem,2.1vw,2.2rem); letter-spacing:-.045em; padding-inline:5px 13px; border-right:1px solid var(--line) }
+.tour-step { display:flex; align-items:center; gap:7px; min-height:47px; padding:5px 7px; border:none; border-radius:8px; text-align:left; color:var(--ink); background:none; text-decoration:none; line-height:1.17 }
+.tour-step > .icon { color:var(--violet); font-size:1.48em }
+.tour-step strong,.tour-step small { display:block }
+.tour-step small { color:var(--mute); font-size:.78rem; margin-top:2px }
+.guide { padding:12px; margin-bottom:10px }
+.section-head { display:flex; align-items:center; justify-content:space-between; gap:7px }
+.guide p { margin-top:4px }
+.guide-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px }
+footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-block:8px; gap:4px; font-size:.77rem; color:var(--mute) }
+footer button { background:none; border:none; color:var(--violet); text-decoration:underline; padding:4px }
+#log { padding:12px }
+#log li { margin-top:4px }
+#timetable-frame { display:block; width:100%; height:calc(100dvh - clamp(54px,4vw,70px)); border:none }
+@media (min-width:851px) and (max-height:680px) {
+  .top-inner { min-height:48px }
+  .intro { padding-block:10px }
+  h1 { font-size:clamp(2rem,3.55vw,3.45rem) }
+  .campus { height:425px }
+  .activity { padding:11px 13px }
+  .activity-head .mark { width:36px; height:36px }
+  .activity-head h2 { font-size:clamp(1.4rem,2.25vw,2rem) }
+  .tour { margin-top:8px }
+  #timetable-frame { height:calc(100dvh - 48px) }
 }
-.gap-line::before, .gap-line::after { content: ""; flex: 1; border-top: 2px dashed #624274; margin-inline: clamp(5px, 1.4vw, 24px) }
-.gap-line strong { display: block; font-size: clamp(1.15rem, 2.45vw, 2.7rem); white-space: nowrap; letter-spacing: -.045em; line-height: 1 }
-.gap-line small { display: block; font-size: clamp(.75rem, 1.8vw, 1.9rem); line-height: 1.18 }
-.gap-line.short::before, .gap-line.short::after { display: none }
-.gap-line.short strong { font-size: clamp(.75rem, 1.28vw, 1.35rem) }
-.short-title, .track-caption.start { display: none }
-.track-caption { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; margin-top: 9px; color: var(--mute); font-size: clamp(.79rem, 1.14vw, 1.12rem) }
-.track-caption .accent { color: var(--purple); font-weight: 720 }
-.track-caption .preview-text { color: #164a65 }
-.track-caption .blocked-text { color: var(--rose-ink) }
-.process {
-  position: relative; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 0;
-  padding: 0; margin: clamp(20px, 1.7vw, 28px) 0 clamp(20px, 2.45vw, 40px); list-style: none;
+@media (max-width:1050px) {
+  .stop .stop-title { font-size:clamp(.61rem,1.04vw,.82rem) }
 }
-.process::before {
-  content: ""; position: absolute; left: 8.33%; right: 8.33%; top: clamp(10px, 1.15vw, 18px);
-  border-top: 2px solid #c6b1dc;
+@media (max-width:850px) {
+  .workspace { grid-template-columns:1fr; gap:10px }
+  .campus { height:340px }
+  .stop .stop-title { font-size:.82rem }
+  .stop .name { font-size:.72rem }
+  .activity { scroll-margin-top:8px }
 }
-.process li { position: relative; display: grid; justify-items: center; align-content: start; gap: 5px; color: #3c2154; font-size: clamp(.74rem, 1.45vw, 1.5rem); font-weight: 720 }
-.process .step-icon { display: grid; place-items: center; width: clamp(20px, 2.25vw, 37px); height: clamp(20px, 2.25vw, 37px); border: 2px solid #a692bc; border-radius: 50%; background: var(--bg) }
-.step-icon .icon { width: 65%; height: 65%; stroke-width: 3 }
-.process li.done .step-icon, .process li.current .step-icon { border-color: var(--bright); background: var(--bright); color: white }
-.process li.current > span:last-child { background: #e7d4fa; border-radius: 30px; padding-inline: .55em }
-.action-panel {
-  background: #ecdff8; border-radius: 15px; padding: clamp(14px, 1.45vw, 24px) clamp(15px, 2.25vw, 38px);
-  display: grid; grid-template-columns: minmax(0,1fr) max-content; align-items: center; gap: 13px clamp(16px, 2vw, 32px)
+@media (max-width:630px) {
+  .top-inner,main { padding-inline:12px }
+  .top-inner { flex-direction:column; align-items:flex-start; gap:0; padding-top:6px }
+  .top nav { display:flex; align-self:stretch; justify-content:space-between; gap:0 }
+  .top nav :is(a,button) { padding-inline:4px; gap:4px; font-size:.8rem; min-height:36px }
+  .intro { flex-direction:column; align-items:stretch; gap:7px; padding-inline:0 }
+  .search input { min-height:39px; font-size:.9rem }
+  .campus { height:349px; border-radius:12px }
+  .landscape { opacity:.55 }
+  .landscape-top { height:19% }
+  .landscape-bottom { height:13% }
+  .track-map { margin:12px 3px 0 }
+  #stops { grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(3,92px); gap:7px 0; padding:3px 9px 0 }
+  .stop { grid-column:var(--mobile-col); grid-row:var(--mobile-row) }
+  .wide-lines { display:none }
+  .small-lines { display:block; stroke-width:7 }
+  .stop .bubble { width:45px; height:45px }
+  .stop .stop-title { font-size:clamp(.61rem,2.32vw,.78rem) }
+  .stop .name { font-size:.65rem }
+  .stop .number { font-size:.65rem; min-height:12px }
+  .tour { display:flex; flex-wrap:wrap; gap:2px }
+  .tour h2 { border:0; flex:1 0 100%; padding:3px 4px }
+  .tour-step { flex:1 0 46%; min-width:0; font-size:.87rem }
+  #timetable-frame { height:calc(100dvh - 74px) }
 }
-.action-panel.error { background: #fce4f0 }
-.action-panel.good { background: #daf2eb }
-.action-panel.start { min-height: clamp(95px, 8.65vw, 145px) }
-.status { color: #2b1541; min-width: 0; font-size: clamp(.95rem, 1.48vw, 1.55rem); line-height: 1.37 }
-.action-panel .status { display: flex; align-items: center; gap: clamp(10px, 1.5vw, 26px) }
-.status .status-icon { height: 3.15em; width: 4.7em; display: grid; place-items: center; border-right: 1px solid #bca3d3; flex: 0 0 auto; padding-right: .75em }
-.status .status-icon .icon { height: 2.45em; width: 2.45em }
-.status strong { display: block; font-size: clamp(1.2rem, 2.36vw, 2.5rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.13; margin-bottom: .14em }
-.status.error, .action-panel.error .status { color: var(--rose-ink) }
-.status.good, .action-panel.good .status { color: var(--green-ink) }
-.controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px }
-#actions { margin: 0; justify-content: flex-end; max-width: 37vw }
-.button {
-  display: inline-flex; justify-content: center; align-items: center; gap: .55em;
-  min-height: 42px; border: 1px solid #d5bee9; border-radius: 9px; padding: 7px 12px; background: #fff; color: var(--purple);
-  font-size: .9rem; font-weight: 700; text-align: center; line-height: 1.22;
-}
-.button:hover:not(:disabled), .button[aria-pressed=true] { background: #f3e7fb }
-.button[aria-pressed=true] { border-color: #9364bb }
-.button.primary { color: #fff; background: var(--purple); border-color: var(--purple); font-size: clamp(1rem, 1.65vw, 1.65rem); padding: .62em 1.1em; border-radius: 12px }
-.button.primary:hover { background: #6300ac }
-.action-extra { grid-column: 1 / -1; margin-top: 0; justify-self: end; max-width: 100% }
-.action-extra summary { margin: 0 }
-#guide-panel { margin-bottom: 16px; background: #fffafb }
-#guide-panel .heading { margin-bottom: 7px }
-#guide-text { color: var(--mute) }
-#guide-text strong { color: var(--purple) }
-.decision-panel { margin-bottom: 14px; padding: 15px 19px }
-.meta { color: var(--mute); font-size: .9rem; margin-top: 4px }
-.weight { display: flex; align-items: center; gap: 8px 13px; flex-wrap: wrap; margin: 8px 0 9px; font-size: .92rem; font-weight: 690 }
-select { min-height: 38px; max-width: 100%; background: #fbf8fe; border: 1px solid #ccb5e5; border-radius: 8px; padding: 5px 8px; color: var(--ink) }
-.options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px }
-.option {
-  text-align: left; color: var(--ink); border: 1px solid #ddd0eb; border-radius: 11px; padding: 9px 13px; min-width: 0; background: white;
-}
-.option[aria-pressed=true] { background: #f0e2ff; border: 1px solid #8348af; box-shadow: inset 0 0 0 1px #8348af }
-.option:hover:not(:disabled) { background: #f6edff }
-.option strong { display: block; margin-top: 2px; font-size: clamp(1.03rem, 1.55vw, 1.55rem); letter-spacing: -.04em }
-.option small { display: block; font-size: .85rem; color: var(--mute) }
-summary { color: var(--purple); font-weight: 690; margin-top: 7px; font-size: .93rem }
-details > p, details > div { margin-top: 8px }
-table { width: 100%; border-collapse: collapse; font-size: .88rem; line-height: 1.28 }
-th, td { padding: 7px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle }
-th { color: var(--mute) }
-.preview-grid, .results { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 10px }
-.preview-grid .tile:nth-child(2) { border-color: #9dc7e3; background: #eef7ff }
-.results .tile:nth-child(2) { border-color: #9fcec2; background: #eef9f4 }
-.result-note { color: var(--green-ink); font-size: .9rem; font-weight: 710; margin-top: 6px }
-#views, #technical { margin-top: 13px; scroll-margin-top: 10px }
-#roles-panel { margin-top: 9px }
-.link-button { display: inline-flex; align-items: center; gap: .4em; color: var(--purple); background: transparent; border: 0; font-size: clamp(1rem, 1.45vw, 1.45rem); text-decoration: underline; text-underline-offset: .22em; padding: 4px 8px; font-weight: 720 }
-.link-button[aria-expanded=true] .icon { transform: rotate(90deg) }
-.view-grid, .system-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 10px }
-.system-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
-.tile { border: 1px solid var(--line); border-radius: 11px; padding: 12px; background: #fcfaff; min-width: 0 }
-.tile p { margin-top: 4px }
-.tile code { overflow-wrap: anywhere }
-.big-time { font-size: clamp(1.1rem, 2vw, 1.8rem); font-weight: 780; letter-spacing: -.035em }
-.alert-text { color: var(--rose-ink) }
-.log { padding-left: 22px; font-size: .9rem }
-.log li { padding: 4px 2px }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82rem; background: #f4eef9; border-radius: 8px; padding: 12px }
-hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0 }
-footer { margin-top: 18px; color: var(--mute); font-size: .79rem }
-body:not([data-stage=start]) h1 { font-size: clamp(2rem, 3.15vw, 3.4rem) }
-body:not([data-stage=start]) .intro { padding-block: 13px 15px }
-body:not([data-stage=start]) .lesson-meta { font-size: clamp(.88rem, 1.2vw, 1.35rem) }
-body:not([data-stage=start]) .calendar-panel h2 { font-size: clamp(1.18rem, 1.58vw, 1.7rem) }
-body:not([data-stage=start]) .track { height: clamp(53px, 4.4vw, 76px) }
-body:not([data-stage=start]) .slot { font-size: clamp(.82rem, 1.4vw, 1.48rem) }
-body:not([data-stage=start]) #timeline { padding-bottom: 10px }
-body:not([data-stage=start]) .axis { height: clamp(22px, 2.1vw, 36px); font-size: clamp(.7rem, 1.12vw, 1.15rem) }
-body:not([data-stage=start]) .track::before { height: 10px; top: -11px }
-body:not([data-stage=start]) .process { margin-block: 11px 14px }
-body:not([data-stage=start]) .status strong { font-size: clamp(1.14rem, 1.8vw, 1.9rem) }
-body:not([data-stage=start]) .status { font-size: clamp(.85rem, 1.14vw, 1.15rem) }
-@media (min-width: 701px) {
-  body:is([data-stage=options],[data-stage=drafted],[data-stage=checked],[data-stage=published],[data-stage=retained]) main {
-    display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(248px, 1fr); column-gap: 13px;
-  }
-  main > * { grid-column: 1 / -1 }
-  #decision-panel { grid-column: 1; margin-bottom: 0 }
-  #decision-panel:not([hidden]) + #action-panel {
-    grid-column: 2; grid-template-columns: 1fr; align-content: center; padding: 14px 18px;
-  }
-  #decision-panel:not([hidden]) + #action-panel #actions { justify-content: flex-start }
-  #decision-panel:not([hidden]) + #action-panel .status-icon { display: none }
-  #decision-panel:not([hidden]) + #action-panel .action-extra { justify-self: start }
-  #decision-panel:has(details[open]) + #action-panel { align-self: start }
-}
-@media (min-width: 701px) and (max-height: 680px) {
-  .bar { min-height: 52px }
-  .intro, body:not([data-stage=start]) .intro { padding-block: 12px }
-  h1 { font-size: clamp(2.4rem, 4.1vw, 3.5rem) }
-  body:not([data-stage=start]) h1 { font-size: clamp(2rem, 3vw, 2.65rem) }
-  .lesson-meta { font-size: 1.05rem }
-  .scope { margin-top: 9px }
-  .calendar-panel .heading { padding-block: 8px }
-  .calendar-panel h2 { font-size: 1.6rem }
-  #timeline, body:not([data-stage=start]) #timeline { padding-block: 7px 10px }
-  .axis, body:not([data-stage=start]) .axis { height: 27px; font-size: .99rem }
-  .track { height: 72px }
-  body:not([data-stage=start]) .track { height: 54px }
-  .track::before { top: -11px; height: 10px }
-  .track-caption { margin-top: 6px }
-  .process, body:not([data-stage=start]) .process { margin-block: 10px 12px }
-  .process::before { top: 12px }
-  .process li { gap: 3px; font-size: 1rem }
-  .process .step-icon { width: 25px; height: 25px }
-  .action-panel.start { min-height: 91px }
-  .action-panel { padding-block: 12px }
-  .action-panel .status strong { font-size: clamp(1.25rem, 2.1vw, 1.9rem) }
-  .decision-panel { padding-block: 10px }
-}
-@media (max-width: 920px) {
-  .scope { margin-top: 7px }
-  .status .status-icon { width: 3.75em }
-  .track::before { top: -10px; height: 9px }
-  #timeline { padding-inline: 25px }
-}
-@media (max-width: 700px) {
-  .bar, main { padding-inline: 13px }
-  .bar { flex-direction: column; align-items: flex-start; gap: 1px; padding-top: 8px }
-  .brand { margin-left: 4px }
-  .nav { width: 100%; justify-content: space-between; gap: 1px }
-  .nav button { padding-inline: 5px; font-size: .8rem; gap: .29em; min-height: 41px }
-  .nav .icon { width: 1.08em; height: 1.08em }
-  .intro { flex-direction: column-reverse; gap: 3px; padding-inline: 2px; padding-block: 12px }
-  .scope { margin: 0; font-size: .78rem }
-  .lesson-meta { font-size: .88rem; column-gap: .44em }
-  .lesson-meta span + span::before { padding-right: .44em }
-  h1 { font-size: clamp(1.95rem, 7.5vw, 2.85rem); line-height: 1.06 }
-  #timeline { padding: 8px 19px 13px }
-  .axis { height: 25px }
-  .axis span { font-size: .68rem }
-  .slot { padding-inline: 6px; border-radius: 7px; overflow-wrap: anywhere }
-  .full-title { display: none }
-  .short-title { display: inline }
-  .gap-line::before, .gap-line::after { display: none }
-  .gap-line.short span { display: none }
-  .track-caption.start { display: flex }
-  .calendar-panel .heading { padding-inline: 10px }
-  .process li { font-size: clamp(.6rem, 2.5vw, .77rem) }
-  .action-panel { grid-template-columns: 1fr; gap: 8px; padding: 12px }
-  .action-panel .status { gap: 8px }
-  .status .status-icon { width: 2.8em; padding-right: .4em; height: 2.4em }
-  .status .status-icon .icon { width: 1.94em; height: 1.94em }
-  .status strong { line-height: 1.16 }
-  #actions { max-width: 100%; justify-content: stretch }
-  #actions .primary { width: 100% }
-  .action-extra { justify-self: start }
-  .view-grid, .system-grid { grid-template-columns: 1fr }
-  .decision-panel { padding: 10px; margin-bottom: 8px }
-  .options, .preview-grid, .results { gap: 5px }
-  .option, .tile { padding: 7px }
-  .option .tag { font-size: .67rem; padding: 2px 6px }
-  .option small, .meta { font-size: .78rem }
-  body:not([data-stage=start]) .intro { padding-block: 8px }
-  body:not([data-stage=start]) h1 { font-size: clamp(1.65rem, 6.7vw, 2.6rem) }
-  body:not([data-stage=start]) .process { margin-block: 8px }
-}
+@media (prefers-reduced-motion:reduce) { * { transition:none !important } }
 </style>
 </head>
 <body>
 <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h.01M12 14h.01M17 14h.01m-10 4h.01M12 18h.01M17 18h.01"/></symbol>
-<symbol id="i-flow" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Zm0 4 10 5 10-5M2 16l10 5 10-5"/></symbol>
-<symbol id="i-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.8 7M3 7v4h4m5-4v5l3 2"/></symbol>
-<symbol id="i-guide" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></symbol>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10H3V10Z"/><path d="M10 20v-6h4v6"/></symbol>
-<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6V3Zm8 0v5h5M9 12h7m-7 4h7"/></symbol>
-<symbol id="i-calculator" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M7 8h10m-9 5h.01m4 0h.01m4 0h.01m-8 4h.01m4 0h.01m4 0h.01"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-<symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
-<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
-<symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 17H2L12 3Zm0 6v4m0 3h.01"/></symbol>
+<symbol id="i-path" viewBox="0 0 42 24"><circle cx="7" cy="12" r="4"/><circle cx="21" cy="12" r="4"/><circle cx="35" cy="12" r="4"/><path d="M11 12h6m8 0h6"/></symbol>
+<symbol id="i-search" viewBox="0 0 32 32"><circle class="fill" cx="13" cy="13" r="8"/><path d="m19 19 8 8"/></symbol>
+<symbol id="i-teacher" viewBox="0 0 32 32"><rect class="fill" x="4" y="5" width="24" height="15" rx="2"/><path d="M16 20v7m-6 0h12M9 10h14m-14 5h8"/></symbol>
+<symbol id="i-list" viewBox="0 0 32 32"><rect class="fill" x="6" y="4" width="20" height="24" rx="3"/><path d="m10 11 2 2 3-4m3 2h4m-12 8 2 2 3-4m3 2h4"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 32 32"><rect class="fill" x="4" y="6" width="24" height="22" rx="4"/><path d="M10 3v6m12-6v6M4 13h24m-17 5h.02m5 0h.02m5 0h.02m-10 5h.02m5 0h.02m5 0h.02"/></symbol>
+<symbol id="i-phone" viewBox="0 0 32 32"><rect class="fill" x="8" y="3" width="16" height="26" rx="4"/><path d="M13 8h6m-5 16h4m-4-10h4m-4 4h4"/></symbol>
+<symbol id="i-book" viewBox="0 0 32 32"><path class="fill" d="M3 7q8-3 13 3 6-6 13-3v18q-8-3-13 3-6-6-13-3V7Z"/><path d="M16 10v18m-8-14 4 1m-4 3 4 1m8-4 4-1m-4 5 4-1"/></symbol>
+<symbol id="i-people" viewBox="0 0 32 32"><circle class="fill" cx="12" cy="10" r="5"/><path class="fill" d="M3 26v-4a9 9 0 0 1 18 0v4Z"/><path d="M24 7a4 4 0 0 1 0 8m1 4a6 6 0 0 1 4 6"/></symbol>
+<symbol id="i-camera" viewBox="0 0 32 32"><rect class="fill" x="3" y="7" width="18" height="18" rx="4"/><path class="fill" d="m21 13 7-5v16l-7-5Z"/><path d="M8 12h3"/></symbol>
+<symbol id="i-play" viewBox="0 0 32 32"><rect class="fill" x="3" y="5" width="26" height="22" rx="4"/><path d="m13 11 8 5-8 5v-10Z"/></symbol>
+<symbol id="i-exam" viewBox="0 0 32 32"><path class="fill" d="M8 4h13l5 5v19H8V4Z"/><path d="M21 4v6h5m-13 9 3 3 5-7"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 32 32"><path class="fill" d="m5 21 15-15a3 3 0 0 1 4 0l2 2a3 3 0 0 1 0 4L11 27l-7 1Z"/><path d="m18 8 6 6M5 21l6 6"/></symbol>
+<symbol id="i-cap" viewBox="0 0 32 32"><path class="fill" d="m2 12 14-7 14 7-14 7Z"/><path d="M8 15v7q8 6 16 0v-7m4-2v9"/></symbol>
+<symbol id="i-guide" viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="16" rx="2"/><path d="m10 28 6-7 6 7m-6-7v8"/></symbol>
+<symbol id="i-reset" viewBox="0 0 32 32"><path d="M26 13a11 11 0 0 0-19-4l-3 4m0-7v7h7m-5 6a11 11 0 0 0 19 4l3-4m0 7v-7h-7"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 32 32"><path d="M6 16h19m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 32 32"><path d="M26 16H7m7-7-7 7 7 7"/></symbol>
+<symbol id="i-check" viewBox="0 0 32 32"><path d="m7 16 6 6L25 9"/></symbol>
+<symbol id="i-x" viewBox="0 0 32 32"><path d="m9 9 14 14m0-14L9 23"/></symbol>
+<symbol id="i-tree" viewBox="0 0 42 70"><path d="M21 65V31m0 14 7-7m-7 14-7-7m7 9C6 54 3 47 7 37c-3-7 0-13 5-16 0-6 4-11 9-11s10 5 10 11c5 3 7 9 4 16 5 10 1 17-14 17Z"/></symbol>
+<symbol id="i-campus" viewBox="0 0 1000 135">
+  <path d="M1 126c73-4 95-46 191-46 41 0 69 14 100 19 61 10 157-14 242-12 110 1 126 32 207 31 88-2 163-36 259-6M170 126c94 4 166-8 205-17m155 9c43 21 116 22 161 7"/>
+  <path d="M364 87V43h61m132 45V43h67v42M419 92h145v-8H419Zm6-8V31h132v53M417 31l74-24 74 24Zm73-24V0m0 1c8-3 12 5 21 2v9c-9 4-13-6-21-2m-48 38h9v35h-9Zm21 0h9v35h-9Zm21 0h9v35h-9Zm21 0h9v35h-9Zm21 0h9v35h-9ZM378 55h9v15h-9Zm21 0h9v15h-9Zm173 0h9v15h-9Zm21 0h9v15h-9Z"/>
+  <path d="M760 111V60l63-14 66 8v48m-66 6V46m66 54V38l27-7v64m-142-24 9-2v10l-9 2Zm16-4 9-2v10l-9 2Zm17-3 8-2v10l-8 2Zm28-4 9 1v10l-9-1Zm17 2 9 1v10l-9-1Zm17 2 9 1v10l-9-1Zm-34 14 9 1v10l-9-1Zm17 2 9 1v10l-9-1Zm17 2 9 1v10l-9-1Z"/>
+  <use href="#i-tree" x="31" y="56" width="41" height="67"/><use href="#i-tree" x="91" y="36" width="42" height="63"/><use href="#i-tree" x="146" y="22" width="42" height="67"/>
+  <use href="#i-tree" x="298" y="32" width="44" height="65"/><use href="#i-tree" x="322" y="19" width="46" height="74"/>
+  <use href="#i-tree" x="672" y="38" width="48" height="78"/><use href="#i-tree" x="934" y="45" width="39" height="65"/>
+  <path d="M211 83q-3-15 14-16 8-22 26-9 18-3 20 18m449 36q-5-21 13-20 8-12 20-6 13 0 14 14M644 91q0-12 11-11 7-11 16-2"/>
+</symbol>
 </svg>
-<header><div class="bar">
-<div class="brand"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Oikeaan luokkaan</span></div>
-<nav class="nav" aria-label="Työnäytteen näkymät">
-<button id="systems" aria-pressed="false" aria-controls="technical"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg>Tietovirta</button>
-<button id="audit" aria-pressed="false" aria-controls="technical"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg>Muutosloki</button>
-<button id="guide" aria-expanded="false" aria-controls="guide-panel"><svg class="icon" aria-hidden="true"><use href="#i-guide"/></svg>Esitysvihjeet</button>
-<button id="reset"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Alkuun</button>
-</nav>
-</div></header>
-<main>
-<section class="intro" aria-labelledby="title">
-  <div><h1 id="title">Kirjaamisen harjoitus</h1>
-    <p class="lesson-meta"><span>Maanantai 18.1.2027</span><span>Ryhmä R1</span><span id="student-count">24 opiskelijaa</span></p>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#polku"><svg class="icon" aria-hidden="true"><use href="#i-path"/></svg><span>Opiskelijan matka</span></a>
+    <nav aria-label="Työnäyte">
+      <a id="open-timetable" href="#lukkari"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Lukujärjestys</a>
+      <a id="back-map" href="#polku" hidden><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Palaa karttaan</a>
+      <button id="open-guide" type="button" aria-expanded="false" aria-controls="guide"><svg class="icon" aria-hidden="true"><use href="#i-guide"/></svg>Esitysvihjeet</button>
+      <button id="reset-demo" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Alkuun</button>
+    </nav>
   </div>
-  <span class="scope"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Kuvitteellinen työnäyte</span>
-</section>
-<section id="guide-panel" class="panel" aria-labelledby="guide-title" hidden>
-  <div class="heading"><h2 id="guide-title">Esitysvihjeet</h2><button id="guide-close" class="button" type="button">Sulje</button></div>
-  <div id="guide-text"></div>
-</section>
-<section class="panel calendar-panel" aria-labelledby="day-heading">
-  <div class="heading"><h2 id="day-heading">Opiskelijan päivä</h2><span class="tag ok" id="edition"></span></div>
-  <div id="timeline"></div>
-</section>
-<ol id="process" class="process" aria-label="Suunnittelupäivän vaiheet 12.1.2027"></ol>
-<section class="panel decision-panel" id="decision-panel" aria-labelledby="decision-heading" hidden>
-  <div class="heading"><h2 id="decision-heading">Muutospäätös</h2><span class="tag" id="version"></span></div>
-  <div id="decisions"></div>
-</section>
-<section class="action-panel" id="action-panel" aria-label="Seuraava työvaihe">
-  <div id="status" class="status" aria-live="polite"></div>
-  <div class="controls" id="actions"></div>
-</section>
-<section id="views" tabindex="-1" aria-labelledby="view-heading">
-  <h2 id="view-heading"><button id="roles" type="button" class="link-button" aria-expanded="false" aria-controls="roles-panel">Mitä käyttäjät näkevät? <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button></h2>
-  <div id="roles-panel" class="panel" hidden>
-    <div class="heading"><h3>Voimassa oleva lukujärjestys</h3><span class="tag" id="role-edition"></span></div>
-    <div class="controls"><button id="student" class="button" aria-pressed="false">Opiskelijan näkymä</button><button id="teacher" class="button" aria-pressed="false">Opettajan näkymä</button><button id="calendar" class="button">Lataa kalenteri (.ics)</button></div>
-    <div id="role-views" class="view-grid"></div>
-    <div id="incident"></div>
+</header>
+<main id="map-page">
+  <section class="intro" aria-labelledby="heading">
+    <div><h1 id="heading" tabindex="-1">Opiskelijan polku</h1><p>12 pysäkkiä hakemisesta valmistumiseen</p></div>
+    <search class="search">
+      <label for="system-search" class="sr-only">Hae palvelua tai tekemistä</label>
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="system-search" type="search" placeholder="Hae palvelua tai tekemistä" autocomplete="off" maxlength="60" aria-controls="search-results">
+      <div id="search-results" hidden></div>
+    </search>
+  </section>
+  <section class="guide panel" id="guide" aria-labelledby="guide-title" hidden>
+    <div class="section-head"><h2 id="guide-title">Esitysvihjeet</h2><button class="quiet" id="close-guide" type="button">Sulje</button></div>
+    <p>Valitse kuulijalle tuttu tilanne. Pyydä häntä arvioimaan, mitä kokeessa pitäisi tapahtua, ja näyttäkää tulos yhdessä.</p>
+    <div class="guide-actions">
+      <button class="quiet" data-stop="2" type="button">0.00 · Kokeile tilan riittävyyttä</button>
+      <a class="quiet" href="#lukkari">0.40 · Näytä lukujärjestysmuutos</a>
+      <button class="quiet" data-stop="5" type="button">2.10 · Tarkista mobiilinäkymä</button>
+    </div>
+  </section>
+  <div class="workspace">
+    <section class="campus" aria-label="Opiskelijan polun kartta">
+      <svg class="landscape landscape-top" viewBox="0 0 1000 135" preserveAspectRatio="none" aria-hidden="true"><use href="#i-campus"/></svg>
+      <div class="track-map">
+        <svg class="route-lines wide-lines" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M95 58H1112Q1168 58 1168 111V125Q1168 182 1112 182H95"/>
+        </svg>
+        <svg class="route-lines small-lines" viewBox="0 0 400 360" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 54H350Q391 54 391 102V127Q391 174 350 174H50Q9 174 9 225V239Q9 294 50 294H350"/>
+        </svg>
+        <ol id="stops" aria-label="12 pysäkkiä järjestyksessä"></ol>
+      </div>
+      <svg class="landscape landscape-bottom" viewBox="0 0 1000 135" preserveAspectRatio="none" aria-hidden="true"><use href="#i-campus"/></svg>
+    </section>
+    <section class="panel activity" id="activity" aria-labelledby="activity-title" tabindex="-1"></section>
   </div>
-</section>
-<section id="technical" class="panel" tabindex="-1" hidden></section>
-<footer>Paikallinen simulaatio · kuvitteelliset tilat ja varaukset · ei yhteyttä TAMKin palveluihin</footer>
+  <section class="panel tour" aria-labelledby="tour-title">
+    <h2 id="tour-title">Esittelykierros</h2>
+    <button class="tour-step" data-stop="2" type="button"><svg class="icon" aria-hidden="true"><use href="#i-teacher"/></svg><span><strong>Vertaa tiloja</strong><small>Montako osallistujaa mahtuu?</small></span></button>
+    <a class="tour-step" href="#lukkari"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span><strong>Siirrä harjoitus</strong><small>Ehdotuksesta julkaisuun</small></span></a>
+    <button class="tour-step" data-stop="5" type="button"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><strong>Tarkista opiskelijan näkymä</strong><small>Löytyykö uusi aika puhelimesta?</small></span></button>
+  </section>
+  <footer><span>Kuvitteellinen työnäyte · esimerkit toimivat tässä selaimessa</span><button id="open-log" type="button" aria-controls="log" aria-expanded="false">Kokeiluloki</button></footer>
+  <section class="panel" id="log" aria-labelledby="log-title" hidden tabindex="-1"></section>
+  <p class="sr-only" id="announcement" role="status"></p>
 </main>
-<script>
+<div id="timetable-page" hidden><iframe title="Oikeaan luokkaan – lukujärjestysdemo" id="timetable-frame"></iframe></div>
+<noscript><p>Ota JavaScript käyttöön avataksesi opiskelijan polun.</p></noscript>
+<script>const catalogue = {"routes":[{"id":1,"title":"Haku","question":"Löytyykö koulutus, johon voi osallistua kotoa?","intro":"Etsi työn ohessa sopiva koulutus. Tässä esimerkissä pääset mukaan vain verkossa.","steps":[1]},{"id":2,"title":"Opetus","question":"Mistä opettaja tietää, että tila riittää?","intro":"Kirjaamisen harjoitukseen tulee 24 opiskelijaa. Jokainen tarvitsee oman koneen.","steps":[2]},{"id":3,"title":"Ilmoittautuminen","question":"Olenko jo mukana opintojaksolla?","intro":"Opintojakso näkyy suunnitelmassasi. Haluat ilmoittautua kevään ryhmään.","steps":[3]},{"id":4,"title":"Lukujärjestys","question":"Voisiko opiskelupäivä päättyä aiemmin?","intro":"Klo 12 harjoitukseen tarvitaan 24 konetta. A24 on jo varattu. B28:ssa on 28 paikkaa ja C18:ssa 18.","steps":[4]},{"id":5,"title":"Muutos","question":"Mihin luokkaan lähden?","intro":"Opettaja vahvisti ajan klo 12 tilassa B28. Puhelimen vanhassa näkymässä lukee yhä klo 14 ja A24.","steps":[5]},{"id":6,"title":"Tehtävä","question":"Lähtikö palautukseen oikea versio?","intro":"Työstä on kaksi versiota. Vain viimeistellyssä työssä on lähdeluettelo.","steps":[6]},{"id":7,"title":"Ryhmätyö","question":"Pääsevätkö muut kirjoittamaan samaan tiedostoon?","intro":"Pienryhmän pitää täydentää yhteistä raporttia. Pelkkä lukeminen ei riitä.","steps":[7]},{"id":8,"title":"Etätunti","question":"Miksi muut eivät kuule vastaustani?","intro":"On sinun puheenvuorosi. Olet jo mukana etätunnilla, mutta oma ääni on mykistetty.","steps":[8]},{"id":9,"title":"Tallenne","question":"Miten löydän esimerkin katsomatta koko luentoa?","intro":"Tallenteessa on kolme lukua. Etsit opettajan näyttämää käytännön esimerkkiä.","steps":[9]},{"id":10,"title":"Tentti","question":"Mikä tenttiaika sopii päivääni?","intro":"Klo 9 tilassa ei ole vapaita paikkoja. Klo 14 sinulla on pakollinen harjoitus.","steps":[10]},{"id":11,"title":"Ohjaus","question":"Löytääkö ohjaaja korjatun suunnitelman?","intro":"Ohjaaja pyytää rajaamaan opinnäytteen yhteen ryhmään. Ensimmäinen luonnos koskee koko koulua.","steps":[11]},{"id":12,"title":"Valmistuminen","question":"Löydänkö valmistuneen opiskelijan työn?","intro":"Muistat julkaistun työn otsikon ”Sujuva opiskelupäivä”, mutta et tekijän nimeä.","steps":[12]}],"items":[{"id":1,"name":"Opintopolku","purpose":"Koulutusten haku ja vertailu.","tech":"Hakusuodatin rajaa näkyvät tulokset valitun opiskelutavan mukaan. Koulutuksen tarkempi kuvaus kertoo, edellyttääkö se läsnäoloa.","tags":["hakusuodatin","koulutushaku","verkko-opinnot"],"task":"Minkä toteutustavan valitset?","label":"Opiskelutapa","options":[{"label":"Päivä kampuksella","value":"paiva","ok":false,"result":"Päiväryhmä kokoontuu kampuksella. Rajaa hakua uudelleen."},{"label":"Verkossa","value":"verkko","ok":true,"result":"Löysit verkossa toteutettavan koulutuksen. Seuraavaksi voit tarkistaa hakuajan."},{"label":"Ilta kampuksella","value":"ilta","ok":false,"result":"Iltaryhmäänkin kuuluu lähiopetusta. Kotoa osallistuminen ei onnistu."}],"proof":"Tuloksissa näkyy vain verkossa järjestettävä vaihtoehto.","source":"https://opintopolku.fi/konfo/fi/sivu/vinkkeja-opintopolun-hakutoiminnon-kayttoon"},{"id":2,"name":"Peppi","purpose":"Opettaja tarkastelee opetusaikoja ja tiloja.","tech":"Kokeessa opiskelijamäärää verrataan konepaikkojen määrään. Vapaakin luokka voi olla liian pieni.","tags":["tilavaraus","kapasiteetti","opettaja"],"task":"Valitse riittävän suuri luokka.","label":"Konepaikkoja","options":[{"label":"18 paikkaa","value":"18","ok":false,"result":"Kuusi opiskelijaa jäisi ilman konetta. Valitse suurempi tila."},{"label":"24 paikkaa","value":"24","ok":true,"result":"Kaikille riittää oma kone. Yhtään varapaikkaa ei jää."},{"label":"28 paikkaa","value":"28","ok":true,"result":"Kaikki mahtuvat ja neljä paikkaa jää vapaaksi."}],"proof":"Sopivassa tilassa paikkoja on vähintään 24.","source":"https://www.peppi-konsortio.fi/opettajalle/"},{"id":3,"name":"Pakki","purpose":"Opintojen suunnittelu ja ilmoittautumisen seuranta.","tech":"Suunnitelma kertoo aikomuksesta. Ilmoittautumisen tila kertoo erikseen, onko pyyntö jätetty tai paikka vahvistettu.","tags":["opintosuunnitelma","HOPS","ilmoittautumisen tila"],"task":"Miten jätät ilmoittautumisen?","label":"Opiskelijan valinta","options":[{"label":"Lisää suunnitelmaan","value":"suunnitelma","ok":false,"result":"Opintojakso on suunnitelmassa. Ilmoittautuminen puuttuu vielä."},{"label":"Ilmoittaudu ryhmään","value":"ilmoitettu","ok":true,"result":"Ilmoittautuminen on vastaanotettu. Ryhmäpaikka odottaa vielä vahvistusta."}],"proof":"Vastaanotettu pyyntö erottuu vahvistetusta paikasta.","source":"https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opiskelijan-tyopoyta-pakki?targeting_set=tamk_student"},{"id":4,"name":"Lukkarikone","purpose":"Julkaistun lukujärjestyksen tarkastelu.","tech":"Kokeessa ehdotus ja voimassa oleva aika erotetaan. Pidemmässä demossa voit itse vertailla ratkaisuja ja päättää, milloin muutos julkaistaan.","tags":["kalenteri","optimointi","tilavaraus","julkaisu"],"task":"Mikä tila kelpaa klo 12 harjoitukseen?","label":"Luokka","options":[{"label":"A24","value":"A24","ok":false,"result":"Sama aika on jo varattu. Uudempi varaus jää voimaan."},{"label":"B28","value":"B28","ok":true,"result":"Ryhmä mahtuu. Tauko voisi lyhentyä 150 minuutista 30 minuuttiin."},{"label":"C18","value":"C18","ok":false,"result":"Kuusi konepaikkaa puuttuu."}],"proof":"Vapaa ja riittävän suuri huone löytyy. Opiskelija näkee vahvistetun ajan vasta julkaisun jälkeen.","source":"https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opiskelijan-tyopoyta-pakki?targeting_set=tamk_student"},{"id":5,"name":"Tuudo","purpose":"Lukujärjestyksen lukeminen puhelimesta.","tech":"Kaksi eri aikaan avattua näkymää voi näyttää eri tietoa. Kokeessa tarkistat ajan ja tilan vahvistettua muutosta vasten.","tags":["mobiili","ajantasaisuus","välimuisti","häiriö"],"task":"Miten varmistat oikean ajan?","label":"Puhelimen näkymä","options":[{"label":"Katso aiempaa kuvaa","value":"aiempi","ok":false,"result":"Kuvassa on vanha aika klo 14 ja A24. Tarkista uusin tieto."},{"label":"Päivitä näkymä","value":"uusi","ok":true,"result":"Puhelin näyttää nyt B28 klo 12. Aika ja tila täsmäävät opettajan ilmoitukseen."}],"proof":"Molemmat tiedot täsmäävät. Jos ristiriita jää, opiskelija tietää pyytää vahvistuksen.","source":"https://opiskelijanopas.tuni.fi/fi/tamk/uudelle-opiskelijalle/opiskelijan-it-palvelut-lyhyesti"},{"id":6,"name":"Moodle","purpose":"Oppimateriaalin jakaminen ja tehtävien palautus.","tech":"Tiedoston nimestä ja palautuksen tilasta voi tarkistaa, mikä versio on lähetetty. Tässä kokeessa käytetään valmiita esimerkkitiedostoja.","tags":["oppimisympäristö","palautus","tiedostoversio"],"task":"Valitse palautettava työ.","label":"Tiedosto","options":[{"label":"Luonnos.pdf","value":"luonnos","ok":false,"result":"Tästä versiosta puuttuu lähdeluettelo. Vaihda tiedosto ennen palautusta."},{"label":"Valmis.pdf","value":"valmis","ok":true,"result":"Palautuksessa on viimeistelty versio lähteineen."}],"proof":"Opiskelija tunnistaa palauttamansa tiedoston ja näkee sen tilan.","source":"https://moodle.tuni.fi/mod/book/tool/print/index.php?id=229"},{"id":7,"name":"Teams","purpose":"Ryhmän työskentely yhdessä jaetun materiaalin parissa.","tech":"Katselu ja muokkaus ovat eri käyttöoikeuksia. Kokeessa annat omalle ryhmälle oikeuden päivittää yhtä asiakirjaa.","tags":["käyttöoikeudet","yhteiskirjoittaminen","tiedoston jako"],"task":"Minkä oikeuden ryhmä tarvitsee?","label":"Ryhmän oikeus","options":[{"label":"Voi katsella","value":"luku","ok":false,"result":"Ryhmä näkee tekstin, mutta kukaan muu ei voi täydentää sitä."},{"label":"Voi muokata","value":"muokkaus","ok":true,"result":"Ryhmän jäsen voi nyt lisätä oman osuutensa yhteiseen tiedostoon."}],"proof":"Ryhmä pystyy muokkaamaan raporttia ilman erillisiä tiedostokopioita.","source":"https://www.tuni.fi/fi/it-palvelut/kasikirja/opetuksen-digityokalut/koulutuksen-tietojarjestelmat/microsoft-365-pilvipalvelu-opetuksessa"},{"id":8,"name":"Zoom","purpose":"Osallistuminen reaaliaikaiselle etätunnille.","tech":"Äänen kuuleminen ja oman puheen lähettäminen ovat eri toimintoja. Esimerkki näyttää mykistyksen vaikutuksen käyttämättä laitteen mikrofonia.","tags":["videotapaaminen","mykistys","ääni"],"task":"Miten saat äänesi kuuluviin?","label":"Esimerkin mikrofoni","options":[{"label":"Pidä mykistettynä","value":"kiinni","ok":false,"result":"Kuulet muut, mutta äänesi ei välity ryhmälle."},{"label":"Poista mykistys","value":"auki","ok":true,"result":"Puheenvuoro voi nyt kuulua muille. Voit mykistää äänen uudelleen vuorosi jälkeen."}],"proof":"Osallistuja tunnistaa, milloin oma ääni välittyisi.","source":"https://www.tuni.fi/fi/it-palvelut/kasikirja/videopalvelut/esittely-videopalveluista-0/esittely-videopalveluista"},{"id":9,"name":"Panopto","purpose":"Opetustallenteiden katselu.","tech":"Aikaleima kertoo, mistä kohdasta luku alkaa. Kokeessa siirryt suoraan valitun luvun alkuun.","tags":["video","aikaleima","luvut","haku"],"task":"Mistä kohdasta esimerkki alkaa?","label":"Tallenteen luku","options":[{"label":"0.00 Aloitus","value":"0","ok":false,"result":"Olet johdannossa. Esimerkki alkaa kolmen minuutin kohdalla."},{"label":"3.00 Esimerkki","value":"180","ok":true,"result":"Löysit harjoituksen ohjeen suoraan kolmen minuutin kohdalta."},{"label":"7.00 Yhteenveto","value":"420","ok":false,"result":"Esimerkki meni jo. Palaa edelliseen lukuun."}],"proof":"Siirtymä osuu haluttuun kohtaan ilman koko tallenteen katsomista.","source":"https://www.tuni.fi/fi/it-palvelut/kasikirja/videopalvelut/esittely-videopalveluista-0/esittely-videopalveluista"},{"id":10,"name":"EXAM","purpose":"Tenttiajan ja tenttipaikan varaaminen.","tech":"Vapaat tenttipaikat ja oma kalenteri kannattaa tarkistaa erikseen. Kokeessa näet molemmat rinnakkain.","tags":["ajanvaraus","tenttipaikka","kalenteri"],"task":"Valitse vapaa ja itsellesi sopiva aika.","label":"Tentti alkaa","options":[{"label":"Klo 9","value":"09","ok":false,"result":"Kaikki paikat on varattu. Valitse toinen aika."},{"label":"Klo 11","value":"11","ok":true,"result":"Vapaa paikka löytyi ja ehdit myös iltapäivän harjoitukseen."},{"label":"Klo 14","value":"14","ok":false,"result":"Paikka on vapaa, mutta sinulla on harjoitus samaan aikaan."}],"proof":"Varaus mahtuu omaan päivään eikä vie kahta paikkaa.","source":"https://sites.tuni.fi/exam/ohjeet/opiskelijan-ohjeet/"},{"id":11,"name":"Wihi","purpose":"Opinnäytteen ohjaus ja palautteen käsittely.","tech":"Versiointi auttaa erottamaan, mikä työ vastaa viimeisimpään palautteeseen. Ohjaaja arvioi muutoksen erikseen.","tags":["opinnäytetyö","palaute","versiointi"],"task":"Minkä version annat ohjaajalle?","label":"Suunnitelma","options":[{"label":"V1 · Koko koulu","value":"v1","ok":false,"result":"Tässä versiossa rajaus on vielä liian laaja."},{"label":"V2 · Yksi ryhmä","value":"v2","ok":true,"result":"Korjattu suunnitelma on valmis ohjaajan tarkistettavaksi."}],"proof":"Korjattu versio erottuu vanhasta. Lähettäminen ei vielä tarkoita hyväksyntää.","source":"https://opiskelijanopas.tuni.fi/en/tamk/studying-0/thesis/wihi-student-guide"},{"id":12,"name":"Theseus","purpose":"Julkaistujen opinnäytetöiden etsiminen.","tech":"Julkaisun kuvailutiedoissa otsikko ja tekijä ovat eri tietoja. Esimerkkihaku kohdistuu valitsemaasi tietoon.","tags":["opinnäytetyö","julkaisuarkisto","haku","kuvailutiedot"],"task":"Mistä etsit sanoja ”Sujuva opiskelupäivä”?","label":"Hakukenttä","options":[{"label":"Tekijästä","value":"tekija","ok":false,"result":"Tekijän nimellä ei löytynyt osumaa. Kokeile samaa hakua otsikosta."},{"label":"Otsikosta","value":"otsikko","ok":true,"result":"Löysit kuvitteellisen opinnäytteen ”Sujuva opiskelupäivä”."}],"proof":"Löydät työn otsikon avulla ilman tekijän nimeä. Kokeessa ei julkaista mitään.","source":"https://opiskelijanopas.tuni.fi/fi/tamk/opintojen-suorittaminen/opinnaytetyot/opinnaytetyoohje"}]};
+const timetableMarkup = "\u003c!doctype html>\n\u003chtml lang=\"fi\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:\">\n\u003ctitle>Oikeaan luokkaan | Työnäyte\u003c/title>\n\u003cstyle>\n:root {\n  color-scheme: light;\n  --ink: #1b1229;\n  --mute: #5b506b;\n  --line: #e3d8ef;\n  --bg: #f7f5fb;\n  --purple: #4e008e;\n  --bright: #7300b6;\n  --lilac: #eedffb;\n  --mint: #7dcdbe;\n  --pink: #f5a5c8;\n  --blue: #82c8f0;\n  --green-ink: #124e40;\n  --rose-ink: #742044;\n  --paper: #fff;\n}\n* { box-sizing: border-box }\nbody { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 \"Segoe UI\", system-ui, sans-serif }\nbutton, select { font: inherit }\nbutton, summary, select { cursor: pointer }\nbutton:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {\n  outline: 3px solid #19719b;\n  outline-offset: 4px;\n}\nbutton:disabled { cursor: default }\nh1, h2, h3, p { margin: 0 }\nh1 { font-size: clamp(2.4rem, 4.7vw, 5rem); font-weight: 800; line-height: 1.02; letter-spacing: -.044em }\nh2 { font-size: clamp(1.3rem, 2.15vw, 2.2rem); font-weight: 780; line-height: 1.15; letter-spacing: -.036em }\nh3 { font-size: 1.12rem; line-height: 1.25; letter-spacing: -.018em }\n[hidden], .icon-library { display: none !important }\n.icon { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }\nheader { background: var(--purple); color: white }\n.bar, main { max-width: 1740px; margin-inline: auto; padding-inline: clamp(22px, 2.4vw, 43px) }\n.bar { min-height: clamp(60px, 4.7vw, 80px); display: flex; justify-content: space-between; align-items: center; gap: 18px }\n.brand { display: flex; align-items: center; gap: .55em; font-weight: 780; font-size: clamp(1.35rem, 2.25vw, 2.45rem); letter-spacing: -.033em; white-space: nowrap }\n.brand span { border-left: 1px solid #e6bdf6; padding-left: .55em }\n.brand .icon { width: 1.27em; height: 1.27em }\n.nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(3px, .7vw, 14px) }\n.nav button {\n  display: flex; align-items: center; justify-content: center; gap: .52em; min-height: 44px;\n  padding: 5px clamp(6px, .68vw, 11px); border: 0; border-radius: 9px;\n  background: transparent; color: white; font-size: clamp(.86rem, 1.45vw, 1.5rem); font-weight: 660; white-space: nowrap;\n}\n.nav button:hover, .nav button[aria-pressed=true], .nav button[aria-expanded=true] { background: #ffffff24 }\n.nav button:focus-visible { outline-color: white }\nmain { padding-bottom: 25px }\n.intro { padding: clamp(24px, 2.6vw, 43px) 7px clamp(20px, 2.05vw, 34px); display: flex; justify-content: space-between; align-items: flex-start; gap: 18px }\n.lesson-meta { display: flex; flex-wrap: wrap; column-gap: .76em; margin-top: 5px; font-size: clamp(1rem, 1.65vw, 1.75rem); color: #403650; font-weight: 550 }\n.lesson-meta span + span::before { content: \"·\"; padding-right: .76em; font-weight: 800 }\n.scope { display: inline-flex; gap: .5em; align-items: center; margin-top: 18px; color: #4d405d; font-size: clamp(.9rem, 1.32vw, 1.35rem); white-space: nowrap }\n.panel { background: var(--paper); border: 1px solid #c9a7e8; border-radius: 14px; padding: 18px; min-width: 0 }\n.calendar-panel { padding: 0; overflow: hidden }\n.heading { display: flex; justify-content: space-between; align-items: center; gap: 12px }\n.calendar-panel .heading { padding: clamp(11px, 1vw, 17px) clamp(15px, 1.7vw, 28px); border-bottom: 1px solid var(--line) }\n.tag { display: inline-flex; align-items: center; gap: .45em; background: var(--lilac); color: var(--purple); padding: 4px 10px; border-radius: 8px; font-weight: 740; font-size: .79rem; white-space: nowrap }\n.tag.ok { background: #ccf1e7; color: var(--green-ink) }\n.tag.stop { background: #fbdeec; color: var(--rose-ink) }\n#edition { font-size: clamp(.87rem, 1.45vw, 1.45rem); border-radius: 12px; padding-inline: .68em }\n#edition small { font-size: .7em; color: #206352 }\n#timeline { padding: 10px clamp(22px, 3.8vw, 64px) clamp(15px, 1.8vw, 30px); --step: 16.666667% }\n.axis { position: relative; height: clamp(23px, 2.9vw, 48px); color: #2a143e; font-size: clamp(.81rem, 1.5vw, 1.6rem); font-weight: 740; font-variant-numeric: tabular-nums }\n.axis span { position: absolute; left: calc(var(--step) * var(--hour)); transform: translateX(-50%) }\n.track {\n  height: clamp(74px, 7.3vw, 124px); position: relative; margin-bottom: 0;\n  background: repeating-linear-gradient(90deg, #d6c6e7 0 1px, transparent 1px var(--step)), #fdfbff;\n  border: 1px solid #ded2e9; border-width: 1px 1px 1px 0;\n}\n.track::before { position: absolute; content: \"\"; left: 0; right: 0; top: -20px; height: 19px; background: repeating-linear-gradient(90deg, #baa5d3 0 1px, transparent 1px var(--step)); pointer-events: none }\n.slot { position: absolute; inset-block: -1px; border-radius: 10px; display: grid; align-content: center; padding: 0 clamp(7px, 1.3vw, 22px); font-size: clamp(.95rem, 1.85vw, 2rem); line-height: 1.17; font-weight: 780; letter-spacing: -.025em }\n.slot small { display: block; font-size: .83em; font-weight: 560; letter-spacing: 0; margin-top: .18em }\n.previous { left: 0; width: 25%; background: #d8bdf7; color: #260d3b; z-index: 1 }\n.lesson { background: var(--bright); color: white; z-index: 2 }\n.lesson.published { background: var(--purple) }\n.projection { background: #e8f4fe; color: #15435c; border: 2px dashed #427a9b; z-index: 3 }\n.blocked { background: #fde4f0; color: var(--rose-ink); border: 2px dashed #a94e77; z-index: 3 }\n.gap-line {\n  position: absolute; inset-block: 0; left: 25%; display: flex; align-items: center; justify-content: center;\n  background: repeating-linear-gradient(135deg,#f7f0ff 0 5px,#eedef8 5px 8px,#fdfaff 8px 11px);\n  color: #28123a; text-align: center;\n}\n.gap-line::before, .gap-line::after { content: \"\"; flex: 1; border-top: 2px dashed #624274; margin-inline: clamp(5px, 1.4vw, 24px) }\n.gap-line strong { display: block; font-size: clamp(1.15rem, 2.45vw, 2.7rem); white-space: nowrap; letter-spacing: -.045em; line-height: 1 }\n.gap-line small { display: block; font-size: clamp(.75rem, 1.8vw, 1.9rem); line-height: 1.18 }\n.gap-line.short::before, .gap-line.short::after { display: none }\n.gap-line.short strong { font-size: clamp(.75rem, 1.28vw, 1.35rem) }\n.short-title, .track-caption.start { display: none }\n.track-caption { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; margin-top: 9px; color: var(--mute); font-size: clamp(.79rem, 1.14vw, 1.12rem) }\n.track-caption .accent { color: var(--purple); font-weight: 720 }\n.track-caption .preview-text { color: #164a65 }\n.track-caption .blocked-text { color: var(--rose-ink) }\n.process {\n  position: relative; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 0;\n  padding: 0; margin: clamp(20px, 1.7vw, 28px) 0 clamp(20px, 2.45vw, 40px); list-style: none;\n}\n.process::before {\n  content: \"\"; position: absolute; left: 8.33%; right: 8.33%; top: clamp(10px, 1.15vw, 18px);\n  border-top: 2px solid #c6b1dc;\n}\n.process li { position: relative; display: grid; justify-items: center; align-content: start; gap: 5px; color: #3c2154; font-size: clamp(.74rem, 1.45vw, 1.5rem); font-weight: 720 }\n.process .step-icon { display: grid; place-items: center; width: clamp(20px, 2.25vw, 37px); height: clamp(20px, 2.25vw, 37px); border: 2px solid #a692bc; border-radius: 50%; background: var(--bg) }\n.step-icon .icon { width: 65%; height: 65%; stroke-width: 3 }\n.process li.done .step-icon, .process li.current .step-icon { border-color: var(--bright); background: var(--bright); color: white }\n.process li.current > span:last-child { background: #e7d4fa; border-radius: 30px; padding-inline: .55em }\n.action-panel {\n  background: #ecdff8; border-radius: 15px; padding: clamp(14px, 1.45vw, 24px) clamp(15px, 2.25vw, 38px);\n  display: grid; grid-template-columns: minmax(0,1fr) max-content; align-items: center; gap: 13px clamp(16px, 2vw, 32px)\n}\n.action-panel.error { background: #fce4f0 }\n.action-panel.good { background: #daf2eb }\n.action-panel.start { min-height: clamp(95px, 8.65vw, 145px) }\n.status { color: #2b1541; min-width: 0; font-size: clamp(.95rem, 1.48vw, 1.55rem); line-height: 1.37 }\n.action-panel .status { display: flex; align-items: center; gap: clamp(10px, 1.5vw, 26px) }\n.status .status-icon { height: 3.15em; width: 4.7em; display: grid; place-items: center; border-right: 1px solid #bca3d3; flex: 0 0 auto; padding-right: .75em }\n.status .status-icon .icon { height: 2.45em; width: 2.45em }\n.status strong { display: block; font-size: clamp(1.2rem, 2.36vw, 2.5rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.13; margin-bottom: .14em }\n.status.error, .action-panel.error .status { color: var(--rose-ink) }\n.status.good, .action-panel.good .status { color: var(--green-ink) }\n.controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px }\n#actions { margin: 0; justify-content: flex-end; max-width: 37vw }\n.button {\n  display: inline-flex; justify-content: center; align-items: center; gap: .55em;\n  min-height: 42px; border: 1px solid #d5bee9; border-radius: 9px; padding: 7px 12px; background: #fff; color: var(--purple);\n  font-size: .9rem; font-weight: 700; text-align: center; line-height: 1.22;\n}\n.button:hover:not(:disabled), .button[aria-pressed=true] { background: #f3e7fb }\n.button[aria-pressed=true] { border-color: #9364bb }\n.button.primary { color: #fff; background: var(--purple); border-color: var(--purple); font-size: clamp(1rem, 1.65vw, 1.65rem); padding: .62em 1.1em; border-radius: 12px }\n.button.primary:hover { background: #6300ac }\n.action-extra { grid-column: 1 / -1; margin-top: 0; justify-self: end; max-width: 100% }\n.action-extra summary { margin: 0 }\n#guide-panel { margin-bottom: 16px; background: #fffafb }\n#guide-panel .heading { margin-bottom: 7px }\n#guide-text { color: var(--mute) }\n#guide-text strong { color: var(--purple) }\n.decision-panel { margin-bottom: 14px; padding: 15px 19px }\n.meta { color: var(--mute); font-size: .9rem; margin-top: 4px }\n.weight { display: flex; align-items: center; gap: 8px 13px; flex-wrap: wrap; margin: 8px 0 9px; font-size: .92rem; font-weight: 690 }\nselect { min-height: 38px; max-width: 100%; background: #fbf8fe; border: 1px solid #ccb5e5; border-radius: 8px; padding: 5px 8px; color: var(--ink) }\n.options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px }\n.option {\n  text-align: left; color: var(--ink); border: 1px solid #ddd0eb; border-radius: 11px; padding: 9px 13px; min-width: 0; background: white;\n}\n.option[aria-pressed=true] { background: #f0e2ff; border: 1px solid #8348af; box-shadow: inset 0 0 0 1px #8348af }\n.option:hover:not(:disabled) { background: #f6edff }\n.option strong { display: block; margin-top: 2px; font-size: clamp(1.03rem, 1.55vw, 1.55rem); letter-spacing: -.04em }\n.option small { display: block; font-size: .85rem; color: var(--mute) }\nsummary { color: var(--purple); font-weight: 690; margin-top: 7px; font-size: .93rem }\ndetails > p, details > div { margin-top: 8px }\ntable { width: 100%; border-collapse: collapse; font-size: .88rem; line-height: 1.28 }\nth, td { padding: 7px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle }\nth { color: var(--mute) }\n.preview-grid, .results { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 10px }\n.preview-grid .tile:nth-child(2) { border-color: #9dc7e3; background: #eef7ff }\n.results .tile:nth-child(2) { border-color: #9fcec2; background: #eef9f4 }\n.result-note { color: var(--green-ink); font-size: .9rem; font-weight: 710; margin-top: 6px }\n#views, #technical { margin-top: 13px; scroll-margin-top: 10px }\n#roles-panel { margin-top: 9px }\n.link-button { display: inline-flex; align-items: center; gap: .4em; color: var(--purple); background: transparent; border: 0; font-size: clamp(1rem, 1.45vw, 1.45rem); text-decoration: underline; text-underline-offset: .22em; padding: 4px 8px; font-weight: 720 }\n.link-button[aria-expanded=true] .icon { transform: rotate(90deg) }\n.view-grid, .system-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 10px }\n.system-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }\n.tile { border: 1px solid var(--line); border-radius: 11px; padding: 12px; background: #fcfaff; min-width: 0 }\n.tile p { margin-top: 4px }\n.tile code { overflow-wrap: anywhere }\n.big-time { font-size: clamp(1.1rem, 2vw, 1.8rem); font-weight: 780; letter-spacing: -.035em }\n.alert-text { color: var(--rose-ink) }\n.log { padding-left: 22px; font-size: .9rem }\n.log li { padding: 4px 2px }\npre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82rem; background: #f4eef9; border-radius: 8px; padding: 12px }\nhr { border: 0; border-top: 1px solid var(--line); margin: 14px 0 }\nfooter { margin-top: 18px; color: var(--mute); font-size: .79rem }\nbody:not([data-stage=start]) h1 { font-size: clamp(2rem, 3.15vw, 3.4rem) }\nbody:not([data-stage=start]) .intro { padding-block: 13px 15px }\nbody:not([data-stage=start]) .lesson-meta { font-size: clamp(.88rem, 1.2vw, 1.35rem) }\nbody:not([data-stage=start]) .calendar-panel h2 { font-size: clamp(1.18rem, 1.58vw, 1.7rem) }\nbody:not([data-stage=start]) .track { height: clamp(53px, 4.4vw, 76px) }\nbody:not([data-stage=start]) .slot { font-size: clamp(.82rem, 1.4vw, 1.48rem) }\nbody:not([data-stage=start]) #timeline { padding-bottom: 10px }\nbody:not([data-stage=start]) .axis { height: clamp(22px, 2.1vw, 36px); font-size: clamp(.7rem, 1.12vw, 1.15rem) }\nbody:not([data-stage=start]) .track::before { height: 10px; top: -11px }\nbody:not([data-stage=start]) .process { margin-block: 11px 14px }\nbody:not([data-stage=start]) .status strong { font-size: clamp(1.14rem, 1.8vw, 1.9rem) }\nbody:not([data-stage=start]) .status { font-size: clamp(.85rem, 1.14vw, 1.15rem) }\n@media (min-width: 701px) {\n  body:is([data-stage=options],[data-stage=drafted],[data-stage=checked],[data-stage=published],[data-stage=retained]) main {\n    display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(248px, 1fr); column-gap: 13px;\n  }\n  main > * { grid-column: 1 / -1 }\n  #decision-panel { grid-column: 1; margin-bottom: 0 }\n  #decision-panel:not([hidden]) + #action-panel {\n    grid-column: 2; grid-template-columns: 1fr; align-content: center; padding: 14px 18px;\n  }\n  #decision-panel:not([hidden]) + #action-panel #actions { justify-content: flex-start }\n  #decision-panel:not([hidden]) + #action-panel .status-icon { display: none }\n  #decision-panel:not([hidden]) + #action-panel .action-extra { justify-self: start }\n  #decision-panel:has(details[open]) + #action-panel { align-self: start }\n}\n@media (min-width: 701px) and (max-height: 680px) {\n  .bar { min-height: 52px }\n  .intro, body:not([data-stage=start]) .intro { padding-block: 12px }\n  h1 { font-size: clamp(2.4rem, 4.1vw, 3.5rem) }\n  body:not([data-stage=start]) h1 { font-size: clamp(2rem, 3vw, 2.65rem) }\n  .lesson-meta { font-size: 1.05rem }\n  .scope { margin-top: 9px }\n  .calendar-panel .heading { padding-block: 8px }\n  .calendar-panel h2 { font-size: 1.6rem }\n  #timeline, body:not([data-stage=start]) #timeline { padding-block: 7px 10px }\n  .axis, body:not([data-stage=start]) .axis { height: 27px; font-size: .99rem }\n  .track { height: 72px }\n  body:not([data-stage=start]) .track { height: 54px }\n  .track::before { top: -11px; height: 10px }\n  .track-caption { margin-top: 6px }\n  .process, body:not([data-stage=start]) .process { margin-block: 10px 12px }\n  .process::before { top: 12px }\n  .process li { gap: 3px; font-size: 1rem }\n  .process .step-icon { width: 25px; height: 25px }\n  .action-panel.start { min-height: 91px }\n  .action-panel { padding-block: 12px }\n  .action-panel .status strong { font-size: clamp(1.25rem, 2.1vw, 1.9rem) }\n  .decision-panel { padding-block: 10px }\n}\n@media (max-width: 920px) {\n  .scope { margin-top: 7px }\n  .status .status-icon { width: 3.75em }\n  .track::before { top: -10px; height: 9px }\n  #timeline { padding-inline: 25px }\n}\n@media (max-width: 700px) {\n  .bar, main { padding-inline: 13px }\n  .bar { flex-direction: column; align-items: flex-start; gap: 1px; padding-top: 8px }\n  .brand { margin-left: 4px }\n  .nav { width: 100%; justify-content: space-between; gap: 1px }\n  .nav button { padding-inline: 5px; font-size: .8rem; gap: .29em; min-height: 41px }\n  .nav .icon { width: 1.08em; height: 1.08em }\n  .intro { flex-direction: column-reverse; gap: 3px; padding-inline: 2px; padding-block: 12px }\n  .scope { margin: 0; font-size: .78rem }\n  .lesson-meta { font-size: .88rem; column-gap: .44em }\n  .lesson-meta span + span::before { padding-right: .44em }\n  h1 { font-size: clamp(1.95rem, 7.5vw, 2.85rem); line-height: 1.06 }\n  #timeline { padding: 8px 19px 13px }\n  .axis { height: 25px }\n  .axis span { font-size: .68rem }\n  .slot { padding-inline: 6px; border-radius: 7px; overflow-wrap: anywhere }\n  .full-title { display: none }\n  .short-title { display: inline }\n  .gap-line::before, .gap-line::after { display: none }\n  .gap-line.short span { display: none }\n  .track-caption.start { display: flex }\n  .calendar-panel .heading { padding-inline: 10px }\n  .process li { font-size: clamp(.6rem, 2.5vw, .77rem) }\n  .action-panel { grid-template-columns: 1fr; gap: 8px; padding: 12px }\n  .action-panel .status { gap: 8px }\n  .status .status-icon { width: 2.8em; padding-right: .4em; height: 2.4em }\n  .status .status-icon .icon { width: 1.94em; height: 1.94em }\n  .status strong { line-height: 1.16 }\n  #actions { max-width: 100%; justify-content: stretch }\n  #actions .primary { width: 100% }\n  .action-extra { justify-self: start }\n  .view-grid, .system-grid { grid-template-columns: 1fr }\n  .decision-panel { padding: 10px; margin-bottom: 8px }\n  .options, .preview-grid, .results { gap: 5px }\n  .option, .tile { padding: 7px }\n  .option .tag { font-size: .67rem; padding: 2px 6px }\n  .option small, .meta { font-size: .78rem }\n  body:not([data-stage=start]) .intro { padding-block: 8px }\n  body:not([data-stage=start]) h1 { font-size: clamp(1.65rem, 6.7vw, 2.6rem) }\n  body:not([data-stage=start]) .process { margin-block: 8px }\n}\n@media (min-width: 701px) and (max-height: 590px) {\n  .bar { min-height: 43px }\n  .intro, body:not([data-stage=start]) .intro { padding-block: 8px }\n  body:not([data-stage=start]) .track { height: 46px }\n  .decision-panel { padding-block: 8px }\n  .option { padding-block: 5px }\n  .action-panel .button.primary { padding-block: .48em }\n}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003csvg class=\"icon-library\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\">\n\u003csymbol id=\"i-calendar\" viewBox=\"0 0 24 24\">\u003crect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\"/>\u003cpath d=\"M7 3v4m10-4v4M3 10h18m-14 4h.01M12 14h.01M17 14h.01m-10 4h.01M12 18h.01M17 18h.01\"/>\u003c/symbol>\n\u003csymbol id=\"i-flow\" viewBox=\"0 0 24 24\">\u003cpath d=\"m2 8 10-5 10 5-10 5L2 8Zm0 4 10 5 10-5M2 16l10 5 10-5\"/>\u003c/symbol>\n\u003csymbol id=\"i-history\" viewBox=\"0 0 24 24\">\u003cpath d=\"M3 11a9 9 0 1 1 2.8 7M3 7v4h4m5-4v5l3 2\"/>\u003c/symbol>\n\u003csymbol id=\"i-guide\" viewBox=\"0 0 24 24\">\u003cpath d=\"M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z\"/>\u003c/symbol>\n\u003csymbol id=\"i-home\" viewBox=\"0 0 24 24\">\u003cpath d=\"M3 10l9-7 9 7v10H3V10Z\"/>\u003cpath d=\"M10 20v-6h4v6\"/>\u003c/symbol>\n\u003csymbol id=\"i-doc\" viewBox=\"0 0 24 24\">\u003cpath d=\"M6 3h8l5 5v13H6V3Zm8 0v5h5M9 12h7m-7 4h7\"/>\u003c/symbol>\n\u003csymbol id=\"i-calculator\" viewBox=\"0 0 24 24\">\u003crect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"3\"/>\u003cpath d=\"M7 8h10m-9 5h.01m4 0h.01m4 0h.01m-8 4h.01m4 0h.01m4 0h.01\"/>\u003c/symbol>\n\u003csymbol id=\"i-check\" viewBox=\"0 0 24 24\">\u003cpath d=\"m5 12 4 4L19 6\"/>\u003c/symbol>\n\u003csymbol id=\"i-next\" viewBox=\"0 0 24 24\">\u003cpath d=\"M4 12h15m-6-6 6 6-6 6\"/>\u003c/symbol>\n\u003csymbol id=\"i-chevron\" viewBox=\"0 0 24 24\">\u003cpath d=\"m9 6 6 6-6 6\"/>\u003c/symbol>\n\u003csymbol id=\"i-alert\" viewBox=\"0 0 24 24\">\u003cpath d=\"m12 3 10 17H2L12 3Zm0 6v4m0 3h.01\"/>\u003c/symbol>\n\u003c/svg>\n\u003cheader>\u003cdiv class=\"bar\">\n\u003cdiv class=\"brand\">\u003csvg class=\"icon\" aria-hidden=\"true\">\u003cuse href=\"#i-calendar\"/>\u003c/svg>\u003cspan>Oikeaan luokkaan\u003c/span>\u003c/div>\n\u003cnav class=\"nav\" aria-label=\"Työnäytteen näkymät\">\n\u003cbutton id=\"systems\" aria-pressed=\"false\" aria-controls=\"technical\">\u003csvg class=\"icon\" aria-hidden=\"true\">\u003cuse href=\"#i-flow\"/>\u003c/svg>Vaikutukset\u003c/button>\n\u003cbutton id=\"audit\" aria-pressed=\"false\" aria-controls=\"technical\">\u003csvg class=\"icon\" aria-hidden=\"true\">\u003cuse href=\"#i-history\"/>\u003c/svg>Muutosloki\u003c/button>\n\u003cbutton id=\"guide\" aria-expanded=\"false\" aria-controls=\"guide-panel\">\u003csvg class=\"icon\" aria-hidden=\"true\">\u003cuse href=\"#i-guide\"/>\u003c/svg>Esitysvihjeet\u003c/button>\n\u003cbutton id=\"reset\">\u003csvg class=\"icon\" aria-hidden=\"true\">\u003cuse href=\"#i-home\"/>\u003c/svg>Alkuun\u003c/button>\n\u003c/nav>\n\u003c/div>\u003c/header>\n\u003cmain>\n\u003csection class=\"intro\" aria-labelledby=\"title\">\n  \u003cdiv>\u003ch1 id=\"title\">Kirjaamisen harjoitus\u003c/h1>\n    \u003cp class=\"lesson-meta\">\u003cspan>Maanantai 18.1.2027\u003c/span>\u003cspan>Ryhmä R1\u003c/span>\u003cspan id=\"student-count\">24 opiskelijaa\u003c/span>\u003c/p>\n  \u003c/div>\n  \u003cspan class=\"scope\">\u003csvg class=\"icon\" aria-hidden=\"true\">\u003cuse href=\"#i-doc\"/>\u003c/svg>Kuvitteellinen työnäyte\u003c/span>\n\u003c/section>\n\u003csection id=\"guide-panel\" class=\"panel\" aria-labelledby=\"guide-title\" hidden>\n  \u003cdiv class=\"heading\">\u003ch2 id=\"guide-title\">Esitysvihjeet\u003c/h2>\u003cbutton id=\"guide-close\" class=\"button\" type=\"button\">Sulje\u003c/button>\u003c/div>\n  \u003cdiv id=\"guide-text\">\u003c/div>\n\u003c/section>\n\u003csection class=\"panel calendar-panel\" aria-labelledby=\"day-heading\">\n  \u003cdiv class=\"heading\">\u003ch2 id=\"day-heading\">Opiskelijan päivä\u003c/h2>\u003cspan class=\"tag ok\" id=\"edition\">\u003c/span>\u003c/div>\n  \u003cdiv id=\"timeline\">\u003c/div>\n\u003c/section>\n\u003col id=\"process\" class=\"process\" aria-label=\"Suunnittelupäivän vaiheet 12.1.2027\">\u003c/ol>\n\u003csection class=\"panel decision-panel\" id=\"decision-panel\" aria-labelledby=\"decision-heading\" hidden>\n  \u003cdiv class=\"heading\">\u003ch2 id=\"decision-heading\">Muutospäätös\u003c/h2>\u003cspan class=\"tag\" id=\"version\">\u003c/span>\u003c/div>\n  \u003cdiv id=\"decisions\">\u003c/div>\n\u003c/section>\n\u003csection class=\"action-panel\" id=\"action-panel\" aria-label=\"Seuraava työvaihe\">\n  \u003cdiv id=\"status\" class=\"status\" aria-live=\"polite\">\u003c/div>\n  \u003cdiv class=\"controls\" id=\"actions\">\u003c/div>\n\u003c/section>\n\u003csection id=\"views\" tabindex=\"-1\" aria-labelledby=\"view-heading\">\n  \u003ch2 id=\"view-heading\">\u003cbutton id=\"roles\" type=\"button\" class=\"link-button\" aria-expanded=\"false\" aria-controls=\"roles-panel\">Mitä käyttäjät näkevät? \u003csvg class=\"icon\" aria-hidden=\"true\">\u003cuse href=\"#i-chevron\"/>\u003c/svg>\u003c/button>\u003c/h2>\n  \u003cdiv id=\"roles-panel\" class=\"panel\" hidden>\n    \u003cdiv class=\"heading\">\u003ch3>Voimassa oleva lukujärjestys\u003c/h3>\u003cspan class=\"tag\" id=\"role-edition\">\u003c/span>\u003c/div>\n    \u003cdiv class=\"controls\">\u003cbutton id=\"student\" class=\"button\" aria-pressed=\"false\">Opiskelijan näkymä\u003c/button>\u003cbutton id=\"teacher\" class=\"button\" aria-pressed=\"false\">Opettajan näkymä\u003c/button>\u003cbutton id=\"calendar\" class=\"button\">Lataa kalenteri (.ics)\u003c/button>\u003c/div>\n    \u003cdiv id=\"role-views\" class=\"view-grid\">\u003c/div>\n    \u003cdiv id=\"incident\">\u003c/div>\n  \u003c/div>\n\u003c/section>\n\u003csection id=\"technical\" class=\"panel\" tabindex=\"-1\" hidden>\u003c/section>\n\u003cfooter>Paikallinen simulaatio · kuvitteelliset tilat ja varaukset · ei yhteyttä TAMKin palveluihin\u003c/footer>\n\u003c/main>\n\u003cscript>\n\"use strict\";\nconst original = Object.freeze({ room:\"A24\", start:840 });\nconst rooms = {\n  A24:{ places:24, computers:true },\n  B28:{ places:28, computers:true },\n  C18:{ places:18, computers:true },\n  D30:{ places:30, computers:false }\n};\nconst offeredRooms = [\"A24\",\"B28\",\"C18\"];\nconst offeredTimes = [720,840];\nconst weights = { balanced:2, student:0, teacher:5, tie:4, noMove:null };\nconst earlierLessons = [\n  { group:\"R1\", teacher:\"O2\", room:\"D30\", start:600, end:690 },\n  { group:\"R2\", teacher:\"O1\", room:\"A24\", start:600, end:690 }\n];\nconst previous = earlierLessons.find(lesson=>lesson.teacher===\"O1\");\nconst previousEnd = previous.end;\nconst duration = 90;\nconst transfer = 10;\nconst range = start => start === 720 ? \"12.00–13.30\" : \"14.00–15.30\";\nconst describe = slot => range(slot.start) + \" · \" + slot.room;\nconst same = (left,right) => left.room === right.room && left.start === right.start;\nconst overlaps = (start,end,otherStart,otherEnd) => start \u003c otherEnd && otherStart \u003c end;\nconst $ = id => document.getElementById(id);\nlet s;\n\nfunction reset() {\n  s = {\n    stage:\"start\", revision:1, publication:1, published:original, source:original, run:null,\n    weight:\"balanced\", selected:null, receipt:null, batches:new Map(), checked:false, restore:false,\n    incident:0, student:false, teacher:false, roles:false, students:24, locks:[], lost:false,\n    courseNote:original, feedback:new Set(), page:null, log:[], message:null, guide:false, impact:\"all\"\n  };\n  record(\"Lukujärjestys\", \"J1 · E42 julkaistu: \" + describe(original));\n  $(\"comparison\")?.removeAttribute(\"open\");\n  $(\"technical\").replaceChildren();\n  render();\n}\n\nfunction record(role, description) {\n  s.log.push({ order:s.log.length+1, role, description, revision:s.revision, publication:\"J\"+s.publication });\n}\n\nfunction rule(slot, revision, weight, participants = s.students) {\n  if (!Object.hasOwn(rooms,slot.room) || !offeredTimes.includes(slot.start)) return \"Aika tai tila ei kuulu sallittuihin\";\n  const room = rooms[slot.room];\n  if (!room.computers) return \"Varusteltu opetustila vaaditaan\";\n  if (room.places \u003c participants) return (participants-room.places) + \" konepaikkaa puuttuu\";\n  if (earlierLessons.some(lesson=>overlaps(slot.start,slot.start+duration,lesson.start,lesson.end) &&\n      (lesson.group===\"R1\" || lesson.teacher===\"O1\" || lesson.room===slot.room))) return \"Ryhmä, opettaja tai tila on varattu\";\n  const lock = s.locks.find(item=>item.revision\u003c=revision && item.room===slot.room &&\n    overlaps(slot.start,slot.start+duration,item.start,item.start+duration));\n  if (lock) {\n    const minutes = Math.min(slot.start+duration,lock.start+duration)-Math.max(slot.start,lock.start);\n    return lock.id+\" varaa tilan \"+minutes+\" minuutiksi\";\n  }\n  if (slot.room !== previous.room && weight === \"noMove\") return \"Opettajan tilanvaihto estetty\";\n  if (slot.room !== previous.room && slot.start - previousEnd \u003c transfer) return \"Siirtymään jää alle 10 minuuttia\";\n  return \"\";\n}\n\nfunction rank(revision,weight,participants = s.students) {\n  return offeredTimes.flatMap(start => offeredRooms.map(room => {\n    const candidate = { start, room };\n    const error = rule(candidate,revision,weight,participants);\n    const gap = start - previousEnd;\n    const move = room === previous.room ? 0 : 1;\n    return { ...candidate, gap, move, error, score:error ? null : gap / 30 + (weights[weight] ?? 0)*move };\n  })).sort((a,b) => (a.score ?? Infinity) - (b.score ?? Infinity) ||\n      Number(same(b,s.published)) - Number(same(a,s.published)) ||\n      a.start-b.start || a.room.localeCompare(b.room));\n}\n\nfunction replan(weight = s.weight) {\n  s.weight = weight;\n  s.run = { id:s.restore ? \"L3\" : \"L2\", revision:s.revision, participants:s.students };\n  const ranking = rank(s.run.revision,s.weight);\n  s.selected = s.restore ? ranking.find(slot => same(slot,original) && !slot.error) : ranking.find(slot=>!slot.error);\n  s.stage = \"options\";\n  record(\"Suunnittelija\", s.run.id+\" · \"+ (s.selected ? \"laskennan ehdotus \"+describe(s.selected) : \"kelvollista vaihtoehtoa ei löytynyt\"));\n}\n\nfunction acceptBatch(id, slot, revision, weight) {\n  const request = JSON.stringify({ event:\"E42\", room:slot.room, start:slot.start, revision, weight });\n  if (s.batches.has(id)) {\n    const applied = s.batches.get(id);\n    return applied.request === request ? applied : null;\n  }\n  if (revision !== s.revision || rule(slot,revision,weight)) return null;\n  const applied = { id, slot, revision:revision+1, sourceRevision:revision, weight, request };\n  s.revision = applied.revision;\n  s.source = slot;\n  s.batches.set(id,applied);\n  return applied;\n}\n\nconst icon = name => '\u003csvg class=\"icon\" aria-hidden=\"true\">\u003cuse href=\"#i-'+name+'\"/>\u003c/svg>';\nconst button = (id,label,primary=false) => '\u003cbutton type=\"button\" class=\"button'+(primary ? ' primary' : '')+'\" id=\"'+id+'\">'+\n  label+(primary ? icon(\"next\") : \"\")+'\u003c/button>';\n\nconst stages = {\n  start:[\"Voisiko harjoitus alkaa aiemmin?\",\"Ryhmä odottaa seuraavaa tuntia 150 minuuttia.\",0],\n  running:[\"Klo 9 · laskenta käynnissä\",\"Laskenta L1 käyttää esimerkkiaineiston versiota v1.\",0],\n  reserved:[\"Klo 10 · A24 varattu muuhun opetukseen\",\"Varaus V9 vie tilan maanantaina klo 12.00–13.30. Lähde päivittyi versioon v2.\",1],\n  stale:[\"Klo 11 · vanha ehdotus pysäytetty\",\"L1 ehdotti A24:ää klo 12. Uusi varaus V9 vie tilan 90 minuuttia. Laskennan versio v1 on vanhempi kuin lähde v2.\",2,\"error\"],\n  options:[\"Mikä ratkaisu hyväksytään?\",\"Valitse painotus ja vahvista aika. Lukujärjestys päivittyy julkaisussa.\",3],\n  drafted:[\"Hyväksytty ja tallennettu\",\"Uusi aika on tallennettu. Käyttäjät näkevät yhä voimassa olevan julkaisun.\",4],\n  checked:[\"Julkaisuehdot tarkistettu\",\"Lähdeversio, kuitti, tila, kapasiteetti ja siirtymä täsmäävät. Näkymä vaihtuu vasta julkaisussa.\",4,\"good\"],\n  published:[\"Uusi aika julkaistu\",\"Ryhmä ja opettaja näkevät yhden voimassa olevan opetuskerran.\",5,\"good\"],\n  retained:[\"Nykyinen aika säilytetty\",\"Päätös tallentui lokiin. Voimassa oleva julkaisu säilyy sellaisenaan.\",5,\"good\"]\n};\n\nconst tips = {\n  start:[\"Aloita käyttäjän tarpeesta\",\"Kysy, kuinka pitkä tauko ryhmälle sopii ja voiko opettaja vaihtaa luokkaa. Toista kuulemasi omin sanoin.\"],\n  running:[\"Näytä mihin ehdotus perustuu\",\"Selitä, että klo 9 laskenta käyttää sillä hetkellä saatua aineistoa. Lisää sitten uusi varaus.\"],\n  reserved:[\"Tee ristiriita näkyväksi\",\"Osoita, kuinka klo 10 syntynyt varaus muuttaa tilannetta. Avaa vanhan laskennan tulos.\"],\n  stale:[\"Suojaa uudempi varaus\",\"Osoita 90 minuutin päällekkäisyys. Kerro, että seuraava päätös perustuu päivitettyihin tietoihin.\"],\n  options:[\"Valitse kuulemasi perusteella\",\"Muuta opettajan tilanvaihdon painoa tai estä vaihto. Valitse lyhyen tauon esimerkissä B28 klo 12.\"],\n  drafted:[\"Erota tallennus ja julkaisu\",\"Näytä käyttäjien vanha näkymä ja tallennuskuitti. Kokeile halutessasi uudelleenlähetystä ennen esikatselua.\"],\n  checked:[\"Tarkista vaikutus ennen julkaisua\",\"Vertaa nykyistä aikaa esikatseluun. Käyttäjät näkevät uuden ajan vasta julkaisussa.\"],\n  published:[\"Varmista, että käyttäjä löytää perille\",\"Pyydä kuulijaa kertomaan aika ja luokka opiskelijan näkymästä. Kysy, minkä poikkeuksen hän testaisi ensimmäisenä.\"],\n  retained:[\"Varmista valittu lopputulos\",\"Tarkista nykyinen aika ja tila käyttäjän näkymästä. Kysy, millä ehdolla seuraavalla kerralla sallittaisiin tilanvaihto.\"]\n};\n\nfunction timeline() {\n  $(\"student-count\").textContent=s.students+\" opiskelijaa\";\n  const slot = s.published;\n  const prior = $(\"timeline\").querySelector(\".lesson\")?.style.left;\n  const left = slot.start === 720 ? 33.333 : 66.667;\n  const projection = [\"stale\",\"options\",\"drafted\",\"checked\"].includes(s.stage) ? s.selected : null;\n  const preview = projection && !same(slot,projection);\n  const sameTime = preview && projection.start===slot.start;\n  const position = projection?.start === 720 ? 33.333 : 66.667;\n  const blocked = s.stage === \"stale\" && projection && (s.run.revision!==s.revision || rule(projection,s.revision,s.weight));\n  const gap = slot.start-previousEnd;\n  const namedGap = gap===150 ? \"2 h 30 min\" : gap+\" min\";\n  $(\"edition\").innerHTML = icon(\"check\")+\"Julkaistu \u003csmall>J\"+s.publication+\"\u003c/small>\";\n  $(\"timeline\").setAttribute(\"aria-label\",\"Edellinen tunti klo 10–11.30, julkaistu harjoitus \" + describe(slot) +\n    \", tauko \"+gap+\" minuuttia\"+(preview ? (blocked ? \", estetty aika \" : \", ehdotus \")+describe(projection) : \"\"));\n  $(\"timeline\").innerHTML =\n    '\u003cdiv class=\"axis\" aria-hidden=\"true\">'+Array.from({length:7},(_,i)=>'\u003cspan style=\"--hour:'+i+'\">'+(10+i)+'.00\u003c/span>').join(\"\")+'\u003c/div>'+\n    '\u003cdiv class=\"track\" aria-hidden=\"true\">\u003cdiv class=\"gap-line '+(gap===30 ? \"short\" : \"\")+'\" style=\"width:'+(left-25)+'%\">'+\n    (preview ? \"\" : '\u003cspan>\u003cstrong>'+namedGap+'\u003c/strong>\u003csmall>tauko\u003c/small>\u003c/span>')+'\u003c/div>'+\n    '\u003cdiv class=\"slot previous\">\u003cspan class=\"full-title\">Edellinen tunti\u003c/span>\u003cspan class=\"short-title\">Edellinen\u003c/span>\u003csmall>D30\u003c/small>\u003c/div>'+\n    '\u003cdiv class=\"slot lesson '+(s.publication>1 ? \"published\" : \"\")+'\" style=\"left:'+left+'%;width:25%\">\u003cspan class=\"full-title\">Kirjaamisen harjoitus\u003c/span>\u003cspan class=\"short-title\">Harjoitus\u003c/span>\u003csmall>'+slot.room+'\u003c/small>\u003c/div>'+\n    (preview && !sameTime ? '\u003cdiv class=\"slot '+(blocked ? 'blocked' : 'projection')+'\" style=\"left:'+position+'%;width:25%\">\u003cspan>'+\n      (blocked ? 'Estetty' : s.stage===\"options\" ? 'Ehdotus' : 'Esikatselu')+'\u003c/span>\u003csmall>'+projection.room+'\u003c/small>\u003c/div>' : '')+\n    '\u003c/div>\u003cdiv class=\"track-caption '+(s.stage===\"start\" ? \"start\" : \"\")+'\">\u003cspan class=\"accent\">Julkaistu '+describe(slot)+'\u003c/span>\u003cspan>Tauko '+gap+' min\u003c/span>'+\n    (preview ? '\u003cspan class=\"'+(blocked ? 'blocked-text' : 'preview-text')+'\">'+\n      (blocked ? 'Estetty ' : s.stage===\"options\" ? 'Valittu ehdotus ' : 'Esikatselu ')+describe(projection)+'\u003c/span>' : '')+'\u003c/div>';\n  if (prior && prior!==$(\"timeline\").querySelector(\".lesson\").style.left && !matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n    $(\"timeline\").querySelector(\".lesson\").animate([{left:prior},{left:left+\"%\"}],{duration:420,easing:\"ease-out\"});\n  }\n}\n\nfunction decisionPanel() {\n  const active = [\"options\",\"drafted\",\"checked\",\"published\",\"retained\"].includes(s.stage) && s.run;\n  $(\"decision-panel\").hidden = !active;\n  $(\"version\").textContent = \"Varaustiedot v\"+s.revision;\n  const old = $(\"comparison\");\n  const open = old?.open;\n  if (!active) {\n    $(\"decisions\").replaceChildren();\n    return;\n  }\n  if (s.stage === \"published\") {\n    const change = s.published.start-previousEnd;\n    const difference = s.previousPublication.start-s.published.start;\n    const effect = difference>0 ? \"Ryhmän tauko lyheni \"+difference+\" min.\" :\n      difference\u003c0 ? \"Ryhmän tauko piteni \"+Math.abs(difference)+\" min.\" : \"Ryhmän tauko säilyi ennallaan.\";\n    $(\"decisions\").innerHTML = '\u003cdiv class=\"results\">\u003carticle class=\"tile\">\u003cspan class=\"tag\">Ennen · J'+(s.publication-1)+'\u003c/span>\u003cp class=\"big-time\">'+describe(s.previousPublication)+'\u003c/p>\u003cp class=\"meta\">Tauko '+(s.previousPublication.start-previousEnd)+' min · 1 harjoitus\u003c/p>\u003c/article>'+\n      '\u003carticle class=\"tile\">\u003cspan class=\"tag ok\">Nyt · J'+s.publication+'\u003c/span>\u003cp class=\"big-time\">'+describe(s.published)+'\u003c/p>\u003cp class=\"meta\">Tauko '+change+' min · 1 harjoitus\u003c/p>\u003c/article>\u003c/div>'+\n      '\u003cp class=\"result-note\">'+effect+'\u003c/p>';\n    return;\n  }\n  if (s.stage === \"drafted\" || s.stage === \"checked\") {\n    const receipt = s.receipt;\n    $(\"decisions\").innerHTML = '\u003cdiv class=\"preview-grid\">\u003carticle class=\"tile\">\u003cspan class=\"tag ok\">Näkyy käyttäjille · J'+s.publication+'\u003c/span>\u003cp class=\"big-time\">'+describe(s.published)+'\u003c/p>\u003c/article>'+\n      '\u003carticle class=\"tile\">\u003cspan class=\"tag\">Esikatselu · odottaa julkaisua\u003c/span>\u003cp class=\"big-time\">'+describe(receipt.slot)+'\u003c/p>\u003c/article>\u003c/div>'+\n      '\u003cp class=\"meta\">E42 · 1 päivitys, 0 lisäystä, 0 poistoa · Erä '+receipt.id+' · '+(s.lost ? \"Kuitti haettava\" : \"Kuitti K\"+receipt.id.slice(1))+'\u003c/p>';\n    return;\n  }\n  const enabled = s.stage === \"options\";\n  const ranking = rank(s.run.revision,s.weight,s.run.participants);\n  const candidates = ranking.filter(slot=>!slot.error && (slot.start===720 || same(slot,original) || same(slot,s.selected || original)));\n  const options = candidates.map(slot =>\n    '\u003cbutton type=\"button\" class=\"option\" data-candidate=\"'+slot.room+'-'+slot.start+'\" aria-pressed=\"'+Boolean(s.selected && same(slot,s.selected))+'\" '+(!enabled || (s.restore && !same(slot,original)) ? 'disabled' : '')+'>'+\n    '\u003cspan class=\"tag\">'+(same(slot,ranking[0]) ? \"Pienin pistemäärä\" : same(slot,original) ? \"Alkuperäinen\" : \"Vaihtoehto\")+'\u003c/span>'+\n    '\u003cstrong>'+range(slot.start)+'\u003c/strong>\u003csmall>'+slot.room+' · '+slot.score+' p · '+slot.gap+' min tauko\u003c/small>\u003c/button>').join(\"\");\n  const rows = ranking.map(slot => {\n    const selectable = enabled && !s.restore && !slot.error && !candidates.includes(slot);\n    const pick = selectable ? ' \u003cbutton class=\"button\" type=\"button\" data-candidate=\"'+slot.room+'-'+slot.start+'\">Valitse '+slot.room+' klo '+range(slot.start).slice(0,5)+'\u003c/button>' : \"\";\n    return '\u003ctr>\u003ctd>'+slot.room+' / '+range(slot.start).slice(0,5)+'\u003c/td>\u003ctd>'+slot.gap+' min\u003c/td>\u003ctd>'+slot.move+'\u003c/td>\u003ctd>'+(slot.error || slot.score)+pick+'\u003c/td>\u003c/tr>';\n  }).join(\"\");\n  $(\"decisions\").innerHTML = '\u003clabel class=\"weight\">Painotus\u003cselect id=\"weight\" '+(!enabled || s.restore ? 'disabled' : '')+'>'+\n    Object.entries({balanced:\"Lyhyempi tauko (2 p / vaihto)\",student:\"Vain tauko (0 p / vaihto)\",teacher:\"Opettajan siirtymä (5 p / vaihto)\",tie:\"Tasapaino (4 p / vaihto)\",noMove:\"Tilaa ei saa vaihtaa\"}).map(([v,label])=>'\u003coption value=\"'+v+'\" '+(v===s.weight ? 'selected' : '')+'>'+label+'\u003c/option>').join(\"\")+'\u003c/select>\u003c/label>'+\n    '\u003cdiv class=\"options\">'+options+'\u003c/div>'+\n    (s.selected ? '\u003cp class=\"meta\" style=\"margin-top:6px\">'+(s.selected.move ? '10 min siirtymään, '+(s.selected.gap-transfer)+' min valmisteluun' : 'Opettaja pysyy tilassa A24')+'\u003c/p>' : '\u003cp class=\"meta\">Sopivaa vaihtoehtoa ei löytynyt. Tarkista esteet alta.\u003c/p>')+\n    '\u003cdetails id=\"comparison\" '+(open ? 'open' : '')+'>\u003csummary>Kuusi vaihtoehtoa ja pisteytyksen peruste\u003c/summary>\u003cp class=\"meta\">Tauko ÷ 30 + vaihtopaino × vaihdot. Tasatilanteessa voimassa oleva aika on etusijalla.\u003c/p>\u003cdiv>\u003ctable>\u003cthead>\u003ctr>\u003cth>Tila / alku\u003c/th>\u003cth>Tauko\u003c/th>\u003cth>Vaihdot\u003c/th>\u003cth>Pisteet tai este\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>'+rows+'\u003c/tbody>\u003c/table>\u003c/div>\u003c/details>';\n  $(\"weight\").onchange = e => { replan(e.target.value); render(); $(\"weight\").focus(); };\n  for (const control of $(\"decisions\").querySelectorAll(\"[data-candidate]\")) {\n    control.onclick = () => {\n      s.selected = ranking.find(slot => slot.room+\"-\"+slot.start === control.dataset.candidate);\n      render(); $(\"decisions\").querySelector('[data-candidate=\"'+control.dataset.candidate+'\"]').focus();\n    };\n  }\n}\n\nfunction processPanel() {\n  const [title,description,index,tone] = stages[s.stage];\n  const color = s.message?.tone || tone || \"\";\n  $(\"action-panel\").className = \"action-panel \"+s.stage+\" \"+color;\n  $(\"status\").innerHTML = '\u003cspan class=\"status-icon\">'+icon(color===\"error\" ? \"alert\" : color===\"good\" ? \"check\" : \"calculator\")+'\u003c/span>'+\n    '\u003cspan>\u003cstrong>'+(s.message?.title || title)+'\u003c/strong>'+(s.message?.description || description)+'\u003c/span>';\n  $(\"process\").innerHTML = [\"09.00\",\"10.00\",\"11.00\",\"Vertailu\",\"Tarkistus\",s.stage===\"retained\" ? \"Säilytetty\" : \"Julkaisu\"].map((item,i) => {\n    const state = i===index ? \"current\" : i\u003cindex ? \"done\" : \"\";\n    return '\u003cli class=\"'+state+'\" '+(state===\"current\" ? 'aria-current=\"step\"' : '')+'>'+\n      '\u003cspan class=\"step-icon\">'+(state ? icon(\"check\") : \"\")+'\u003c/span>\u003cspan>'+item+'\u003c/span>\u003c/li>';\n  }).join(\"\");\n  const controls = {\n    start:button(\"propose\",\"Aloita laskenta\",true),\n    running:button(\"conflict\",\"Varaa A24 muuhun\",true),\n    reserved:button(\"result\",\"Avaa laskennan tulos\",true),\n    stale:button(\"replan\",\"Päivitä tiedot ja vertaa\",true),\n    options:s.selected ? button(\"approve\",same(s.selected,s.published) ? \"Hyväksy nykyinen aika\" : \"Hyväksy ja tallenna\",true) : button(\"reset-case\",\"Aloita alusta\",true),\n    drafted:s.lost ? button(\"retrieve\",\"Hae tallennuksen kuitti\",true) :\n      button(\"check\",\"Tarkista esikatselu\",true),\n    checked:button(\"publish\",\"Julkaise demossa\",true),\n    published:button(\"published-roles\",\"Näytä opiskelija ja opettaja\",true),\n    retained:s.restore ? \"\" : button(\"reset-case\",\"Aloita skenaario alusta\")\n  };\n  $(\"actions\").innerHTML = controls[s.stage];\n  const existing = $(\"action-panel\").querySelector(\"details\");\n  const expanded = existing?.open;\n  existing?.remove();\n  const extra = s.stage===\"drafted\" && !s.lost ?\n    button(\"duplicate\",\"Testaa uudelleenlähetys\")+button(\"lose\",\"Kadota vastaus\") :\n    s.stage===\"published\" && !s.restore && !same(s.published,original) ? button(\"restore\",\"Valmistele paluu vanhaan aikaan\") : \"\";\n  if (extra) $(\"action-panel\").insertAdjacentHTML(\"beforeend\",'\u003cdetails class=\"action-extra\" '+(expanded ? 'open' : '')+\n    '>\u003csummary>'+ (s.stage===\"published\" ? \"Korjaus\" : \"Kuitin poikkeuskokeet\")+'\u003c/summary>\u003cdiv class=\"controls\">'+extra+'\u003c/div>\u003c/details>');\n}\nfunction mobileSlot() {\n  return s.incident===1 ? original : s.published;\n}\n\nfunction viewPanel() {\n  const published = s.published;\n  const mobile = mobileSlot();\n  $(\"roles\").setAttribute(\"aria-expanded\",s.roles);\n  $(\"roles-panel\").hidden = !s.roles;\n  $(\"role-edition\").textContent = \"Julkaisu J\"+s.publication;\n  $(\"student\").setAttribute(\"aria-pressed\",s.student);\n  $(\"teacher\").setAttribute(\"aria-pressed\",s.teacher);\n  $(\"role-views\").hidden = !s.student && !s.teacher;\n  $(\"role-views\").innerHTML =\n    (s.student ? '\u003carticle class=\"tile\" id=\"student-view\">\u003ch3>Opiskelija · ryhmä R1\u003c/h3>\u003cp class=\"big-time\">'+describe(published)+'\u003c/p>\u003cp class=\"meta\">Lukujärjestys · 1 harjoitus\u003c/p>\u003cp>Puhelimen näkymä · \u003cstrong class=\"'+(!same(mobile,published) ? 'alert-text' : '')+'\">'+describe(mobile)+'\u003c/strong>\u003c/p>\u003cp class=\"meta\">Välitunti '+(published.start-previousEnd)+' min\u003c/p>'+\n      '\u003cdiv class=\"controls\">'+button(\"student-feedback\",s.feedback.has(\"student\") ? \"Palaute kirjattu\" : \"Kirjaa opiskelijan palaute\")+'\u003c/div>\u003c/article>' : '')+\n    (s.teacher ? '\u003carticle class=\"tile\" id=\"teacher-view\">\u003ch3>Opettaja · O1\u003c/h3>\u003cp class=\"big-time\">'+describe(published)+'\u003c/p>\u003cp class=\"meta\">Opettajan kalenteri · 1 harjoitus\u003c/p>\u003cp>'+(published.room!==previous.room ? transfer+\" min siirtymään \"+previous.room+\" → \"+published.room+\". Aikaa jää \"+(published.start-previousEnd-transfer)+\" min.\" : \"Edellinen tunti samassa tilassa A24.\")+'\u003c/p>\u003cp class=\"meta\">Kurssiohjeessa '+describe(s.courseNote)+'.\u003c/p>\u003cdiv class=\"controls\">'+\n    (!same(s.courseNote,published) ? button(\"note-update\",\"Päivitä kurssiohje\") :\n      button(\"teacher-feedback\",s.feedback.has(\"teacher\") ? \"Palaute kirjattu\" : \"Kirjaa opettajan palaute\"))+'\u003c/div>\u003c/article>' : '');\n  const notes = [\n    null,\n    [\"Häiriö havaittu\",\"Puhelimessa näkyy \"+describe(original)+\". Kalenterin uusi aika on \"+describe(published)+\".\",\"repair\",\"Päivitä puhelimen näkymä\"],\n    [\"Näkymä päivitetty\",\"Vertaa puhelimen ja kalenterin aikoja ennen kuittausta.\",\"verify\",\"Tarkista näkymät\"],\n    [\"Tarkistus onnistui\",\"Opiskelijan ja opettajan näkymissä on yksi harjoitus samalla ajalla ja samassa tilassa.\",\"acknowledge\",\"Kuittaa ratkaistuksi\"],\n    [\"Häiriö kuitattu\",\"Varaus V9 säilyi. Varauksen lähdetieto ja julkaisu pysyivät samoina koko korjauksen ajan.\",null,null]\n  ];\n  const note = notes[s.incident];\n  const detailOpen = $(\"incident\").querySelector(\"details\")?.open;\n  const ticket = '\u003cdetails '+(detailOpen ? \"open\" : \"\")+'>\u003csummary>Häiriön tarkistus\u003c/summary>\u003cdiv class=\"tile\">'+\n    '\u003cp>\u003cstrong>DEMO-42\u003c/strong>\u003c/p>\u003cp>Tarkista opiskelijan puhelimesta yksi harjoitus. Aiempi näkymä näyttää '+describe(original)+\n    '. Päivitetyn näkymän pitää näyttää '+describe(published)+'.\u003c/p>\u003c/div>\u003c/details>';\n  $(\"incident\").innerHTML = !note ? (!same(published,original) ? '\u003cdiv class=\"controls\">'+button(\"report\",\"Kokeile vanhaa puhelinnäkymää\")+'\u003c/div>' : '') :\n     '\u003chr>\u003cdiv class=\"status '+(s.incident===1 ? \"error\" : \"good\")+'\">\u003cstrong>'+note[0]+'\u003c/strong>'+note[1]+'\u003c/div>'+\n     ticket+\n     (note[2] ? '\u003cdiv class=\"controls\">'+button(note[2],note[3],true)+'\u003c/div>' : '');\n}\n\nfunction technicalPanel() {\n  $(\"systems\").setAttribute(\"aria-pressed\",s.page===\"systems\");\n  $(\"audit\").setAttribute(\"aria-pressed\",s.page===\"audit\");\n  $(\"technical\").hidden = !s.page;\n  if (!s.page) return;\n  const published = describe(s.published);\n  if (s.page===\"audit\") {\n    $(\"technical\").innerHTML = '\u003cdiv class=\"heading\">\u003cdiv>\u003ch2>Muutosloki\u003c/h2>\u003cp class=\"meta\">Rooli, tapahtuma, lähdeversio ja voimassa oleva julkaisu\u003c/p>\u003c/div>'+button(\"export\",\"Vie JSON\")+'\u003c/div>\u003col class=\"log\">'+\n      s.log.map(item => \"\u003cli>\u003cstrong>\"+item.role+\"\u003c/strong> · \"+item.description+\" · v\"+item.revision+\" / \"+item.publication+\"\u003c/li>\").join(\"\")+'\u003c/ol>';\n    return;\n  }\n  const v9 = s.locks.find(lock=>lock.id===\"V9\");\n  const impactLabels = { all:\"Kaikki\", changes:\"Muuttuu\", review:\"Tarkista\", stable:\"Säilyy\" };\n  const timetableState = same(s.published,original) ? \"stable\" : \"changes\";\n  const channels = [\n    [timetableState,\"Opiskelijan lukujärjestys\",\"Ryhmä näkee yhden harjoituksen: \"+published+\".\"],\n    [s.incident===1 ? \"review\" : timetableState,\"Puhelimen näkymä\",describe(mobileSlot())+\". \"+(s.incident===1 ? \"Puhelimessa näkyy vielä aiempi aika.\" : \"Aika vastaa lukujärjestystä.\")],\n    [!same(s.courseNote,s.published) ? \"review\" : \"stable\",\"Kurssiohje\",\"Ohjeessa \"+describe(s.courseNote)+\". \"+(!same(s.courseNote,s.published) ? \"Opettaja tarkistaa ohjeen.\" : \"Ohje vastaa lukujärjestystä.\")],\n    [\"stable\",\"Muu opetus\",v9 ? \"A24:n varaus klo 12.00–13.30 säilyy.\" : \"Päivän muut tunnit säilyvät.\"]\n  ];\n  $(\"technical\").innerHTML = '\u003cdiv class=\"heading\">\u003cdiv>\u003ch2>Muutoksen vaikutukset\u003c/h2>\u003cp class=\"meta\">Kuvitteellisen harjoituksen voimassa oleva lukujärjestys · J'+s.publication+'\u003c/p>\u003c/div>\u003c/div>'+\n    '\u003clabel class=\"weight\">Näytä\u003cselect id=\"impact\">'+Object.entries(impactLabels).map(([id,label])=>\n      '\u003coption value=\"'+id+'\" '+(id===s.impact ? \"selected\" : \"\")+'>'+label+'\u003c/option>').join(\"\")+'\u003c/select>\u003c/label>'+\n    '\u003cdiv class=\"system-grid\">'+channels.filter(([status])=>s.impact===\"all\" || s.impact===status).map(([status,title,copy])=>\n      '\u003carticle class=\"tile\">\u003cspan class=\"tag '+(status===\"review\" ? \"stop\" : status===\"changes\" ? \"ok\" : \"\")+'\">'+impactLabels[status]+'\u003c/span>\u003ch3>'+title+'\u003c/h3>\u003cp class=\"meta\">'+copy+'\u003c/p>\u003c/article>').join(\"\")+'\u003c/div>'+\n    (channels.some(([status])=>s.impact===\"all\" || s.impact===status) ? \"\" : '\u003cp class=\"meta\">Tässä vaiheessa ei ole näytettäviä vaikutuksia.\u003c/p>');\n  $(\"impact\").onchange = e=>{ s.impact=e.target.value; render(); $(\"impact\").focus(); };\n  const tests=[\n    s.stage===\"options\" ? button(\"scenario29\",\"Kokeile 29 opiskelijaa\") : \"\",\n    [\"options\",\"drafted\",\"checked\"].includes(s.stage) && s.selected ? button(\"lockCandidate\",\"Lukitse valittu aika (V10)\") : \"\",\n    s.stage===\"published\" && !same(s.published,original) ? button(\"lockOriginal\",\"Lukitse vanha aika (V11)\") : \"\"\n  ].filter(Boolean);\n  if (tests.length) $(\"technical\").insertAdjacentHTML(\"beforeend\",'\u003cdetails data-detail=\"tests\">\u003csummary>Poikkeuskokeet\u003c/summary>\u003cdiv class=\"controls\">'+tests.join(\"\")+'\u003c/div>\u003c/details>');\n}\n\nfunction render() {\n  document.body.dataset.stage = s.stage;\n  timeline(); processPanel(); decisionPanel(); viewPanel();\n  $(\"guide\").setAttribute(\"aria-expanded\",s.guide);\n  $(\"guide-panel\").hidden = !s.guide;\n  $(\"guide-text\").innerHTML = \"\u003cstrong>\"+tips[s.stage][0]+\"\u003c/strong>\u003cp>\"+tips[s.stage][1]+\"\u003c/p>\";\n  // Keep the focus and expanded technical details intact on ordinary main-view actions.\n  const expanded = new Set([...$(\"technical\").querySelectorAll(\"details[open]\")].map(detail=>detail.dataset.detail));\n  technicalPanel();\n  $(\"technical\").querySelectorAll(\"details\").forEach(detail=>{detail.open=expanded.has(detail.dataset.detail);});\n}\n\nfunction focusNext(id) {\n  const target = $(id);\n  if (!target || target.hidden || target.closest(\"[hidden]\")) return;\n  target.focus({ preventScroll:true });\n  const bounds = target.getBoundingClientRect();\n  if (bounds.bottom > innerHeight || bounds.top \u003c 0) target.scrollIntoView({block:\"nearest\"});\n}\n\nfunction download(filename,content,type) {\n  const url = URL.createObjectURL(new Blob([content],{ type }));\n  const link = document.createElement(\"a\");\n  link.href = url; link.download = filename; link.click();\n  setTimeout(()=>URL.revokeObjectURL(url),2000);\n}\n\nconst actions = {\n  reset() { reset(); window.scrollTo(0,0); focusNext(\"propose\"); },\n  \"reset-case\"() { actions.reset(); },\n  propose() {\n    s.stage = \"running\"; s.run = { id:\"L1\", revision:s.revision, participants:s.students };\n    record(\"Optimointi\",\"09.00 · L1 ottaa laskentakopion (v1)\");\n    return \"conflict\";\n  },\n  conflict() {\n    s.stage = \"reserved\"; s.revision++;\n    s.locks.push({id:\"V9\",room:\"A24\",start:720,revision:s.revision});\n    record(\"Tilavaraus\",\"10.00 · V9 lukitsee A24:n klo 12–13.30\");\n    return \"result\";\n  },\n  result() {\n    s.selected = rank(s.run.revision,\"balanced\",s.run.participants).find(slot=>!slot.error);\n    s.stage = \"stale\";\n    record(\"Tarkistus\",\"11.00 · L1 pysäytetty: lähde vanheni. \"+rule(s.selected,s.revision,\"balanced\"));\n    return \"replan\";\n  },\n  replan() { replan(); return \"approve\"; },\n  approve() {\n    if (!s.selected || s.run.revision!==s.revision || rule(s.selected,s.revision,s.weight)) {\n      s.stage = \"stale\";\n      s.message={title:\"Tallennus pysäytettiin\",description:\"Lähde muuttui valinnan jälkeen. Päivitä tiedot ja hyväksy uudelleen.\",tone:\"error\"};\n      record(\"Tarkistus\",\"Hyväksyntä pysäytetty. Päivitä lähdetiedot.\");\n      return \"replan\";\n    }\n    const selected = describe(s.selected);\n    record(\"Suunnittelija\",\"Hyväksyi \"+selected+\" (\"+s.selected.score+\" p; vaihtopaino \"+(weights[s.weight] ?? \"vaihtokielto\")+\")\");\n    if (same(s.selected,s.published) && same(s.source,s.published)) {\n      s.stage = \"retained\";\n      return \"reset-case\";\n    }\n    const batch = \"P\"+(7+s.batches.size);\n    s.receipt = acceptBatch(batch,s.selected,s.run.revision,s.weight);\n    if (!s.receipt) {\n      s.stage = \"stale\"; return \"replan\";\n    }\n    s.stage = \"drafted\"; s.checked = false;\n    s.lost = false;\n    record(\"Varaustiedot\",batch+\" hyväksytty · kuitti K\"+batch.slice(1)+\" · J\"+s.publication+\" yhä voimassa\");\n    if (s.restore) s.message = {title:\"Paluumuutos tallennettu\",description:\"Korjauserä \"+batch+\" sai kuitin K\"+batch.slice(1)+\". Paluujulkaisu odottaa tarkistusta.\"};\n    return \"check\";\n  },\n  duplicate() {\n    const receipt = s.receipt;\n    if (acceptBatch(receipt.id,receipt.slot,receipt.sourceRevision,receipt.weight) === receipt) {\n      s.message = {title:\"Sama kuitti, yksi tallennus\",description:receipt.id+\" palautti aiemman kuitin. Lähdeversio ei muuttunut.\",tone:\"good\"};\n      record(\"Varaustiedot\",receipt.id+\" käsiteltiin uudelleen samalla sisällöllä, ei uutta tallennusta\");\n    }\n    return \"duplicate\";\n  },\n  lose() {\n    s.lost=true;\n    s.message={title:\"Tallennusvastaus katosi\",description:\"Hae kuitti samalla erätunnuksella ennen julkaisua.\",tone:\"error\"};\n    record(\"Varaustiedot\",\"Tallennusvastaus katosi. Julkaisu odottaa erän tilaa.\");\n    return \"retrieve\";\n  },\n  retrieve() {\n    if (!s.receipt || s.batches.get(s.receipt.id)!==s.receipt) return \"retrieve\";\n    s.lost=false;\n    s.message={title:\"Tallennuskuitti löytyi\",description:s.receipt.id+\" oli jo tallennettu. Yksi päivitys, ei uutta varausta.\",tone:\"good\"};\n    record(\"Varaustiedot\",\"Erän \"+s.receipt.id+\" kuitti vahvistettu ilman uutta tallennusta\");\n    return \"check\";\n  },\n  check() {\n    if (s.lost) return \"retrieve\";\n    const receipt = s.receipt;\n    if (!receipt || receipt.revision!==s.revision || !same(receipt.slot,s.source) || rule(receipt.slot,s.revision,receipt.weight)) {\n      s.stage=\"stale\"; s.checked=false;\n      s.message={title:\"Esikatselu pysäytettiin\",description:\"Lähde muuttui tallennuksen jälkeen. Laske ja hyväksy uudelleen. Voimassa oleva julkaisu säilyy.\",tone:\"error\"};\n      record(\"Tarkistus\",\"Julkaisuehdot eivät täyty. Voimassa oleva julkaisu säilyy.\");\n      return \"replan\";\n    }\n    s.checked=true; s.stage=\"checked\";\n    s.message = { title:\"Julkaisuehdot tarkistettu\", description:\"Esikatselu \"+describe(s.published)+\" → \"+describe(s.source)+\". Kuitti, tila, kapasiteetti ja kellonajat täsmäävät.\",tone:\"good\" };\n    record(\"Tarkistus\",\"Esikatselu vahvistettu: \"+describe(s.published)+\" → \"+describe(s.source));\n    return \"publish\";\n  },\n  publish() {\n    if (!s.checked || s.lost) return \"check\";\n    if (s.receipt.revision!==s.revision || !same(s.receipt.slot,s.source) || rule(s.source,s.revision,s.receipt.weight)) {\n      s.stage=\"stale\"; s.checked=false;\n      s.message={title:\"Julkaisu pysäytettiin\",description:\"Lähde muuttui tarkistuksen jälkeen. Voimassa oleva julkaisu säilyy. Laske ja hyväksy uudelleen.\",tone:\"error\"};\n      record(\"Julkaisija\",\"Julkaisu hylättiin: lähteen versio tai varausehdot muuttuneet\");\n      return \"replan\";\n    }\n    s.previousPublication=s.published;\n    s.published=s.source; s.publication++; s.stage=\"published\"; s.checked=false; s.incident=0; s.feedback.clear();\n    record(\"Julkaisija\",\"J\"+s.publication+\" · korvasi E42:n: \"+describe(s.published)+\" · V9 säilyi\");\n    return \"published-roles\";\n  },\n  restore() {\n    s.restore=true; replan();\n    s.message=s.selected ?\n      {title:\"Paluu käsitellään uutena muutoksena\",description:\"Vanhan ajan vapautta verrataan nykyiseen lähteeseen. V9 säilyy.\"} :\n      {title:\"Paluu estettiin\",description:\"Vanha aika on varattu. Voimassa oleva julkaisu säilyy.\",tone:\"error\"};\n    return \"approve\";\n  },\n  scenario29() {\n    s.students=29; s.revision++; replan();\n    s.message={title:\"29 opiskelijalle ei löydy tilaa\",description:\"Kaikki kuusi yhdistelmää hylättiin. Voimassa oleva julkaisu säilyi.\",tone:\"error\"};\n  },\n  lockCandidate() {\n    if (!s.selected || ![\"options\",\"drafted\",\"checked\"].includes(s.stage)) return;\n    if (s.locks.some(lock=>same(lock,s.selected))) return \"lockCandidate\";\n    const id = s.locks.some(lock=>lock.id===\"V10\") ? \"V\"+(12+s.locks.filter(lock=>Number(lock.id.slice(1))>=12).length) : \"V10\";\n    s.revision++;\n    s.locks.push({id,room:s.selected.room,start:s.selected.start,revision:s.revision});\n    s.message={title:id+\" lukitsee ehdotetun ajan\",description:\"Varaus \"+describe(s.selected)+\" tehtiin juuri ennen seuraavaa työvaihetta.\",tone:\"error\"};\n    record(\"Tilavaraus\",id+\" lisätty: \"+describe(s.selected));\n  },\n  lockOriginal() {\n    if (s.stage!==\"published\" || same(s.published,original)) return;\n    s.revision++;\n    s.locks.push({id:\"V11\",...original,revision:s.revision});\n    s.message={title:\"V11 varasi vanhan ajan\",description:\"Valmistele paluu ja katso, suojaako vertailu uuden varauksen.\",tone:\"error\"};\n    record(\"Tilavaraus\",\"V11 lisätty vanhaan tilaan ja aikaan.\");\n  },\n  roles() {\n    s.roles=!s.roles;\n    if (s.roles && !s.student && !s.teacher) s.student=s.teacher=true;\n    return \"roles\";\n  },\n  \"published-roles\"() { s.roles=s.student=s.teacher=true; return \"views\"; },\n  student() { s.student=!s.student; return \"student\"; },\n  teacher() { s.teacher=!s.teacher; return \"teacher\"; },\n  \"student-feedback\"() {\n    if (!s.feedback.has(\"student\")) {\n      record(\"Opiskelija\",same(s.published,mobileSlot()) ? \"R1 löysi saman paikan ja ajan lukujärjestyksestä ja puhelimesta\" : \"R1 havaitsi ajan eroavan lukujärjestyksessä ja puhelimessa\");\n      s.feedback.add(\"student\");\n    }\n    return \"student-feedback\";\n  },\n  \"teacher-feedback\"() {\n    if (!s.feedback.has(\"teacher\")) {\n      record(\"Opettaja\",\"O1 vahvisti kalenterin, siirtymän ja T7:n kurssiohjeen\");\n      s.feedback.add(\"teacher\");\n    }\n    return \"teacher-feedback\";\n  },\n  \"note-update\"() {\n    s.courseNote=s.published;\n    record(\"Opettaja\",\"T7:n kurssiohje päivitetty käsin: \"+describe(s.courseNote));\n    return \"teacher-feedback\";\n  },\n  guide() { s.guide=!s.guide; return s.guide ? \"guide-close\" : \"guide\"; },\n  \"guide-close\"() { s.guide=false; return \"guide\"; },\n  report() { s.incident=1; s.student=true; record(\"Opiskelija\",\"DEMO-42 · Puhelimessa näkyy vanha A24-aika\"); return \"repair\"; },\n  repair() { s.incident=2; record(\"Ylläpito\",\"DEMO-42 · Puhelimen näkymä päivitettiin\"); return \"verify\"; },\n  verify() {\n    if (!same(s.published,mobileSlot())) return \"repair\";\n    s.incident=3; record(\"Tarkistus\",\"DEMO-42 · kolme näkymää täsmäävät julkaisuun\"); return \"acknowledge\";\n  },\n  acknowledge() { s.incident=4; record(\"Palveluvastaava\",\"DEMO-42 · tarkistus vahvistettu, häiriö kuitattu\"); return \"student\"; },\n  systems() { s.page=s.page===\"systems\" ? null : \"systems\"; },\n  audit() { s.page=s.page===\"audit\" ? null : \"audit\"; },\n  export() {\n    download(\"muutosloki-E42.json\",JSON.stringify({esimerkki:true,tapahtuma:\"E42\",loki:s.log},null,2),\"application/json\");\n  },\n  calendar() {\n    const start = s.published.start===720 ? \"100000\" : \"120000\";\n    const end = s.published.start===720 ? \"113000\" : \"133000\";\n    download(\"kirjaamisen-harjoitus-E42.ics\",[\n      \"BEGIN:VCALENDAR\",\"VERSION:2.0\",\"PRODID:-//Oikeaan luokkaan//Demo//FI\",\"CALSCALE:GREGORIAN\",\"BEGIN:VEVENT\",\n      \"UID:E42@oikeaan-luokkaan.invalid\",\"DTSTAMP:20270112T090000Z\",\"SEQUENCE:\"+(s.publication-1),\n      \"DTSTART:20270118T\"+start+\"Z\",\"DTEND:20270118T\"+end+\"Z\",\n      \"SUMMARY:Kirjaamisen harjoitus (demo)\",\"LOCATION:\"+s.published.room,\"END:VEVENT\",\"END:VCALENDAR\",\"\"\n    ].join(\"\\r\\n\"),\"text/calendar;charset=utf-8\");\n  }\n};\n\ndocument.addEventListener(\"click\",event=>{\n  const id = event.target.closest(\"button\")?.id;\n  if (!id || !Object.hasOwn(actions,id)) return;\n  if ([\"reset\",\"reset-case\",\"export\",\"calendar\"].includes(id)) { actions[id](); return; }\n  if (![\"student\",\"teacher\",\"student-feedback\",\"teacher-feedback\",\"note-update\",\"systems\",\"audit\",\"guide\",\"guide-close\",\"roles\",\"published-roles\"].includes(id)) s.message=null;\n  const next = actions[id]();\n  render();\n  if ([\"systems\",\"audit\"].includes(id) && s.page) {\n    $(\"technical\").focus({preventScroll:true}); $(\"technical\").scrollIntoView({block:\"start\"});\n  } else {\n    focusNext(next);\n  }\n  if (id===\"published-roles\") $(\"views\").scrollIntoView({block:\"start\"});\n});\ndocument.addEventListener(\"keydown\",event=>{\n  if (event.key!==\"Escape\" || !s.guide || !$(\"guide-panel\").contains(event.target)) return;\n  event.preventDefault();\n  const next = actions[\"guide-close\"]();\n  render();\n  focusNext(next);\n});\nreset();\n\u003c/script>\n\u003c/body>\n\u003c/html>\n";
 "use strict";
-const original = Object.freeze({ room:"A24", start:840 });
-const rooms = {
-  A24:{ places:24, computers:true },
-  B28:{ places:28, computers:true },
-  C18:{ places:18, computers:true },
-  D30:{ places:30, computers:false }
+
+const routes = new Map(catalogue.routes.map(route=>[route.id,route]));
+const systems = new Map(catalogue.items.map(item=>[item.id,item]));
+function freshState() {
+  return {
+    log:[],
+    activities:{}
+  };
+}
+
+function logEvent(state,where,event) {
+  state.log.unshift({ ordinal:(state.log[0]?.ordinal || 0)+1, where,event });
+  if (state.log.length>180) state.log.length=180;
+}
+
+const demoStorage = {
+  db:null,
+  state:freshState(),
+  get mode() { return this.db ? "IndexedDB" : "Muisti"; },
+  async open() {
+    try {
+      this.db = await new Promise((resolve,reject)=>{
+        const request = indexedDB.open("oikeaan-luokkaan-v2",1);
+        request.onupgradeneeded = ()=>request.result.createObjectStore("istunto");
+        request.onsuccess = ()=>resolve(request.result);
+        request.onerror = ()=>reject(request.error);
+        request.onblocked = ()=>reject(new Error("Selaintietokanta on varattu"));
+      });
+      this.db.onversionchange = ()=>this.useMemory();
+      await this.transact(()=>null);
+    } catch {
+      this.useMemory();
+    }
+  },
+  useMemory() {
+    this.db?.close();
+    this.db=null;
+  },
+  async transact(change) {
+    if (this.db) {
+      try {
+        const outcome = await new Promise((resolve,reject)=>{
+          const transaction = this.db.transaction("istunto","readwrite");
+          const table = transaction.objectStore("istunto");
+          const current = table.get("opiskelupolku");
+          let result;
+          let next;
+          transaction.oncomplete = ()=>resolve({result,next});
+          transaction.onabort = ()=>reject(transaction.error || new Error("Tallennus keskeytyi"));
+          current.onsuccess = ()=>{
+            next = current.result || freshState();
+            result = change(next);
+            table.put(next,"opiskelupolku");
+          };
+        });
+        this.state = outcome.next;
+        return outcome.result;
+      } catch {
+        this.useMemory();
+      }
+    }
+    return change(this.state);
+  }
 };
-const offeredRooms = ["A24","B28","C18"];
-const offeredTimes = [720,840];
-const weights = { balanced:2, student:0, teacher:5, tie:4, noMove:null };
-const earlierLessons = [
-  { group:"R1", teacher:"O2", room:"D30", start:600, end:690 },
-  { group:"R2", teacher:"O1", room:"A24", start:600, end:690 }
+
+const activityButtons = [
+  "", "Rajaa koulutushakua", "Tarkista riittävyys", "Kokeile ilmoittautumista",
+  "Tarkista tilavalinta", "Näytä puhelimessa", "Kokeile palautusta",
+  "Kokeile raportin päivittämistä", "Kokeile vastausvuoroa", "Siirry kohtaan",
+  "Kokeile varausta", "Lähetä tarkistukseen", "Etsi julkaisu"
 ];
-const previous = earlierLessons.find(lesson=>lesson.teacher==="O1");
-const previousEnd = previous.end;
-const duration = 90;
-const transfer = 10;
-const range = start => start === 720 ? "12.00–13.30" : "14.00–15.30";
-const describe = slot => range(slot.start) + " · " + slot.room;
-const same = (left,right) => left.room === right.room && left.start === right.start;
-const overlaps = (start,end,otherStart,otherEnd) => start < otherEnd && otherStart < end;
-const $ = id => document.getElementById(id);
-let s;
 
-function reset() {
-  s = {
-    stage:"start", revision:1, publication:1, published:original, source:original, run:null,
-    weight:"balanced", selected:null, receipt:null, batches:new Map(), checked:false, restore:false,
-    incident:0, student:false, teacher:false, roles:false, students:24, locks:[], lost:false,
-    moodle:original, feedback:new Set(), page:null, log:[], message:null, guide:false, impact:"all"
+const iconNames = ["","search","teacher","list","calendar","phone","book","people","camera","play","exam","pencil","cap"];
+const stopTones = ["","mint","blue","pink","mint","blue","pink","mint","blue","pink","mint","blue","pink"];
+const recordedOnce = new Set([3,6,10,11]);
+const texts = {
+  1:"Hakuehto rajaa listan uudelleen. Tässä esimerkissä koulutusten nimet ja saatavuus ovat keksittyjä.",
+  2:"Vertaa 24 osallistujaa tilan konepaikkojen määrään. Jokainen osallistuja tarvitsee oman paikan.",
+  3:"Suunnitelma kertoo, mitä opiskelija aikoo tehdä. Ilmoittautuminen jättää odottavan merkinnän.",
+  4:"Vertaa varausta ja osallistujamäärää ennen kuin valitset tilan. Pidemmässä demossa voit tarkistaa myös julkaisun.",
+  5:"Vertaa kahta ajankohtaa samassa puhelinkortissa. Päivitys vaihtaa näkyvän version.",
+  6:"Erota keskeneräinen tiedosto ja valmis palautus. Kuittaus näyttää, onko valmis työ vastaanotettu.",
+  7:"Lukuoikeudella näet ohjeen. Muokkausoikeudella voit vaihtaa näkyvän version.",
+  8:"Päällä oleva mikrofoni antaa vastausvuoron esimerkissä. Koe havainnollistaa asetusta ilman laitteen mikrofonia.",
+  9:"Kappaleen valinta siirtää kohdan suoraan aikajanalla. Lyhyt kuvaus kertoo, mitä kohdassa käsitellään.",
+  10:"Tarkista sekä vapaa paikka että oma kalenteri. Varauksen jälkeen näet yhden valitun ajan.",
+  11:"Vertaa ensimmäistä luonnosta ohjaajan kommenttiin. Rajattu versio voidaan ottaa tarkistukseen.",
+  12:"Kun tekijää ei tiedetä, hae työn otsikolla. Hakutulos avaa työn perustiedot."
+};
+
+function runActivity(state,item,value) {
+  const choice = item.options.find(option=>option.value===value);
+  if (!choice) return null;
+  const previous = state.activities[item.id] || {};
+  const already = choice.ok && (recordedOnce.has(item.id) ? previous.applied===value : previous.value===value);
+  const message = item.id===3 && previous.applied && !choice.ok ?
+    "Pelkkä suunnitelmaan lisääminen ei jätä uutta ilmoittautumista. Aiempi pyyntö on yhä käsittelyssä." :
+    choice.result;
+  const next = {
+    value,
+    applied:choice.ok ? value : previous.applied,
+    accepted:choice.ok,
+    message,
+    repeated:already
   };
-  record("Peppi", "J1 · E42 julkaistu: " + describe(original));
-  $("comparison")?.removeAttribute("open");
-  $("technical").replaceChildren();
-  render();
+  state.activities[item.id] = next;
+  if (!already) logEvent(state,item.name,message);
+  return next;
 }
 
-function record(role, description) {
-  s.log.push({ order:s.log.length+1, role, description, revision:s.revision, publication:"J"+s.publication });
-}
+const exampleRow = (title,detail,marker="") =>
+  '<li><span><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml(detail)+'</small></span>'+
+  (marker ? '<span class="mini-tag">'+escapeHtml(marker)+'</span>' : "")+'</li>';
+const exampleList = rows=>'<ul class="example-list">'+rows.join("")+'</ul>';
 
-function rule(slot, revision, weight, participants = s.students) {
-  if (!Object.hasOwn(rooms,slot.room) || !offeredTimes.includes(slot.start)) return "Aika tai tila ei kuulu sallittuihin";
-  const room = rooms[slot.room];
-  if (!room.computers) return "Varusteltu opetustila vaaditaan";
-  if (room.places < participants) return (participants-room.places) + " konepaikkaa puuttuu";
-  if (earlierLessons.some(lesson=>overlaps(slot.start,slot.start+duration,lesson.start,lesson.end) &&
-      (lesson.group==="R1" || lesson.teacher==="O1" || lesson.room===slot.room))) return "Ryhmä, opettaja tai tila on varattu";
-  const lock = s.locks.find(item=>item.revision<=revision && item.room===slot.room &&
-    overlaps(slot.start,slot.start+duration,item.start,item.start+duration));
-  if (lock) {
-    const minutes = Math.min(slot.start+duration,lock.start+duration)-Math.max(slot.start,lock.start);
-    return lock.id+" varaa tilan "+minutes+" minuutiksi";
+const previews = {
+  1(run) {
+    const studies = [
+      ["Tietojohtaminen","Päivätoteutus","paiva"],
+      ["Digitaalinen palvelumuotoilu","Verkkototeutus","verkko"],
+      ["Projektityön perusteet","Iltatoteutus","ilta"]
+    ].filter(entry=>!run.value || entry[2]===run.value);
+    return exampleList(studies.map(([name,mode])=>exampleRow(name,mode)))+
+      '<p class="example-caption">'+studies.length+(studies.length===1 ? " koulutus" : " koulutusta")+'</p>';
+  },
+  2(run) {
+    const seats = Number(run.value || 18);
+    const taken = Math.min(seats,24);
+    const count = Math.max(seats,24);
+    return '<div class="seat-counters"><strong>'+taken+' / 24</strong><span>opiskelijalla on paikka</span></div>'+
+      '<div class="seats" aria-hidden="true">'+Array.from({length:count},(_,index)=>
+        '<span class="'+(index>=seats ? "missing" : index<24 ? "occupied" : "")+'">'+(index>=seats ? "×" : index<24 ? "•" : "")+'</span>'
+      ).join("")+'</div><p class="example-caption">'+
+      (seats<24 ? (24-seats)+" paikkaa puuttuu" : seats===24 ? "Kaikki paikat käytössä" : (seats-24)+" vapaata paikkaa")+'</p>';
+  },
+  3(run) {
+    return exampleList([exampleRow("Kirjaamisen perusteet",run.applied ? "Jätetty ilmoittautumispyyntö" : "Opintojakso · 5 op",run.applied ? "Käsittelyssä" : "Suunnitelmassa")]);
+  },
+  4(run) {
+    const status = { A24:"Varattu muuhun opetukseen", B28:"Vapaa · 28 paikkaa", C18:"18 paikkaa · kuusi puuttuu" };
+    const rows = [exampleRow("14.00–15.30 · A24","Opiskelijan lukujärjestys","Julkaistu")];
+    if (run.value) rows.push(exampleRow("Klo 12.00 · "+run.value,status[run.value],run.accepted ? "Ehdotus" : "Estetty ehdotus"));
+    return exampleList(rows)+
+      '<a class="example-link" href="#lukkari">Avaa koko lukujärjestysdemo '+icon("arrow")+'</a>';
+  },
+  5(run) {
+    return '<div class="phone-preview">'+icon("phone")+'<div><small>Maanantai · oma lukujärjestys</small><strong>Kirjaamisen harjoitus</strong><span>'+
+      (run.value==="uusi" ? "12.00–13.30 · B28" : "14.00–15.30 · A24")+'</span></div><span class="mini-tag">'+
+      (run.value==="uusi" ? "Päivitetty näkymä" : "Aiempi näkymä")+'</span></div>';
+  },
+  6(run) {
+    const rows = [];
+    if (run.value==="luonnos") rows.push(exampleRow("Luonnos.pdf","Kokeiltu tiedosto · lähdeluettelo puuttuu","Palautus estyi"));
+    if (run.applied) rows.push(exampleRow("Valmis.pdf","Palautettu tiedosto · lähdeluettelo mukana","Palautettu"));
+    if (!rows.length) rows.push(exampleRow("Kirjaamisharjoitus","Valitse palautettava tiedosto","Odottaa palautusta"));
+    return exampleList(rows);
+  },
+  7(run) {
+    const access = run.value==="muokkaus" ? "Muokkausoikeus" : "Lukuoikeus";
+    return exampleList([exampleRow("Ryhmän raportti",run.applied ? "Tallennettu lisäys: Ryhmän vertailu" : "Ensimmäinen luonnos",access)]);
+  },
+  8(run) {
+    const speaking = run.value==="auki";
+    return '<div class="sound-preview"><div class="sound-meter '+(speaking ? "speaking" : "")+'" aria-hidden="true">'+
+      '<span></span><span></span><span></span><span></span><span></span></div><div><strong>'+
+      (speaking ? "Vastaus kuuluu esimerkissä" : "Mikrofoni on mykistetty")+'</strong><small>Harjoitus käyttää kuvitteellista äänisignaalia</small></div></div>';
+  },
+  9(run) {
+    const chapters = { "0":["00:00","Johdanto"],"180":["03:00","Kirjaamisesimerkki"],"420":["07:00","Yhteenveto"] };
+    const [stamp,chapter] = chapters[run.value || "0"];
+    return '<div class="video-preview">'+icon("play")+'<strong>'+chapter+'</strong><span>'+stamp+' / 08:00</span>'+
+      '<progress max="480" value="'+Number(run.value || 0)+'" aria-label="Tallenteen kohta"></progress></div>';
+  },
+  10(run) {
+    return exampleList([
+      exampleRow("Klo 09.00","Kaikki paikat varattu",run.value==="09" ? "Valittu" : ""),
+      exampleRow("Klo 11.00",run.applied ? "Yksi varaus sinulle" : "Vapaa paikka",run.applied ? "Voimassa" : ""),
+      exampleRow("Klo 14.00","Oma opetus samaan aikaan",run.value==="14" ? "Valittu" : "")
+    ]);
+  },
+  11(run) {
+    const rows = [exampleRow("Ohjaajan palaute","Rajaa tarkastelu yhden opiskelijaryhmän kokemuksiin.")];
+    if (run.value==="v1" || !run.applied) rows.push(exampleRow("Luonnos 1","Koko koulu",run.value==="v1" ? "Palautus estyi" : "Luonnos"));
+    if (run.applied) rows.push(exampleRow("Luonnos 2","Yhden ryhmän kokemukset","Tarkistuksessa"));
+    return exampleList(rows);
+  },
+  12(run) {
+    if (run.value==="tekija") return '<p class="empty-note">Haku tarvitsisi tekijän nimen.</p>';
+    if (!run.value) return '<p class="empty-note">Etsi esimerkkityö ”Sujuva opiskelupäivä”.</p>';
+    return '<details class="publication"><summary>Sujuva opiskelupäivä</summary><p>Kuvitteellinen opinnäyte · 2027</p>'+
+      '<p>Työssä kuvataan, miten opiskelijat käyttävät viikon suunnitelmaa opetukseen ja tehtäviin valmistautumiseen.</p></details>';
   }
-  if (slot.room !== previous.room && weight === "noMove") return "Opettajan tilanvaihto estetty";
-  if (slot.room !== previous.room && slot.start - previousEnd < transfer) return "Siirtymään jää alle 10 minuuttia";
-  return "";
-}
-
-function rank(revision,weight,participants = s.students) {
-  return offeredTimes.flatMap(start => offeredRooms.map(room => {
-    const candidate = { start, room };
-    const error = rule(candidate,revision,weight,participants);
-    const gap = start - previousEnd;
-    const move = room === previous.room ? 0 : 1;
-    return { ...candidate, gap, move, error, score:error ? null : gap / 30 + (weights[weight] ?? 0)*move };
-  })).sort((a,b) => (a.score ?? Infinity) - (b.score ?? Infinity) ||
-      Number(same(b,s.published)) - Number(same(a,s.published)) ||
-      a.start-b.start || a.room.localeCompare(b.room));
-}
-
-function replan(weight = s.weight) {
-  s.weight = weight;
-  s.run = { id:s.restore ? "L3" : "L2", revision:s.revision, participants:s.students };
-  const ranking = rank(s.run.revision,s.weight);
-  s.selected = s.restore ? ranking.find(slot => same(slot,original) && !slot.error) : ranking.find(slot=>!slot.error);
-  s.stage = "options";
-  record("Suunnittelija", s.run.id+" · "+ (s.selected ? "laskennan ehdotus "+describe(s.selected) : "kelvollista vaihtoehtoa ei löytynyt"));
-}
-
-function acceptBatch(id, slot, revision, weight) {
-  const request = JSON.stringify({ event:"E42", room:slot.room, start:slot.start, revision, weight });
-  if (s.batches.has(id)) {
-    const applied = s.batches.get(id);
-    return applied.request === request ? applied : null;
-  }
-  if (revision !== s.revision || rule(slot,revision,weight)) return null;
-  const applied = { id, slot, revision:revision+1, sourceRevision:revision, weight, request };
-  s.revision = applied.revision;
-  s.source = slot;
-  s.batches.set(id,applied);
-  return applied;
-}
-
-const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
-const button = (id,label,primary=false) => '<button type="button" class="button'+(primary ? ' primary' : '')+'" id="'+id+'">'+
-  label+(primary ? icon("next") : "")+'</button>';
-
-const stages = {
-  start:["Voisiko harjoitus alkaa aiemmin?","Ryhmä odottaa seuraavaa tuntia 150 minuuttia.",0],
-  running:["Klo 9 · laskenta käynnissä","Laskenta L1 käyttää Pepin esimerkkiaineiston versiota v1.",0],
-  reserved:["Klo 10 · A24 varattu muuhun opetukseen","Varaus V9 vie tilan maanantaina klo 12.00–13.30. Lähde päivittyi versioon v2.",1],
-  stale:["Klo 11 · vanha ehdotus pysäytetty","L1 ehdotti A24:ää klo 12. Uusi varaus V9 vie tilan 90 minuuttia. Laskennan versio v1 on vanhempi kuin lähde v2.",2,"error"],
-  options:["Mikä ratkaisu hyväksytään?","Valitse painotus ja vahvista aika. Lukujärjestys päivittyy julkaisussa.",3],
-  drafted:["Hyväksytty ja tallennettu","Uusi aika on tallennettu. Käyttäjät näkevät yhä voimassa olevan julkaisun.",4],
-  checked:["Julkaisuehdot tarkistettu","Lähdeversio, kuitti, tila, kapasiteetti ja siirtymä täsmäävät. Näkymä vaihtuu vasta julkaisussa.",4,"good"],
-  published:["Uusi aika julkaistu","Ryhmä ja opettaja näkevät yhden voimassa olevan opetuskerran.",5,"good"],
-  retained:["Nykyinen aika säilytetty","Päätös tallentui lokiin. Voimassa oleva julkaisu säilyy sellaisenaan.",5,"good"]
 };
 
-const tips = {
-  start:["Aloita käyttäjän tarpeesta","Kysy, kuinka pitkä tauko ryhmälle sopii ja voiko opettaja vaihtaa luokkaa. Toista kuulemasi omin sanoin."],
-  running:["Näytä mihin ehdotus perustuu","Selitä, että klo 9 laskenta käyttää sillä hetkellä saatua aineistoa. Lisää sitten uusi varaus."],
-  reserved:["Tee ristiriita näkyväksi","Osoita, kuinka klo 10 syntynyt varaus muuttaa tilannetta. Avaa vanhan laskennan tulos."],
-  stale:["Suojaa uudempi varaus","Osoita 90 minuutin päällekkäisyys. Kerro, että seuraava päätös perustuu päivitettyihin tietoihin."],
-  options:["Valitse kuulemasi perusteella","Muuta opettajan tilanvaihdon painoa tai estä vaihto. Valitse lyhyen tauon esimerkissä B28 klo 12."],
-  drafted:["Erota tallennus ja julkaisu","Näytä käyttäjien vanha näkymä ja tallennuskuitti. Kokeile halutessasi uudelleenlähetystä ennen esikatselua."],
-  checked:["Tarkista vaikutus ennen julkaisua","Vertaa nykyistä aikaa esikatseluun. Käyttäjät näkevät uuden ajan vasta julkaisussa."],
-  published:["Varmista, että käyttäjä löytää perille","Pyydä kuulijaa kertomaan aika ja luokka opiskelijan näkymästä. Kysy, minkä poikkeuksen hän testaisi ensimmäisenä."],
-  retained:["Varmista valittu lopputulos","Tarkista nykyinen aika ja tila käyttäjän näkymästä. Kysy, millä ehdolla seuraavalla kerralla sallittaisiin tilanvaihto."]
-};
+const $ = id=>document.getElementById(id);
+const escapeHtml = value=>String(value ?? "").replace(/[&<>"']/g,char=>
+  ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+const icon = name=>'<svg class="icon" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+const normalize = value=>value.toLocaleLowerCase("fi").normalize("NFD").replace(/\p{Diacritic}/gu,"").trim();
+const padded = id=>String(id).padStart(2,"0");
 
-function timeline() {
-  $("student-count").textContent=s.students+" opiskelijaa";
-  const slot = s.published;
-  const prior = $("timeline").querySelector(".lesson")?.style.left;
-  const left = slot.start === 720 ? 33.333 : 66.667;
-  const projection = ["stale","options","drafted","checked"].includes(s.stage) ? s.selected : null;
-  const preview = projection && !same(slot,projection);
-  const sameTime = preview && projection.start===slot.start;
-  const position = projection?.start === 720 ? 33.333 : 66.667;
-  const blocked = s.stage === "stale" && projection && (s.run.revision!==s.revision || rule(projection,s.revision,s.weight));
-  const gap = slot.start-previousEnd;
-  const namedGap = gap===150 ? "2 h 30 min" : gap+" min";
-  $("edition").innerHTML = icon("check")+"Julkaistu <small>J"+s.publication+"</small>";
-  $("timeline").setAttribute("aria-label","Edellinen tunti klo 10–11.30, julkaistu harjoitus " + describe(slot) +
-    ", tauko "+gap+" minuuttia"+(preview ? (blocked ? ", estetty aika " : ", ehdotus ")+describe(projection) : ""));
-  $("timeline").innerHTML =
-    '<div class="axis" aria-hidden="true">'+Array.from({length:7},(_,i)=>'<span style="--hour:'+i+'">'+(10+i)+'.00</span>').join("")+'</div>'+
-    '<div class="track" aria-hidden="true"><div class="gap-line '+(gap===30 ? "short" : "")+'" style="width:'+(left-25)+'%">'+
-    (preview ? "" : '<span><strong>'+namedGap+'</strong><small>tauko</small></span>')+'</div>'+
-    '<div class="slot previous"><span class="full-title">Edellinen tunti</span><span class="short-title">Edellinen</span><small>D30</small></div>'+
-    '<div class="slot lesson '+(s.publication>1 ? "published" : "")+'" style="left:'+left+'%;width:25%"><span class="full-title">Kirjaamisen harjoitus</span><span class="short-title">Harjoitus</span><small>'+slot.room+'</small></div>'+
-    (preview && !sameTime ? '<div class="slot '+(blocked ? 'blocked' : 'projection')+'" style="left:'+position+'%;width:25%"><span>'+
-      (blocked ? 'Estetty' : s.stage==="options" ? 'Ehdotus' : 'Esikatselu')+'</span><small>'+projection.room+'</small></div>' : '')+
-    '</div><div class="track-caption '+(s.stage==="start" ? "start" : "")+'"><span class="accent">Julkaistu '+describe(slot)+'</span><span>Tauko '+gap+' min</span>'+
-    (preview ? '<span class="'+(blocked ? 'blocked-text' : 'preview-text')+'">'+
-      (blocked ? 'Estetty ' : s.stage==="options" ? 'Valittu ehdotus ' : 'Esikatselu ')+describe(projection)+'</span>' : '')+'</div>';
-  if (prior && prior!==$("timeline").querySelector(".lesson").style.left && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    $("timeline").querySelector(".lesson").animate([{left:prior},{left:left+"%"}],{duration:420,easing:"ease-out"});
-  }
-}
+let selectedId = 1;
+let working = false;
+let previouslyTimetable = false;
 
-function decisionPanel() {
-  const active = ["options","drafted","checked","published","retained"].includes(s.stage) && s.run;
-  $("decision-panel").hidden = !active;
-  $("version").textContent = "Peppi v"+s.revision;
-  const old = $("comparison");
-  const open = old?.open;
-  if (!active) {
-    $("decisions").replaceChildren();
-    return;
-  }
-  if (s.stage === "published") {
-    const change = s.published.start-previousEnd;
-    const difference = s.previousPublication.start-s.published.start;
-    const effect = difference>0 ? "Ryhmän tauko lyheni "+difference+" min." :
-      difference<0 ? "Ryhmän tauko piteni "+Math.abs(difference)+" min." : "Ryhmän tauko säilyi ennallaan.";
-    $("decisions").innerHTML = '<div class="results"><article class="tile"><span class="tag">Ennen · J'+(s.publication-1)+'</span><p class="big-time">'+describe(s.previousPublication)+'</p><p class="meta">Tauko '+(s.previousPublication.start-previousEnd)+' min · 1 harjoitus</p></article>'+
-      '<article class="tile"><span class="tag ok">Nyt · J'+s.publication+'</span><p class="big-time">'+describe(s.published)+'</p><p class="meta">Tauko '+change+' min · 1 harjoitus</p></article></div>'+
-      '<p class="result-note">'+effect+'</p>';
-    return;
-  }
-  if (s.stage === "drafted" || s.stage === "checked") {
-    const receipt = s.receipt;
-    $("decisions").innerHTML = '<div class="preview-grid"><article class="tile"><span class="tag ok">Näkyy käyttäjille · J'+s.publication+'</span><p class="big-time">'+describe(s.published)+'</p></article>'+
-      '<article class="tile"><span class="tag">Esikatselu · odottaa julkaisua</span><p class="big-time">'+describe(receipt.slot)+'</p></article></div>'+
-      '<p class="meta">E42 · 1 päivitys, 0 lisäystä, 0 poistoa · Erä '+receipt.id+' · '+(s.lost ? "Kuitti haettava" : "Kuitti K"+receipt.id.slice(1))+'</p>';
-    return;
-  }
-  const enabled = s.stage === "options";
-  const ranking = rank(s.run.revision,s.weight,s.run.participants);
-  const candidates = ranking.filter(slot=>!slot.error && (slot.start===720 || same(slot,original) || same(slot,s.selected || original)));
-  const options = candidates.map(slot =>
-    '<button type="button" class="option" data-candidate="'+slot.room+'-'+slot.start+'" aria-pressed="'+Boolean(s.selected && same(slot,s.selected))+'" '+(!enabled || (s.restore && !same(slot,original)) ? 'disabled' : '')+'>'+
-    '<span class="tag">'+(same(slot,ranking[0]) ? "Pienin pistemäärä" : same(slot,original) ? "Alkuperäinen" : "Vaihtoehto")+'</span>'+
-    '<strong>'+range(slot.start)+'</strong><small>'+slot.room+' · '+slot.score+' p · '+slot.gap+' min tauko</small></button>').join("");
-  const rows = ranking.map(slot => {
-    const selectable = enabled && !s.restore && !slot.error && !candidates.includes(slot);
-    const pick = selectable ? ' <button class="button" type="button" data-candidate="'+slot.room+'-'+slot.start+'">Valitse '+slot.room+' klo '+range(slot.start).slice(0,5)+'</button>' : "";
-    return '<tr><td>'+slot.room+' / '+range(slot.start).slice(0,5)+'</td><td>'+slot.gap+' min</td><td>'+slot.move+'</td><td>'+(slot.error || slot.score)+pick+'</td></tr>';
+function renderStops() {
+  $("stops").innerHTML = catalogue.routes.map((route,index)=>{
+    const item = systems.get(route.steps[0]);
+    const desktopCol = index<6 ? index+1 : 12-index;
+    const mobileRow = Math.floor(index/4)+1;
+    const mobileCol = mobileRow===2 ? 4-index%4 : index%4+1;
+    return '<li class="stop" style="--desktop-col:'+desktopCol+';--desktop-row:'+(index<6 ? 1 : 2)+
+      ';--mobile-col:'+mobileCol+';--mobile-row:'+mobileRow+';--tone:var(--'+stopTones[item.id]+')">'+
+      '<button id="stop-'+item.id+'" data-stop="'+item.id+'" type="button" aria-controls="activity" aria-pressed="false">'+
+      '<span class="number" aria-hidden="true">'+padded(index+1)+'</span><span class="bubble">'+icon(iconNames[item.id])+'</span>'+
+      '<span class="stop-title">'+escapeHtml(route.title)+'</span><span class="name">'+escapeHtml(item.name)+'</span></button></li>';
   }).join("");
-  $("decisions").innerHTML = '<label class="weight">Painotus<select id="weight" '+(!enabled || s.restore ? 'disabled' : '')+'>'+
-    Object.entries({balanced:"Lyhyempi tauko (2 p / vaihto)",student:"Vain tauko (0 p / vaihto)",teacher:"Opettajan siirtymä (5 p / vaihto)",tie:"Tasapaino (4 p / vaihto)",noMove:"Tilaa ei saa vaihtaa"}).map(([v,label])=>'<option value="'+v+'" '+(v===s.weight ? 'selected' : '')+'>'+label+'</option>').join("")+'</select></label>'+
-    '<div class="options">'+options+'</div>'+
-    (s.selected ? '<p class="meta" style="margin-top:6px">'+(s.selected.move ? '10 min siirtymään, '+(s.selected.gap-transfer)+' min valmisteluun' : 'Opettaja pysyy tilassa A24')+'</p>' : '<p class="meta">Sopivaa vaihtoehtoa ei löytynyt. Tarkista esteet alta.</p>')+
-    '<details id="comparison" '+(open ? 'open' : '')+'><summary>Kuusi vaihtoehtoa ja pisteytyksen peruste</summary><p class="meta">Tauko ÷ 30 + vaihtopaino × vaihdot. Tasatilanteessa voimassa oleva aika on etusijalla.</p><div><table><thead><tr><th>Tila / alku</th><th>Tauko</th><th>Vaihdot</th><th>Pisteet tai este</th></tr></thead><tbody>'+rows+'</tbody></table></div></details>';
-  $("weight").onchange = e => { replan(e.target.value); render(); $("weight").focus(); };
-  for (const control of $("decisions").querySelectorAll("[data-candidate]")) {
-    control.onclick = () => {
-      s.selected = ranking.find(slot => slot.room+"-"+slot.start === control.dataset.candidate);
-      render(); $("decisions").querySelector('[data-candidate="'+control.dataset.candidate+'"]').focus();
-    };
+}
+
+function renderActivity({keepExplanation=false}={}) {
+  const route = routes.get(selectedId);
+  const item = systems.get(selectedId);
+  const run = demoStorage.state.activities[item.id] || {};
+  const intro = item.id===4 ?
+    "Opiskelija katsoo julkaistun ajan Lukkarikoneesta. Kokeile alla kuvitteellisena suunnittelijana, mihin 24 opiskelijaa mahtuu klo 12." : route.intro;
+  const choiceLabel = item.id===4 ? "Suunnittelijan ehdottama luokka klo 12" : item.label;
+  const open = keepExplanation && $("activity").querySelector("details.explain")?.open;
+  for (const stop of $("stops").querySelectorAll("button")) {
+    stop.setAttribute("aria-pressed",Number(stop.dataset.stop)===selectedId);
   }
+  $("activity").style.setProperty("--tone","var(--"+stopTones[item.id]+")");
+  $("activity").innerHTML =
+    '<div class="activity-head"><span class="mark">'+icon(iconNames[item.id])+'</span><div><p>'+escapeHtml(route.title)+'</p>'+
+    '<h2 id="activity-title">'+escapeHtml(item.name)+'</h2></div></div>'+
+    '<p class="question">'+escapeHtml(route.question)+'</p><p class="activity-intro">'+escapeHtml(intro)+'</p>'+
+    '<form id="activity-form"><fieldset><legend>'+escapeHtml(choiceLabel)+'</legend><div class="choices">'+item.options.map((option,index)=>
+      '<label class="choice"><input type="radio" name="choice" value="'+escapeHtml(option.value)+'" '+
+      ((run.value===option.value || !run.value && index===0) ? "checked" : "")+'><span>'+escapeHtml(option.label)+'</span></label>'
+    ).join("")+'</div></fieldset><button id="try-activity" class="primary" type="submit">'+activityButtons[item.id]+icon("arrow")+'</button></form>'+
+    '<div class="example" id="example">'+previews[item.id](run)+'</div>'+
+    (run.message ? '<p class="feedback '+(run.accepted ? "" : "blocked")+'" id="trial-feedback">'+escapeHtml(run.message)+'</p>' : "")+
+    '<details class="explain" '+(open ? "open" : "")+'><summary>Miten kokeilu toimii?</summary><p>Tässä työnäytteessä käytetään kuvitteellisia tilanteita ja sääntöjä. Julkinen ohje kuvaa palvelun käyttöä.</p>'+
+    '<p>'+escapeHtml(texts[item.id])+'</p>'+
+    '<p>'+escapeHtml(item.tech)+'</p>'+(run.accepted ? '<p>'+escapeHtml(item.proof)+'</p>' : "")+
+    (item.source ? '<p><a href="'+escapeHtml(item.source)+'" target="_blank" rel="noreferrer noopener">Julkinen ohje ↗</a></p>' : '')+'</details>';
 }
 
-function processPanel() {
-  const [title,description,index,tone] = stages[s.stage];
-  const color = s.message?.tone || tone || "";
-  $("action-panel").className = "action-panel "+s.stage+" "+color;
-  $("status").innerHTML = '<span class="status-icon">'+icon(color==="error" ? "alert" : color==="good" ? "check" : "calculator")+'</span>'+
-    '<span><strong>'+(s.message?.title || title)+'</strong>'+(s.message?.description || description)+'</span>';
-  $("process").innerHTML = ["09.00","10.00","11.00","Vertailu","Tarkistus",s.stage==="retained" ? "Säilytetty" : "Julkaisu"].map((item,i) => {
-    const state = i===index ? "current" : i<index ? "done" : "";
-    return '<li class="'+state+'" '+(state==="current" ? 'aria-current="step"' : '')+'>'+
-      '<span class="step-icon">'+(state ? icon("check") : "")+'</span><span>'+item+'</span></li>';
-  }).join("");
-  const controls = {
-    start:button("propose","Aloita laskenta",true),
-    running:button("conflict","Varaa A24 muuhun",true),
-    reserved:button("result","Avaa laskennan tulos",true),
-    stale:button("replan","Päivitä tiedot ja vertaa",true),
-    options:s.selected ? button("approve",same(s.selected,s.published) ? "Hyväksy nykyinen aika" : "Hyväksy ja tallenna",true) : button("reset-case","Aloita alusta",true),
-    drafted:s.lost ? button("retrieve","Hae tallennuksen kuitti",true) :
-      button("check","Tarkista esikatselu",true),
-    checked:button("publish","Julkaise demossa",true),
-    published:button("published-roles","Näytä opiskelija ja opettaja",true),
-    retained:s.restore ? "" : button("reset-case","Aloita skenaario alusta")
-  };
-  $("actions").innerHTML = controls[s.stage];
-  const existing = $("action-panel").querySelector("details");
-  const expanded = existing?.open;
-  existing?.remove();
-  const extra = s.stage==="drafted" && !s.lost ?
-    button("duplicate","Testaa uudelleenlähetys")+button("lose","Kadota vastaus") :
-    s.stage==="published" && !s.restore && !same(s.published,original) ? button("restore","Valmistele paluu vanhaan aikaan") : "";
-  if (extra) $("action-panel").insertAdjacentHTML("beforeend",'<details class="action-extra" '+(expanded ? 'open' : '')+
-    '><summary>'+ (s.stage==="published" ? "Korjaus" : "Kuitin poikkeuskokeet")+'</summary><div class="controls">'+extra+'</div></details>');
-}
-function mobileSlot() {
-  return s.incident===1 ? original : s.published;
-}
-
-function viewPanel() {
-  const published = s.published;
-  const mobile = mobileSlot();
-  $("roles").setAttribute("aria-expanded",s.roles);
-  $("roles-panel").hidden = !s.roles;
-  $("role-edition").textContent = "Julkaisu J"+s.publication;
-  $("student").setAttribute("aria-pressed",s.student);
-  $("teacher").setAttribute("aria-pressed",s.teacher);
-  $("role-views").hidden = !s.student && !s.teacher;
-  $("role-views").innerHTML =
-    (s.student ? '<article class="tile" id="student-view"><h3>Opiskelija · ryhmä R1</h3><p class="big-time">'+describe(published)+'</p><p class="meta">Pakki / Lukkarikone · 1 harjoitus</p><p>Tuudo · <strong class="'+(!same(mobile,published) ? 'alert-text' : '')+'">'+describe(mobile)+'</strong></p><p class="meta">Välitunti '+(published.start-previousEnd)+' min</p>'+
-      '<div class="controls">'+button("student-feedback",s.feedback.has("student") ? "Palaute kirjattu" : "Kirjaa opiskelijan palaute")+'</div></article>' : '')+
-    (s.teacher ? '<article class="tile" id="teacher-view"><h3>Opettaja · O1</h3><p class="big-time">'+describe(published)+'</p><p class="meta">Opettajan kalenteri · 1 harjoitus</p><p>'+(published.room!==previous.room ? transfer+" min siirtymään "+previous.room+" → "+published.room+". Aikaa jää "+(published.start-previousEnd-transfer)+" min." : "Edellinen tunti samassa tilassa A24.")+'</p><p class="meta">TUNI Moodle · T7 ja R1 säilyvät. Ohjeessa '+describe(s.moodle)+'.</p><div class="controls">'+
-    (!same(s.moodle,published) ? button("moodle-update","Päivitä Moodle-ohje") :
-      button("teacher-feedback",s.feedback.has("teacher") ? "Palaute kirjattu" : "Kirjaa opettajan palaute"))+'</div></article>' : '');
-  const notes = [
-    null,
-    ["Häiriö havaittu","Tuudon välimuistissa näkyy "+describe(original)+". Peppi ja Lukkarikone näyttävät "+describe(published)+".","repair","Korjaa Tuudo-näkymä"],
-    ["Näkymä päivitetty","Tuudon esimerkkivälimuisti päivitettiin julkaisusta. Vertaa kanavia ennen kuittausta.","verify","Tarkista kanavat"],
-    ["Tarkistus onnistui","Pakki / Lukkarikone, Tuudo ja opettajan kalenteri näyttävät saman julkaistun opetuskerran kerran.","acknowledge","Kuittaa ratkaistuksi"],
-    ["Häiriö kuitattu","Varaus V9 säilyi. Varauksen lähdetieto ja julkaisu pysyivät samoina koko korjauksen ajan.",null,null]
-  ];
-  const note = notes[s.incident];
-  const detailOpen = $("incident").querySelector("details")?.open;
-  const ticket = '<details '+(detailOpen ? "open" : "")+'><summary>Häiriökuvaus toimittajalle (FI / EN)</summary><div class="tile">'+
-    '<p><strong>FI · DEMO-42</strong></p><p>Tuudo näytti E42:n vanhan ajan '+describe(original)+'. Avaa R1:n lukujärjestys julkaisun J'+s.publication+
-    ' jälkeen vanhalla välimuistilla. Odotus: yksi E42, '+describe(published)+'. Tarkista julkaisuversion välittyminen ja välimuistin päivitys.</p>'+
-    '<p lang="en"><strong>EN · DEMO-42</strong></p><p>Open the timetable for group R1 with a stale cache after publishing. Tuudo still showed E42 at '+describe(original)+
-    '. Expected: exactly one E42 at '+describe(published)+'. Check publication propagation and cache invalidation.</p></div></details>';
-  $("incident").innerHTML = !note ? (!same(published,original) ? '<div class="controls">'+button("report","Havainnollista Tuudo-häiriö")+'</div>' : '') :
-     '<hr><div class="status '+(s.incident===1 ? "error" : "good")+'"><strong>'+note[0]+'</strong>'+note[1]+'</div>'+
-     ticket+
-     (note[2] ? '<div class="controls">'+button(note[2],note[3],true)+'</div>' : '');
-}
-
-function technicalPanel() {
-  $("systems").setAttribute("aria-pressed",s.page==="systems");
-  $("audit").setAttribute("aria-pressed",s.page==="audit");
-  $("technical").hidden = !s.page;
-  if (!s.page) return;
-  const published = describe(s.published);
-  if (s.page==="audit") {
-    $("technical").innerHTML = '<div class="heading"><div><h2>Muutosloki</h2><p class="meta">Rooli, tapahtuma, lähdeversio ja voimassa oleva julkaisu</p></div>'+button("export","Vie JSON")+'</div><ol class="log">'+
-      s.log.map(item => "<li><strong>"+item.role+"</strong> · "+item.description+" · v"+item.revision+" / "+item.publication+"</li>").join("")+'</ol>';
+function renderSearch() {
+  const query = normalize($("system-search").value);
+  const panel = $("search-results");
+  panel.hidden = !query;
+  if (!query) {
+    panel.replaceChildren();
     return;
   }
-  const payload = {
-    opetuskerta:"E42", toteutus:"T7", ryhma:"R1", osallistujia:s.students,
-    lahderevisio:s.revision, varaus:{ tila:s.source.room, aika:range(s.source.start) },
-    julkaisu:{ versio:"J"+s.publication, tila:s.published.room, aika:range(s.published.start) }
-  };
-  const v9 = s.locks.find(lock=>lock.id==="V9");
-  if (v9) payload.lukittuVaraus = {tunnus:v9.id,tila:v9.room,aika:range(v9.start)};
-  if (s.receipt) payload.palautus = {era:s.receipt.id,kuitti:s.lost ? null : "K"+s.receipt.id.slice(1)};
-  const otherLocks = s.locks.filter(lock=>lock!==v9);
-  if (otherLocks.length) payload.lisavaraukset = otherLocks.map(lock=>({tunnus:lock.id,tila:lock.room,aika:range(lock.start)}));
-  const impactLabels = { all:"Kaikki", changes:"Muuttuu", review:"Tarkista", stable:"Säilyy" };
-  const lessonChanged = !same(s.published,original);
-  const timetableState = lessonChanged ? "changes" : "stable";
-  const approval = s.receipt ? " → "+s.receipt.id+(s.lost ? " → kuitti haettava" : " → K"+s.receipt.id.slice(1)) : "";
-  const channels = [
-    [same(s.source,original) ? "stable" : "changes","Peppi · lähde ja palautus","Tallennettu varaus "+describe(s.source)+". "+(v9 ? "Varaus V9 säilyy erillisenä." : "Tunnukset E42, T7, R1 ja O1 säilyvät.")],
-    [s.stage==="stale" ? "review" : "stable","Pisteytys · laskentakopio",s.run ? s.run.id+" lukee versiota v"+s.run.revision+". "+(s.selected ? "Ehdotus "+describe(s.selected)+"." : "Tulosta ei vielä valittu.") : "Laskenta lukee oman versionsa. Palautus tarkistetaan ajantasaista lähdettä vasten."],
-    ["stable","Pakki · ilmoittautuminen","R1:n opiskelijan hyväksytty ilmoittautuminen T7:lle säilyy."],
-    [timetableState,"Lukkarikone ja opettajan työpöytä","Ryhmä R1 ja opettaja O1 näkevät E42:n "+published+" (1 harjoitus)."],
-    [s.incident===1 ? "review" : timetableState,"Tuudo · puhelinnäkymä","R1:n E42: "+describe(mobileSlot())+". "+(s.incident===1 ? "Välimuistissa vanha julkaisu." : "Julkaisu J"+s.publication+".")],
-    [!same(s.moodle,s.published) ? "review" : "stable","TUNI Moodle · kurssin sisältö","T7:n kurssialue ja R1 säilyvät. Opettajan kirjoittamassa ohjeessa "+describe(s.moodle)+". "+(!same(s.moodle,s.published) ? "Opettaja tarkistaa ohjeen." : "Ohje vastaa julkaisua.")],
-    [timetableState,"M365 ja Teams · kalenteri ja viesti","ICS vie yhden E42-tapahtuman. Viestiluonnos ryhmälle: Kirjaamisen harjoitus ma 18.1.2027 "+published+"."],
-    ["stable","Opinto-opas · Docca ja FinCC","KIR1 → T7 → E42. Kuvitteellinen kirjaamisharjoitus vaatii varustellun konepaikan jokaiselle."],
-    ["stable","H5P, Panopto ja Zoom","T7:n ennakkotehtävä H1, ohjevideo P1 ja erillinen orientaatio Z1 säilyvät."],
-    ["stable","TUNI EXAM ja OJP","Tenttivaraus ja opintojaksopalaute säilyvät ennallaan. Tilavirhe käsitellään aikataulumuutoksena."]
-  ];
-  $("technical").innerHTML = '<div class="heading"><div><h2>Tietovirta</h2><p class="meta">Kuvitteelliset tietueet ja paikallisesti simuloidut järjestelmänäkymät</p></div></div>'+
-    '<p class="meta">T7 → E42'+(s.run ? " → "+s.run.id : "")+approval+' · Voimassa J'+s.publication+'</p>'+
-    '<label class="weight">Vaikutukset E42:een<select id="impact">'+Object.entries(impactLabels).map(([id,label])=>
-      '<option value="'+id+'" '+(id===s.impact ? "selected" : "")+'>'+label+'</option>').join("")+'</select></label>'+
-    '<div class="system-grid">'+channels.filter(([status])=>s.impact==="all" || s.impact===status).map(([status,title,copy])=>
-      '<article class="tile"><span class="tag '+(status==="review" ? "stop" : status==="changes" ? "ok" : "")+'">'+impactLabels[status]+'</span><h3>'+title+'</h3><p class="meta">'+copy+'</p></article>').join("")+'</div>'+
-    (channels.some(([status])=>s.impact==="all" || s.impact===status) ? "" : '<p class="meta">Tähän ryhmään ei kuulu palveluita nykyisessä vaiheessa.</p>')+
-    '<details data-detail="payload"><summary>Näytä rakenteinen tietovirta (JSON)</summary><pre id="payload"></pre></details>';
-  $("payload").textContent = JSON.stringify(payload,null,2);
-  $("impact").onchange = e=>{ s.impact=e.target.value; render(); $("impact").focus(); };
-  const tests=[
-    s.stage==="options" ? button("scenario29","Kokeile 29 opiskelijaa") : "",
-    ["options","drafted","checked"].includes(s.stage) && s.selected ? button("lockCandidate","Lukitse valittu aika (V10)") : "",
-    s.stage==="published" && !same(s.published,original) ? button("lockOriginal","Lukitse vanha aika (V11)") : ""
-  ].filter(Boolean);
-  if (tests.length) $("technical").insertAdjacentHTML("beforeend",'<details data-detail="tests"><summary>Poikkeuskokeet</summary><div class="controls">'+tests.join("")+'</div></details>');
+  const matches = catalogue.items.filter(item=>{
+    const route = routes.get(item.id);
+    return normalize([item.name,item.purpose,route.title,...item.tags].join(" ")).includes(query);
+  });
+  panel.innerHTML = matches.length ? matches.map(item=>
+    '<button data-stop="'+item.id+'" type="button"><strong>'+escapeHtml(item.name)+'</strong><small>'+
+    escapeHtml(routes.get(item.id).title)+'</small></button>').join("") :
+    '<p>Haulla ei löytynyt pysäkkejä.</p>';
 }
 
-function render() {
-  document.body.dataset.stage = s.stage;
-  timeline(); processPanel(); decisionPanel(); viewPanel();
-  $("guide").setAttribute("aria-expanded",s.guide);
-  $("guide-panel").hidden = !s.guide;
-  $("guide-text").innerHTML = "<strong>"+tips[s.stage][0]+"</strong><p>"+tips[s.stage][1]+"</p>";
-  // Keep the focus and expanded technical details intact on ordinary main-view actions.
-  const expanded = new Set([...$("technical").querySelectorAll("details[open]")].map(detail=>detail.dataset.detail));
-  technicalPanel();
-  $("technical").querySelectorAll("details").forEach(detail=>{detail.open=expanded.has(detail.dataset.detail);});
+function renderLog() {
+  if ($("log").hidden) return;
+  const log = demoStorage.state.log;
+  $("log").innerHTML = '<div class="section-head"><h2 id="log-title">Kokeiluloki</h2><button class="quiet" id="close-log" type="button">Sulje</button></div>'+
+    '<p class="example-caption">Tämän demon paikallinen tallennus · '+demoStorage.mode+'</p>'+
+    (log.length ? '<ol reversed start="'+log[0].ordinal+'">'+log.map(row=>'<li><strong>'+escapeHtml(row.where)+'</strong> · '+escapeHtml(row.event)+'</li>').join("")+
+      '</ol>' : '<p>Kokeile pysäkkiä avataksesi ensimmäisen tapahtuman.</p>');
 }
 
-function focusNext(id) {
-  const target = $(id);
-  if (!target || target.hidden || target.closest("[hidden]")) return;
-  target.focus({ preventScroll:true });
-  const bounds = target.getBoundingClientRect();
-  if (bounds.bottom > innerHeight || bounds.top < 0) target.scrollIntoView({block:"nearest"});
+function selectStop(id,focusCard) {
+  if (!systems.has(id)) return;
+  selectedId = id;
+  $("system-search").value = "";
+  renderSearch();
+  history.replaceState(null,"","#kohde-"+id);
+  renderActivity();
+  if (focusCard) $("activity").focus({preventScroll:true});
+  if (focusCard && matchMedia("(max-width: 850px)").matches) $("activity").scrollIntoView({block:"start"});
 }
 
-function download(filename,content,type) {
-  const url = URL.createObjectURL(new Blob([content],{ type }));
-  const link = document.createElement("a");
-  link.href = url; link.download = filename; link.click();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
-}
-
-const actions = {
-  reset() { reset(); window.scrollTo(0,0); focusNext("propose"); },
-  "reset-case"() { actions.reset(); },
-  propose() {
-    s.stage = "running"; s.run = { id:"L1", revision:s.revision, participants:s.students };
-    record("Optimointi","09.00 · L1 ottaa laskentakopion (v1)");
-    return "conflict";
-  },
-  conflict() {
-    s.stage = "reserved"; s.revision++;
-    s.locks.push({id:"V9",room:"A24",start:720,revision:s.revision});
-    record("Tilavaraus","10.00 · V9 lukitsee A24:n klo 12–13.30");
-    return "result";
-  },
-  result() {
-    s.selected = rank(s.run.revision,"balanced",s.run.participants).find(slot=>!slot.error);
-    s.stage = "stale";
-    record("Tarkistus","11.00 · L1 pysäytetty: lähde vanheni. "+rule(s.selected,s.revision,"balanced"));
-    return "replan";
-  },
-  replan() { replan(); return "approve"; },
-  approve() {
-    if (!s.selected || s.run.revision!==s.revision || rule(s.selected,s.revision,s.weight)) {
-      s.stage = "stale";
-      s.message={title:"Tallennus pysäytettiin",description:"Lähde muuttui valinnan jälkeen. Päivitä tiedot ja hyväksy uudelleen.",tone:"error"};
-      record("Tarkistus","Hyväksyntä pysäytetty. Päivitä lähdetiedot.");
-      return "replan";
-    }
-    const selected = describe(s.selected);
-    record("Suunnittelija","Hyväksyi "+selected+" ("+s.selected.score+" p; vaihtopaino "+(weights[s.weight] ?? "vaihtokielto")+")");
-    if (same(s.selected,s.published) && same(s.source,s.published)) {
-      s.stage = "retained";
-      return "reset-case";
-    }
-    const batch = "P"+(7+s.batches.size);
-    s.receipt = acceptBatch(batch,s.selected,s.run.revision,s.weight);
-    if (!s.receipt) {
-      s.stage = "stale"; return "replan";
-    }
-    s.stage = "drafted"; s.checked = false;
-    s.lost = false;
-    record("Peppi",batch+" hyväksytty · kuitti K"+batch.slice(1)+" · J"+s.publication+" yhä voimassa");
-    if (s.restore) s.message = {title:"Paluumuutos tallennettu",description:"Korjauserä "+batch+" sai kuitin K"+batch.slice(1)+". Paluujulkaisu odottaa tarkistusta."};
-    return "check";
-  },
-  duplicate() {
-    const receipt = s.receipt;
-    if (acceptBatch(receipt.id,receipt.slot,receipt.sourceRevision,receipt.weight) === receipt) {
-      s.message = {title:"Sama kuitti, yksi tallennus",description:receipt.id+" palautti aiemman kuitin. Lähdeversio ei muuttunut.",tone:"good"};
-      record("Peppi",receipt.id+" lähetetty uudelleen samalla sisällöllä, ei uutta tallennusta");
-    }
-    return "duplicate";
-  },
-  lose() {
-    s.lost=true;
-    s.message={title:"Tallennusvastaus katosi",description:"Hae kuitti samalla erätunnuksella ennen julkaisua.",tone:"error"};
-    record("Peppi","Tallennusvastaus katosi. Julkaisu odottaa erän tilaa.");
-    return "retrieve";
-  },
-  retrieve() {
-    if (!s.receipt || s.batches.get(s.receipt.id)!==s.receipt) return "retrieve";
-    s.lost=false;
-    s.message={title:"Tallennuskuitti löytyi",description:s.receipt.id+" oli jo tallennettu. Yksi päivitys, ei uutta varausta.",tone:"good"};
-    record("Peppi","Erän "+s.receipt.id+" kuitti vahvistettu ilman uutta tallennusta");
-    return "check";
-  },
-  check() {
-    if (s.lost) return "retrieve";
-    const receipt = s.receipt;
-    if (!receipt || receipt.revision!==s.revision || !same(receipt.slot,s.source) || rule(receipt.slot,s.revision,receipt.weight)) {
-      s.stage="stale"; s.checked=false;
-      s.message={title:"Esikatselu pysäytettiin",description:"Lähde muuttui tallennuksen jälkeen. Laske ja hyväksy uudelleen. Voimassa oleva julkaisu säilyy.",tone:"error"};
-      record("Tarkistus","Julkaisuehdot eivät täyty. Voimassa oleva julkaisu säilyy.");
-      return "replan";
-    }
-    s.checked=true; s.stage="checked";
-    s.message = { title:"Julkaisuehdot tarkistettu", description:"Esikatselu "+describe(s.published)+" → "+describe(s.source)+". Kuitti, tila, kapasiteetti ja kellonajat täsmäävät.",tone:"good" };
-    record("Tarkistus","Esikatselu vahvistettu: "+describe(s.published)+" → "+describe(s.source));
-    return "publish";
-  },
-  publish() {
-    if (!s.checked || s.lost) return "check";
-    if (s.receipt.revision!==s.revision || !same(s.receipt.slot,s.source) || rule(s.source,s.revision,s.receipt.weight)) {
-      s.stage="stale"; s.checked=false;
-      s.message={title:"Julkaisu pysäytettiin",description:"Lähde muuttui tarkistuksen jälkeen. Voimassa oleva julkaisu säilyy. Laske ja hyväksy uudelleen.",tone:"error"};
-      record("Julkaisija","Julkaisu hylättiin: lähteen versio tai varausehdot muuttuneet");
-      return "replan";
-    }
-    s.previousPublication=s.published;
-    s.published=s.source; s.publication++; s.stage="published"; s.checked=false; s.incident=0; s.feedback.clear();
-    record("Julkaisija","J"+s.publication+" · korvasi E42:n: "+describe(s.published)+" · V9 säilyi");
-    return "published-roles";
-  },
-  restore() {
-    s.restore=true; replan();
-    s.message=s.selected ?
-      {title:"Paluu käsitellään uutena muutoksena",description:"Vanhan ajan vapautta verrataan nykyiseen lähteeseen. V9 säilyy."} :
-      {title:"Paluu estettiin",description:"Vanha aika on varattu. Voimassa oleva julkaisu säilyy.",tone:"error"};
-    return "approve";
-  },
-  scenario29() {
-    s.students=29; s.revision++; replan();
-    s.message={title:"29 opiskelijalle ei löydy tilaa",description:"Kaikki kuusi yhdistelmää hylättiin. Voimassa oleva julkaisu säilyi.",tone:"error"};
-  },
-  lockCandidate() {
-    if (!s.selected || !["options","drafted","checked"].includes(s.stage)) return;
-    if (s.locks.some(lock=>same(lock,s.selected))) return "lockCandidate";
-    const id = s.locks.some(lock=>lock.id==="V10") ? "V"+(12+s.locks.filter(lock=>Number(lock.id.slice(1))>=12).length) : "V10";
-    s.revision++;
-    s.locks.push({id,room:s.selected.room,start:s.selected.start,revision:s.revision});
-    s.message={title:id+" lukitsee ehdotetun ajan",description:"Varaus "+describe(s.selected)+" tehtiin juuri ennen seuraavaa työvaihetta.",tone:"error"};
-    record("Tilavaraus",id+" lisätty: "+describe(s.selected));
-  },
-  lockOriginal() {
-    if (s.stage!=="published" || same(s.published,original)) return;
-    s.revision++;
-    s.locks.push({id:"V11",...original,revision:s.revision});
-    s.message={title:"V11 varasi vanhan ajan",description:"Valmistele paluu ja katso, suojaako vertailu uuden varauksen.",tone:"error"};
-    record("Tilavaraus","V11 lisätty vanhaan tilaan ja aikaan.");
-  },
-  roles() {
-    s.roles=!s.roles;
-    if (s.roles && !s.student && !s.teacher) s.student=s.teacher=true;
-    return "roles";
-  },
-  "published-roles"() { s.roles=s.student=s.teacher=true; return "views"; },
-  student() { s.student=!s.student; return "student"; },
-  teacher() { s.teacher=!s.teacher; return "teacher"; },
-  "student-feedback"() {
-    if (!s.feedback.has("student")) {
-      record("Opiskelija",same(s.published,mobileSlot()) ? "R1 löysi saman paikan ja ajan lukujärjestyksestä ja puhelimesta" : "R1 havaitsi ajan eroavan lukujärjestyksessä ja puhelimessa");
-      s.feedback.add("student");
-    }
-    return "student-feedback";
-  },
-  "teacher-feedback"() {
-    if (!s.feedback.has("teacher")) {
-      record("Opettaja","O1 vahvisti kalenterin, siirtymän ja T7:n kurssiohjeen");
-      s.feedback.add("teacher");
-    }
-    return "teacher-feedback";
-  },
-  "moodle-update"() {
-    s.moodle=s.published;
-    record("Opettaja","T7:n kurssiohje päivitetty käsin: "+describe(s.moodle));
-    return "teacher-feedback";
-  },
-  guide() { s.guide=!s.guide; return s.guide ? "guide-close" : "guide"; },
-  "guide-close"() { s.guide=false; return "guide"; },
-  report() { s.incident=1; s.student=true; record("Opiskelija","DEMO-42 · Tuudon välimuisti näyttää vanhan A24-ajan"); return "repair"; },
-  repair() { s.incident=2; record("Ylläpito","DEMO-42 · Tuudon välimuisti päivitetty julkaisusta"); return "verify"; },
-  verify() {
-    if (!same(s.published,mobileSlot())) return "repair";
-    s.incident=3; record("Tarkistus","DEMO-42 · kolme näkymää täsmäävät julkaisuun"); return "acknowledge";
-  },
-  acknowledge() { s.incident=4; record("Palveluvastaava","DEMO-42 · tarkistus vahvistettu, häiriö kuitattu"); return "student"; },
-  systems() { s.page=s.page==="systems" ? null : "systems"; },
-  audit() { s.page=s.page==="audit" ? null : "audit"; },
-  export() {
-    download("muutosloki-E42.json",JSON.stringify({esimerkki:true,tapahtuma:"E42",loki:s.log},null,2),"application/json");
-  },
-  calendar() {
-    const start = s.published.start===720 ? "100000" : "120000";
-    const end = s.published.start===720 ? "113000" : "133000";
-    download("kirjaamisen-harjoitus-E42.ics",[
-      "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Oikeaan luokkaan//Demo//FI","CALSCALE:GREGORIAN","BEGIN:VEVENT",
-      "UID:E42@oikeaan-luokkaan.invalid","DTSTAMP:20270112T090000Z","SEQUENCE:"+(s.publication-1),
-      "DTSTART:20270118T"+start+"Z","DTEND:20270118T"+end+"Z",
-      "SUMMARY:Kirjaamisen harjoitus (demo)","LOCATION:"+s.published.room,"END:VEVENT","END:VCALENDAR",""
-    ].join("\r\n"),"text/calendar;charset=utf-8");
+function showPage({focus=false}={}) {
+  const timetable = location.hash==="#lukkari";
+  $("map-page").hidden = timetable;
+  $("timetable-page").hidden = !timetable;
+  $("open-timetable").hidden = timetable;
+  $("back-map").hidden = !timetable;
+  $("open-guide").hidden = timetable;
+  $("reset-demo").hidden = timetable;
+  if (timetable) {
+    if (!$("timetable-frame").hasAttribute("srcdoc")) $("timetable-frame").srcdoc = timetableMarkup;
+    if (focus) $("back-map").focus({preventScroll:true});
+  } else {
+    const target = location.hash.match(/^#kohde-(\d{1,2})$/);
+    if (target && systems.has(Number(target[1]))) selectedId=Number(target[1]);
+    renderActivity();
+    if (focus && previouslyTimetable) $("open-timetable").focus({preventScroll:true});
   }
-};
+  if (focus) window.scrollTo(0,0);
+  previouslyTimetable = timetable;
+}
+
+function setGuide(open,focus=true) {
+  $("guide").hidden=!open;
+  $("open-guide").setAttribute("aria-expanded",open);
+  if (focus) $(open ? "close-guide" : "open-guide").focus();
+}
+
+function setLog(open) {
+  $("log").hidden=!open;
+  $("open-log").setAttribute("aria-expanded",open);
+  renderLog();
+  $(open ? "close-log" : "open-log").focus();
+}
+
+const ready = demoStorage.open().then(()=>{
+  renderActivity({keepExplanation:true});
+  renderLog();
+});
+
+document.addEventListener("submit",async event=>{
+  if (event.target.id!=="activity-form") return;
+  event.preventDefault();
+  if (working) return;
+  const id = selectedId;
+  const value = new FormData(event.target).get("choice");
+  working = true;
+  $("try-activity").disabled = true;
+  try {
+    await ready;
+    const item = systems.get(id);
+    const result = await demoStorage.transact(state=>runActivity(state,item,value));
+    if (selectedId===id && !$("map-page").hidden) {
+      renderActivity({keepExplanation:true});
+      $("try-activity").focus({preventScroll:true});
+    }
+    if (result) $("announcement").textContent=result.message;
+    renderLog();
+  } finally {
+    working = false;
+    if ($("try-activity")) $("try-activity").disabled=false;
+  }
+});
+
+async function resetDemo() {
+  if (working) return;
+  working=true;
+  try {
+    await ready;
+    await demoStorage.transact(state=>Object.assign(state,freshState()));
+    $("timetable-frame").removeAttribute("srcdoc");
+    selectedId=1;
+    $("system-search").value="";
+    $("log").hidden=true;
+    $("open-log").setAttribute("aria-expanded","false");
+    setGuide(false,false);
+    history.replaceState(null,"","#polku");
+    renderSearch();
+    showPage();
+    $("heading").focus({preventScroll:true});
+    window.scrollTo(0,0);
+    $("announcement").textContent="Kokeilut palautettiin lähtötilanteeseen.";
+  } finally {
+    working=false;
+  }
+}
 
 document.addEventListener("click",event=>{
-  const id = event.target.closest("button")?.id;
-  if (!id || !Object.hasOwn(actions,id)) return;
-  if (["reset","reset-case","export","calendar"].includes(id)) { actions[id](); return; }
-  if (!["student","teacher","student-feedback","teacher-feedback","moodle-update","systems","audit","guide","guide-close","roles","published-roles"].includes(id)) s.message=null;
-  const next = actions[id]();
-  render();
-  if (["systems","audit"].includes(id) && s.page) {
-    $("technical").focus({preventScroll:true}); $("technical").scrollIntoView({block:"start"});
-  } else {
-    focusNext(next);
+  const stop = event.target.closest("[data-stop]");
+  if (stop) {
+    selectStop(Number(stop.dataset.stop),!stop.closest(".stop") || matchMedia("(max-width:850px)").matches);
+    return;
   }
-  if (id==="published-roles") $("views").scrollIntoView({block:"start"});
+  switch (event.target.closest("button")?.id) {
+    case "open-guide": setGuide($("guide").hidden); break;
+    case "close-guide": setGuide(false); break;
+    case "open-log": setLog($("log").hidden); break;
+    case "close-log": setLog(false); break;
+    case "reset-demo": resetDemo(); break;
+  }
+  if (!event.target.closest(".search")) $("search-results").hidden=true;
+});
+
+$("system-search").addEventListener("input",renderSearch);
+$("system-search").addEventListener("focus",renderSearch);
+$("system-search").addEventListener("keydown",event=>{
+  if (event.key!=="Enter" || $("search-results").hidden) return;
+  const first = $("search-results").querySelector("button");
+  if (first) {
+    event.preventDefault();
+    selectStop(Number(first.dataset.stop),true);
+  }
 });
 document.addEventListener("keydown",event=>{
-  if (event.key!=="Escape" || !s.guide || !$("guide-panel").contains(event.target)) return;
-  event.preventDefault();
-  const next = actions["guide-close"]();
-  render();
-  focusNext(next);
+  if (event.key!=="Escape") return;
+  if (!$("guide").hidden && $("guide").contains(event.target)) setGuide(false);
+  if (!$("search-results").hidden && event.target.closest(".search")) {
+    $("search-results").hidden=true;
+    $("system-search").focus();
+  }
 });
-reset();
+window.addEventListener("hashchange",()=>showPage({focus:true}));
+renderStops();
+showPage();
 </script>
 </body>
 </html>

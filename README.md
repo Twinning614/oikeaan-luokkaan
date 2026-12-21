@@ -128,4 +128,4 @@ node testaa.mjs
 
 Selaimen ohjelmapolun voi antaa komennon `node testaa.mjs` ensimmäisenä argumenttina. Testi vertaa koontitiedostoja tavulleen, ajaa harjoitukset offline-tiedostosta ja tarkistaa kartan sekä suorat tapaus- ja lukujärjestyslinkit paikallisen HTTP-palvelimen kautta. Kuvakaappaukset tallentuvat paikalliseen `qa/`-kansioon.
 
-Värivalinnat perustuvat [Tampereen korkeakouluyhteisön julkiseen graafiseen ohjeeseen](https://markkinointipankki.tuni.fi/wp-content/uploads/2023/02/TUNI_Graafinenohjeistus_022023.pdf#page=14). Kyseessä on itsenäinen työnäyte.
+Värivalinnat perustuvat [Tampereen korkeakouluyhteisön julkiseen graafiseen ohjeeseen](https://markkinointipankki.tuni.fi/wp-content/uploads/2023/02/TUNI_Graafinenohjeistus_022023.pdf#page=14). Kartan viivapiirrokset ovat omia tulkintoja [TAMKin pääkampuksesta](https://blogs.tuni.fi/tamk-international/education/tamks-60-year-old-main-campus-is-a-unique-combination-of-history-and-future/) ja [pääsisäänkäynnistä](https://blogs.tuni.fi/tamkblogi/jatkuva-oppiminen/minun-polkuni-taokin-ammatillisten-opettajien-kouluttajana-vuosina-2000-2023/). Kyseessä on itsenäinen työnäyte.

@@ -6,6 +6,7 @@ const normalize = value=>value.toLocaleLowerCase("fi").normalize("NFD").replace(
 const padded = id=>String(id).padStart(2,"0");
 const iconNames = ["","search","teacher","list","calendar","phone","book","people","camera","play","exam","pencil","cap"];
 const stopTones = ["","mint","blue","pink","mint","blue","pink","mint","blue","pink","mint","blue","pink"];
+const stopLabels = { Ilmoittautuminen:"Ilmoittautu\u00adminen", Lukujärjestys:"Luku\u00adjärjestys", Valmistuminen:"Valmistu\u00adminen" };
 
 let selectedId = 1;
 let working = false;
@@ -25,15 +26,44 @@ function renderMapSelection() {
 function renderStops() {
   $("stops").innerHTML = catalogue.routes.map((route,index)=>{
     const item = systems.get(route.steps[0]);
-    const desktopCol = index<6 ? index+1 : 12-index;
-    const mobileRow = Math.floor(index/4)+1;
-    const mobileCol = mobileRow===2 ? 4-index%4 : index%4+1;
-    return '<li class="stop" style="--desktop-col:'+desktopCol+';--desktop-row:'+(index<6 ? 1 : 2)+
-      ';--mobile-col:'+mobileCol+';--mobile-row:'+mobileRow+';--tone:var(--'+stopTones[item.id]+')">'+
+    return '<li class="stop" style="--tone:var(--'+stopTones[item.id]+')">'+
       '<button id="stop-'+item.id+'" data-stop="'+item.id+'" type="button" aria-controls="case-page" aria-pressed="false">'+
       '<span class="number" aria-hidden="true">'+padded(index+1)+'</span><span class="bubble">'+icon(iconNames[item.id])+'</span>'+
-      '<span class="stop-title">'+escapeHtml(route.title)+'</span><span class="name">'+escapeHtml(item.name)+'</span></button></li>';
+      '<span class="stop-title">'+escapeHtml(stopLabels[route.title] || route.title)+'</span><span class="name">'+escapeHtml(item.name)+'</span></button></li>';
   }).join("");
+}
+
+function drawMapRoute() {
+  const stops = $("stops");
+  if (!stops.offsetWidth) return;
+  const columns = Number(getComputedStyle(stops).getPropertyValue("--columns"));
+  const nodes = [...stops.children];
+  if (stops.dataset.columns!==String(columns)) {
+    stops.dataset.columns=columns;
+    nodes.forEach((node,index)=>{
+      const row = Math.floor(index/columns);
+      const column = index%columns;
+      node.style.gridArea = (row+1)+" / "+(row%2 ? columns-column : column+1);
+    });
+  }
+  const track = stops.getBoundingClientRect();
+  const points = nodes.map(node=>{
+    const bubble = node.querySelector(".bubble").getBoundingClientRect();
+    return {x:bubble.left+bubble.width/2-track.left,y:bubble.top+bubble.height/2-track.top};
+  });
+  const path = points.map(({x,y},index)=>{
+    if (!index) return `M${x} ${y}`;
+    if (index%columns) return `L${x} ${y}`;
+    const previous = points[index-1];
+    const right = (index/columns)%2===1;
+    const edge = right ? track.width-8 : 8;
+    const radius = Math.min(20,Math.abs(edge-x)/2);
+    const turn = edge+(right ? -radius : radius);
+    return `H${turn}Q${edge} ${previous.y} ${edge} ${previous.y+radius}V${y-radius}Q${edge} ${y} ${turn} ${y}H${x}`;
+  }).join(" ");
+  const route = $("map-route");
+  route.ownerSVGElement.setAttribute("viewBox",`0 0 ${track.width} ${track.height}`);
+  route.setAttribute("d",path);
 }
 
 function renderMapCard() {
@@ -43,6 +73,7 @@ function renderMapCard() {
   const progress = demoStorage.state.cases[item.id];
   const solved = solvedCases();
   renderMapSelection();
+  drawMapRoute();
   $("activity").style.setProperty("--tone","var(--"+stopTones[item.id]+")");
   $("activity").innerHTML =
     '<div class="activity-head"><span class="mark">'+icon(iconNames[item.id])+'</span><div><p>'+escapeHtml(route.title)+'</p>'+
@@ -239,3 +270,4 @@ document.addEventListener("keydown",event=>{
 window.addEventListener("hashchange",()=>showPage({focus:true}));
 renderStops();
 showPage();
+new ResizeObserver(drawMapRoute).observe($("stops"));

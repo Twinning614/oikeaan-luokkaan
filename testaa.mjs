@@ -8,6 +8,7 @@ import {fileURLToPath} from "node:url";
 import assert from "node:assert/strict";
 import {setTimeout as delay} from "node:timers/promises";
 import {verifyMap} from "./tests/kartta.mjs";
+import {verifyMapGeometry} from "./tests/karttageometria.mjs";
 
 const folder = fileURLToPath(new URL(".",import.meta.url));
 const file = new URL("Oikeaan_luokkaan.html",import.meta.url).href;
@@ -304,6 +305,7 @@ try {
     assert.fail("HTTP-versio ei avannut näkymää: "+target);
   }
   await openServed(site,"document.querySelectorAll('#stops button').length===12 && !document.getElementById('map-page').hidden");
+  await verifyMapGeometry({send,js,shot});
   await openServed("about:blank","Boolean(document.body)");
   await openServed(site+"#tapaus-6","Boolean(document.getElementById('case-ask')) && !document.getElementById('case-page').hidden");
   await contains("case-title","Hyväksytty kurssille");
@@ -312,7 +314,7 @@ try {
 
   assert.deepEqual(errors,[]);
   assert.deepEqual(external,[]);
-  console.log("OK · identtiset HTML-koonnit, 12 tukitapausta käyttöliittymästä, väärä syy ja korjaus, peruminen ja uusintatesti, käyttäjän vahvistus, nollaus ja tilan palautus, pitkä lukujärjestysdemo, näppäimistö, 1366×768 ja 1280×620 työpöydät, 390×844 mobiili, kartta ja suorat linkit HTTP:llä, ei ulkoisia verkkopyyntöjä.");
+  console.log("OK · identtiset HTML-koonnit, 12 tukitapausta, pitkä lukujärjestysdemo, näppäimistö, kartta ja suorat linkit HTTP:llä. Kartta → Peppi → kartta: päällekkäisyydet ja reitin linjaus tarkistettu 12 näyttö- ja skaala-asetuksella. Ei ulkoisia verkkopyyntöjä.");
 } finally {
   socket?.close();
   if (browser.exitCode===null && browser.signalCode===null) {

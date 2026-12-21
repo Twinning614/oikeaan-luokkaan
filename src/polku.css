@@ -51,30 +51,33 @@ h1 { font-size:clamp(2rem,4vw,4.2rem); font-weight:850; letter-spacing:-.06em; l
 #search-results small,#search-results p { color:var(--mute); font-size:.86rem }
 #search-results p { padding:7px }
 .workspace { display:grid; grid-template-columns:minmax(0,2.18fr) minmax(315px,1fr); align-items:stretch; gap:15px }
-.campus { position:relative; display:grid; align-items:center; align-self:start; isolation:isolate; min-width:0; height:clamp(440px,36vw,561px); border-radius:18px; overflow:hidden;
+.campus { container-type:inline-size; align-self:start; min-width:0; border-radius:18px; overflow:hidden;
   background:radial-gradient(circle,#a678cc31 .75px,transparent 1.15px) 0 0/9px 9px,#f6efff;
 }
-.landscape { position:absolute; width:100%; color:#9663bc; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
-.landscape-top { top:0; height:25% }
-.landscape-bottom { bottom:0; height:18%; opacity:.75; transform:scaleX(-1) }
-.track-map { position:relative; margin:34px 6px 12px; isolation:isolate }
-.route-lines { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; fill:none; stroke:var(--violet); stroke-width:10; z-index:-1; stroke-linecap:round }
-.small-lines { display:none }
-#stops { position:relative; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); grid-template-rows:repeat(2,118px); gap:17px 0; padding:13px 15px 0; list-style:none }
-.stop { grid-column:var(--desktop-col); grid-row:var(--desktop-row); display:grid; justify-items:center; min-width:0; position:relative }
-.stop button { display:grid; justify-items:center; align-content:start; width:100%; gap:2px; padding:0 1px; border:0; border-radius:12px; min-width:0; background:none; color:var(--ink); line-height:1.11 }
+.landscape { display:block; width:100%; color:#9663bc; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
+.landscape-top { height:clamp(48px,12cqi,145px) }
+.landscape-bottom { height:clamp(30px,7cqi,84px); opacity:.75 }
+.track-map { position:relative; isolation:isolate }
+.route-lines { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; fill:none; stroke:var(--violet); stroke-width:clamp(6px,1cqi,10px); z-index:-1; stroke-linecap:round }
+#stops { --columns:6; position:relative; display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); gap:clamp(14px,2.1cqi,30px) 0; padding:12px clamp(16px,2.4cqi,30px) 12px; list-style:none }
+.stop { display:grid; justify-items:center; min-width:0; position:relative }
+.stop button { display:grid; justify-items:center; align-content:start; width:100%; gap:4px; padding:0 3px; border:0; border-radius:12px; min-width:0; background:none; color:var(--ink); line-height:1.15 }
 .stop button:focus-visible { outline-offset:1px }
-.stop .number { position:relative; top:-6px; min-height:16px; font-size:.73rem; font-weight:800; font-variant-numeric:tabular-nums; color:var(--violet) }
-.stop .bubble { position:relative; display:grid; place-items:center; width:clamp(53px,5.25vw,88px); height:clamp(53px,5.25vw,88px); border-radius:50%; border:2px solid #320754; background:white; color:#2d0b48; transition:transform .18s ease, box-shadow .18s ease }
+.stop .number { margin-bottom:5px; font-size:clamp(.73rem,1.3cqi,.93rem); font-weight:800; font-variant-numeric:tabular-nums; color:var(--violet) }
+.stop .bubble { position:relative; display:grid; place-items:center; width:clamp(45px,8cqi,88px); aspect-ratio:1; margin-bottom:5px; border-radius:50%; border:2px solid #320754; background:white; color:#2d0b48; transition:box-shadow .18s ease }
 .bubble .icon { width:56%; height:56%; stroke-width:1.7 }
 .fill { fill:var(--icon-fill,none) }
 .bubble { --icon-fill:var(--tone) }
-.stop .stop-title { margin-top:1px; font-weight:800; font-size:clamp(.66rem,1.06vw,1.15rem); letter-spacing:-.02em; text-align:center; text-wrap:balance }
-.stop .name { color:var(--mute); font-size:clamp(.59rem,.88vw,.92rem); text-align:center }
-.stop :is(button:hover,button[aria-pressed=true]) .bubble { transform:translateY(-3px); box-shadow:0 5px 0 #59407235 }
+.stop :is(.stop-title,.name) { max-width:100%; hyphens:auto; overflow-wrap:anywhere; text-align:center }
+.stop .stop-title { font-weight:800; font-size:clamp(.8rem,1.53cqi,1.15rem); letter-spacing:-.02em; text-wrap:balance }
+.stop .name { color:var(--mute); font-size:clamp(.74rem,1.22cqi,.92rem) }
+.stop button:hover .bubble { box-shadow:0 4px 0 #59407235 }
 .stop button[aria-pressed=true] .bubble { color:#fff; background:var(--violet); transform:none; box-shadow:0 0 0 3px #f7eaff,0 0 0 6px var(--tone) }
 .stop button[aria-pressed=true] .bubble { --icon-fill:#ffffff1a }
 .stop button[aria-pressed=true] .stop-title { color:var(--violet) }
+@container (max-width: 720px) { #stops { --columns:4 } }
+@container (max-width: 425px) { #stops { --columns:3 } }
+@container (max-width: 265px) { #stops { --columns:2 } }
 .panel { background:white; border:1px solid var(--line); border-radius:14px; min-width:0 }
 .activity { padding:clamp(12px,1.45vw,22px); align-self:stretch }
 .activity-head { display:flex; align-items:center; gap:10px; margin-bottom:6px }
@@ -122,43 +125,27 @@ footer button { background:none; border:none; color:var(--violet); text-decorati
   .top-inner { min-height:48px }
   .intro { padding-block:10px }
   h1 { font-size:clamp(2rem,3.55vw,3.45rem) }
-  .campus { height:425px }
+  .landscape-top { height:clamp(42px,8cqi,96px) }
+  .landscape-bottom { height:clamp(27px,4cqi,49px) }
   .activity { padding:11px 13px }
   .activity-head .mark { width:36px; height:36px }
   .activity-head h2 { font-size:clamp(1.4rem,2.25vw,2rem) }
   .tour { margin-top:8px }
   #timetable-frame { height:calc(100dvh - 48px) }
 }
-@media (max-width:1050px) {
-  .stop .stop-title { font-size:clamp(.61rem,1.04vw,.82rem) }
-}
 @media (max-width:850px) {
   .workspace { grid-template-columns:1fr; gap:10px }
-  .campus { height:340px }
-  .stop .stop-title { font-size:.82rem }
-  .stop .name { font-size:.72rem }
   .activity { scroll-margin-top:8px }
 }
 @media (max-width:630px) {
   .top-inner,main { padding-inline:12px }
   .top-inner { flex-direction:column; align-items:flex-start; gap:0; padding-top:6px }
-  .top nav { display:flex; align-self:stretch; justify-content:space-between; gap:0 }
+  .top nav { display:flex; flex-wrap:wrap; align-self:stretch; justify-content:space-between; gap:0 }
   .top nav :is(a,button) { padding-inline:4px; gap:4px; font-size:.8rem; min-height:36px }
   .intro { flex-direction:column; align-items:stretch; gap:7px; padding-inline:0 }
   .search input { min-height:39px; font-size:.9rem }
-  .campus { height:349px; border-radius:12px }
+  .campus { border-radius:12px }
   .landscape { opacity:.55 }
-  .landscape-top { height:19% }
-  .landscape-bottom { height:13% }
-  .track-map { margin:12px 3px 0 }
-  #stops { grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(3,92px); gap:7px 0; padding:3px 9px 0 }
-  .stop { grid-column:var(--mobile-col); grid-row:var(--mobile-row) }
-  .wide-lines { display:none }
-  .small-lines { display:block; stroke-width:7 }
-  .stop .bubble { width:45px; height:45px }
-  .stop .stop-title { font-size:clamp(.61rem,2.32vw,.78rem) }
-  .stop .name { font-size:.65rem }
-  .stop .number { font-size:.65rem; min-height:12px }
   .tour { display:flex; flex-wrap:wrap; gap:2px }
   .tour h2 { border:0; flex:1 0 100%; padding:3px 4px }
   .tour-step { flex:1 0 46%; min-width:0; font-size:.87rem }
